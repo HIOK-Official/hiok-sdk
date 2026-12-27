@@ -11,11 +11,6 @@ public final class VXLANApi {
     private final HiokClient c;
     public VXLANApi(HiokClient client) { this.c = client; }
 
-    /** Add vtep. [POST /api/VXLAN/tunnels/{tunnelId}/vteps] */
-    public JsonNode addVtep(String tunnelId, Object body) {
-        return c.send("POST", "/api/VXLAN/tunnels/" + HiokClient.segment(tunnelId) + "/vteps", body, null);
-    }
-
     /** Create tunnel. [POST /api/VXLAN/tunnels] */
     public JsonNode createTunnel(Object body) {
         return c.send("POST", "/api/VXLAN/tunnels", body, null);
@@ -32,12 +27,12 @@ public final class VXLANApi {
     }
 
     /** List tunnels. [GET /api/VXLAN/tunnels] */
-    public JsonNode listTunnels() {
-        return c.send("GET", "/api/VXLAN/tunnels", null, null);
+    public JsonNode listTunnels(Object region) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("region", region);
+        return c.send("GET", "/api/VXLAN/tunnels", null, query_);
     }
-
-    /** Remove vtep. [DELETE /api/VXLAN/tunnels/{tunnelId}/vteps/{vtepIp}] */
-    public JsonNode removeVtep(String tunnelId, String vtepIp) {
-        return c.send("DELETE", "/api/VXLAN/tunnels/" + HiokClient.segment(tunnelId) + "/vteps/" + HiokClient.segment(vtepIp), null, null);
+    public JsonNode listTunnels() {
+        return listTunnels(null);
     }
 }

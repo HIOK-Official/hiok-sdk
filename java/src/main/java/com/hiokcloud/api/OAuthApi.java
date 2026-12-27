@@ -11,6 +11,16 @@ public final class OAuthApi {
     private final HiokClient c;
     public OAuthApi(HiokClient client) { this.c = client; }
 
+    /** Finish sign in. [POST /api/OAuth/token/second] */
+    public JsonNode finishSignIn(Object body, Object handoff) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("handoff", handoff);
+        return c.send("POST", "/api/OAuth/token/second", body, query_);
+    }
+    public JsonNode finishSignIn(Object body) {
+        return finishSignIn(body, null);
+    }
+
     /** Get client token. [POST /api/OAuth/token/client] */
     public JsonNode getClientToken(Object body) {
         return c.send("POST", "/api/OAuth/token/client", body, null);
@@ -24,6 +34,16 @@ public final class OAuthApi {
     }
     public JsonNode getToken(Object body) {
         return getToken(body, null);
+    }
+
+    /** Issue handoff. [POST /api/OAuth/handoff] */
+    public JsonNode issueHandoff(Object body) {
+        return c.send("POST", "/api/OAuth/handoff", body, null);
+    }
+
+    /** Mail second step. [POST /api/OAuth/token/second/email] */
+    public JsonNode mailSecondStep(Object body) {
+        return c.send("POST", "/api/OAuth/token/second/email", body, null);
     }
 
     /** Redeem handoff. [POST /api/OAuth/handoff/redeem] */

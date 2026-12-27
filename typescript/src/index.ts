@@ -49,11 +49,13 @@ export class HiokClient implements HiokTransport {
 
   constructor(options: HiokClientOptions = {}) {
     this.endpoint = (options.endpoint ?? env('HIOK_ENDPOINT') ?? 'https://hiokcloud.com').replace(/\/$/, '');
-    this.token = options.token ?? env('HIOK_TOKEN');
-    this.storageKey = options.storageKey ?? env('HIOK_STORAGE_KEY');
-    const explicitToken = options.token !== undefined;
-    this.clientId = options.clientId ?? (explicitToken ? undefined : env('HIOK_CLIENT_ID'));
-    this.clientSecret = options.clientSecret ?? (explicitToken ? undefined : env('HIOK_CLIENT_SECRET'));
+    // What the caller hands over is what is used: the environment only fills in when nothing was given.
+    const given = options.token !== undefined || options.storageKey !== undefined || options.clientId !== undefined;
+    const fallback = (name: string) => (given ? undefined : env(name));
+    this.token = options.token ?? fallback('HIOK_TOKEN');
+    this.storageKey = options.storageKey ?? fallback('HIOK_STORAGE_KEY');
+    this.clientId = options.clientId ?? fallback('HIOK_CLIENT_ID');
+    this.clientSecret = options.clientSecret ?? (options.clientId !== undefined ? env('HIOK_CLIENT_SECRET') : fallback('HIOK_CLIENT_SECRET'));
     this.retries = options.retries ?? 4;
     this.fetcher = options.fetch ?? globalThis.fetch.bind(globalThis);
     this.api = new Api(this);

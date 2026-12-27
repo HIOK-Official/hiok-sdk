@@ -46,6 +46,11 @@ public final class BastionApi {
         return listSessions(id, null);
     }
 
+    /** List targets. [GET /api/Bastion/{id}/targets] */
+    public JsonNode listTargets(String id) {
+        return c.send("GET", "/api/Bastion/" + HiokClient.segment(id) + "/targets", null, null);
+    }
+
     /** Refresh. [POST /api/Bastion/{id}/refresh] */
     public JsonNode refresh(String id) {
         return c.send("POST", "/api/Bastion/" + HiokClient.segment(id) + "/refresh", null, null);

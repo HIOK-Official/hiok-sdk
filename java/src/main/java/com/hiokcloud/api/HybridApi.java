@@ -26,6 +26,11 @@ public final class HybridApi {
         return c.send("POST", "/api/hybrid/heartbeat", body, null);
     }
 
+    /** Install. [POST /api/hybrid/resources/{id}/install] */
+    public JsonNode install(String id) {
+        return c.send("POST", "/api/hybrid/resources/" + HiokClient.segment(id) + "/install", null, null);
+    }
+
     /** List. [GET /api/hybrid/resources] */
     public JsonNode list() {
         return c.send("GET", "/api/hybrid/resources", null, null);

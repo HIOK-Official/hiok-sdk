@@ -123,6 +123,11 @@ public final class StorageObjectApi {
         return c.send("POST", "/api/storageaccount/" + HiokClient.segment(accountId) + "/replication-status/reconcile", null, null);
     }
 
+    /** Reconcile status. [GET /api/storageaccount/{accountId}/replication-status/reconcile/{operationId}] */
+    public JsonNode reconcileStatus(String accountId, String operationId) {
+        return c.send("GET", "/api/storageaccount/" + HiokClient.segment(accountId) + "/replication-status/reconcile/" + HiokClient.segment(operationId), null, null);
+    }
+
     /** Rename path. [POST /api/storageaccount/{accountId}/containers/{container}/rename] */
     public JsonNode renamePath(String accountId, String container, Object body) {
         return c.send("POST", "/api/storageaccount/" + HiokClient.segment(accountId) + "/containers/" + HiokClient.segment(container) + "/rename", body, null);

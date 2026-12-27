@@ -10,12 +10,13 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../HIOK-Common-Backend/Hiok.Api/Cli/sdk"
-V=0.4.0
+V=0.7.0
 rm -rf "$OUT" && mkdir -p "$OUT"
 export PATH="$HOME/.go/bin:$HOME/.node/bin:$HOME/.dotnet:$PATH"
 
 echo "python";  (cd "$HERE/python" && rm -rf build dist && python3 -m pip wheel -q --no-deps -w "$OUT" . && rm -rf build src/*.egg-info)
-echo ".net";    (cd "$HERE/dotnet/Hiok.Cloud" && dotnet pack -c Release -o "$OUT" -v q -p:Version=$V >/dev/null)
+echo ".net";    docker run --rm --memory 3g -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$HERE/dotnet":/src:ro -v "$OUT":/out mcr.microsoft.com/dotnet/sdk:11.0 \
+                  bash -c "cp -r /src /tmp/w && cd /tmp/w/Hiok.Cloud && rm -rf bin obj && dotnet pack -c Release -o /out -v q -p:Version=$V >/dev/null"
 echo "java";    docker run --rm -v "$HERE/java":/src -v hiok-m2:/root/.m2 -w /src maven:3.9-eclipse-temurin-21 \
                   sh -c "mvn -q -B package -DskipTests && cp target/hiok-sdk-$V.jar /src/hiok-sdk-$V.jar && cp pom.xml /src/hiok-sdk-$V.pom && rm -rf target && chown '"$(id -u):$(id -g)"' /src/hiok-sdk-$V.jar /src/hiok-sdk-$V.pom"
                 mv "$HERE/java/hiok-sdk-$V.jar" "$HERE/java/hiok-sdk-$V.pom" "$OUT/"

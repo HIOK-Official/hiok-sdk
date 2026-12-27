@@ -11,6 +11,16 @@ public final class PostgresDatabaseApi {
     private final HiokClient c;
     public PostgresDatabaseApi(HiokClient client) { this.c = client; }
 
+    /** Back up now. [POST /api/PostgresDatabase/{id}/backups] */
+    public JsonNode backUpNow(String id, Object body) {
+        return c.send("POST", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/backups", body, null);
+    }
+
+    /** Backups. [GET /api/PostgresDatabase/{id}/backups] */
+    public JsonNode backups(String id) {
+        return c.send("GET", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/backups", null, null);
+    }
+
     /** Columns. [GET /api/PostgresDatabase/{id}/objects/{schema}/{table}/columns] */
     public JsonNode columns(String id, String schema, String table, Object database) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -41,6 +51,21 @@ public final class PostgresDatabaseApi {
         return c.send("DELETE", "/api/PostgresDatabase/" + HiokClient.segment(id), null, null);
     }
 
+    /** Delete backup. [DELETE /api/PostgresDatabase/{id}/backups/{backupId}] */
+    public JsonNode deleteBackup(String id, String backupId) {
+        return c.send("DELETE", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/backups/" + HiokClient.segment(backupId), null, null);
+    }
+
+    /** Deleted servers. [GET /api/PostgresDatabase/deleted] */
+    public JsonNode deletedServers() {
+        return c.send("GET", "/api/PostgresDatabase/deleted", null, null);
+    }
+
+    /** Forget deleted server. [DELETE /api/PostgresDatabase/deleted/{id}] */
+    public JsonNode forgetDeletedServer(String id) {
+        return c.send("DELETE", "/api/PostgresDatabase/deleted/" + HiokClient.segment(id), null, null);
+    }
+
     /** Get. [GET /api/PostgresDatabase/{id}] */
     public JsonNode get(String id) {
         return c.send("GET", "/api/PostgresDatabase/" + HiokClient.segment(id), null, null);
@@ -69,5 +94,20 @@ public final class PostgresDatabaseApi {
     /** Reset password. [POST /api/PostgresDatabase/{id}/reset-password] */
     public JsonNode resetPassword(String id, Object body) {
         return c.send("POST", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/reset-password", body, null);
+    }
+
+    /** Set backup policy. [PUT /api/PostgresDatabase/{id}/backups/policy] */
+    public JsonNode setBackupPolicy(String id, Object body) {
+        return c.send("PUT", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/backups/policy", body, null);
+    }
+
+    /** Start. [POST /api/PostgresDatabase/{id}/start] */
+    public JsonNode start(String id) {
+        return c.send("POST", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/start", null, null);
+    }
+
+    /** Stop. [POST /api/PostgresDatabase/{id}/stop] */
+    public JsonNode stop(String id) {
+        return c.send("POST", "/api/PostgresDatabase/" + HiokClient.segment(id) + "/stop", null, null);
     }
 }

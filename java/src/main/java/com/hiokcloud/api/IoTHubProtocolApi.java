@@ -42,8 +42,13 @@ public final class IoTHubProtocolApi {
     }
 
     /** Protocols. [GET /api/iothub/protocols] */
+    public JsonNode protocols(Object hubId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("hubId", hubId);
+        return c.send("GET", "/api/iothub/protocols", null, query_);
+    }
     public JsonNode protocols() {
-        return c.send("GET", "/api/iothub/protocols", null, null);
+        return protocols(null);
     }
 
     /** Provision. [POST /api/iothub/{hubId}/provision] */

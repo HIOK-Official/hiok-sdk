@@ -12,16 +12,17 @@ public final class SearchApi {
     public SearchApi(HiokClient client) { this.c = client; }
 
     /** Search. [GET /api/search] */
-    public JsonNode search(Object q, Object type, Object region, Object status, Object limit) {
+    public JsonNode search(Object q, Object type, Object region, Object status, Object limit, Object offers) {
         Map<String, Object> query_ = new LinkedHashMap<>();
         query_.put("q", q);
         query_.put("type", type);
         query_.put("region", region);
         query_.put("status", status);
         query_.put("limit", limit);
+        query_.put("offers", offers);
         return c.send("GET", "/api/search", null, query_);
     }
     public JsonNode search() {
-        return search(null, null, null, null, null);
+        return search(null, null, null, null, null, null);
     }
 }

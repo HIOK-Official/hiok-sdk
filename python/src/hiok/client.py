@@ -55,10 +55,13 @@ class HiokClient:
                        signed in on first use and renewed before its one-hour token lapses
         """
         self.endpoint = (endpoint or os.environ.get("HIOK_ENDPOINT") or "https://hiokcloud.com").rstrip("/")
-        self.token = token or os.environ.get("HIOK_TOKEN")
-        self.storage_key = storage_key or os.environ.get("HIOK_STORAGE_KEY")
-        self.client_id = client_id or (None if token else os.environ.get("HIOK_CLIENT_ID"))
-        self.client_secret = client_secret or (None if token else os.environ.get("HIOK_CLIENT_SECRET"))
+        # What the caller hands over is what is used: the environment only fills in when nothing was given.
+        given = bool(token or storage_key or client_id)
+        env = (lambda name: None) if given else os.environ.get
+        self.token = token or env("HIOK_TOKEN")
+        self.storage_key = storage_key or env("HIOK_STORAGE_KEY")
+        self.client_id = client_id or env("HIOK_CLIENT_ID")
+        self.client_secret = client_secret or (os.environ if client_id else {}).get("HIOK_CLIENT_SECRET") or env("HIOK_CLIENT_SECRET")
         self._sp_expires = 0.0
         self.timeout = timeout
         self.retries = retries
@@ -115,7 +118,7 @@ class HiokClient:
         return ("?" + urllib.parse.urlencode(pairs)) if pairs else ""
 
     def _headers(self, auth: bool, extra: dict[str, str] | None) -> dict[str, str]:
-        headers = {"Accept": "application/json", "User-Agent": "hiok-python-sdk/0.4"}
+        headers = {"Accept": "application/json", "User-Agent": "hiok-python-sdk/0.7"}
         if auth:
             self._ensure_token()
             if self.token:

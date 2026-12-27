@@ -71,6 +71,17 @@ public final class ContainerAppApi {
         return c.send("GET", "/api/ContainerApp/" + HiokClient.segment(id) + "/revisions", null, null);
     }
 
+    /** Logs. [GET /api/ContainerApp/{id}/logs] */
+    public JsonNode logs(String id, Object replica, Object tail) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("replica", replica);
+        query_.put("tail", tail);
+        return c.send("GET", "/api/ContainerApp/" + HiokClient.segment(id) + "/logs", null, query_);
+    }
+    public JsonNode logs(String id) {
+        return logs(id, null, null);
+    }
+
     /** Rollback. [POST /api/ContainerApp/{id}/revisions/{revisionName}/rollback] */
     public JsonNode rollback(String id, String revisionName) {
         return c.send("POST", "/api/ContainerApp/" + HiokClient.segment(id) + "/revisions/" + HiokClient.segment(revisionName) + "/rollback", null, null);

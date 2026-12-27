@@ -46,6 +46,16 @@ public final class HiokUsersApi {
         return c.send("POST", "/api/HiokUsers/resetpassword", body, null);
     }
 
+    /** Sign up document. [GET /api/HiokUsers/signup/{document}] */
+    public JsonNode signUpDocument(String document) {
+        return c.send("GET", "/api/HiokUsers/signup/" + HiokClient.segment(document), null, null);
+    }
+
+    /** Sign up form. [GET /api/HiokUsers/signup] */
+    public JsonNode signUpForm() {
+        return c.send("GET", "/api/HiokUsers/signup", null, null);
+    }
+
     /** Update user by id. [PUT /api/HiokUsers/hiokuserupdate/{emailId}] */
     public JsonNode updateUserById(String emailId, Object body) {
         return c.send("PUT", "/api/HiokUsers/hiokuserupdate/" + HiokClient.segment(emailId), body, null);

@@ -9,198 +9,286 @@ import (
 
 // Api holds every API operation, grouped as the API groups them: client.API().<Group>.<Operation>(ctx, ...).
 type Api struct {
-	AccessControl       *AccessControlApi
-	Account             *AccountApi
-	Admin               *AdminApi
-	AdminData           *AdminDataApi
-	AdminDns            *AdminDnsApi
-	AdminInfrastructure *AdminInfrastructureApi
-	Advisor             *AdvisorApi
-	Analytics           *AnalyticsApi
-	ApiManagement       *ApiManagementApi
-	Assistant           *AssistantApi
-	Bastion             *BastionApi
-	BillingWebhook      *BillingWebhookApi
-	Cache               *CacheApi
-	Cards               *CardsApi
-	CloudShell          *CloudShellApi
-	CloudSubscription   *CloudSubscriptionApi
-	CommonServices      *CommonServicesApi
-	Communication       *CommunicationApi
-	ContainerApp        *ContainerAppApi
-	ContainerJobs       *ContainerJobsApi
-	ContainerRegistry   *ContainerRegistryApi
-	Containers          *ContainersApi
-	CostTracking        *CostTrackingApi
-	CreateResource      *CreateResourceApi
-	Deployment          *DeploymentApi
-	DockerImages        *DockerImagesApi
-	Downloads           *DownloadsApi
-	Dps                 *DpsApi
-	Fx                  *FxApi
-	Groups              *GroupsApi
-	HierarchyView       *HierarchyViewApi
-	HiokCloudGroups     *HiokCloudGroupsApi
-	HiokCloudHierarchy  *HiokCloudHierarchyApi
-	HiokId              *HiokIdApi
-	HiokUsers           *HiokUsersApi
-	Hybrid              *HybridApi
-	Identity            *IdentityApi
-	Infrastructure      *InfrastructureApi
-	Integrations        *IntegrationsApi
-	IoTDeviceGateway    *IoTDeviceGatewayApi
-	IoTHub              *IoTHubApi
-	IoTHubDevice        *IoTHubDeviceApi
-	IoTHubDiagnostics   *IoTHubDiagnosticsApi
-	IoTHubManagement    *IoTHubManagementApi
-	IoTHubProtocol      *IoTHubProtocolApi
-	K9sConsole          *K9sConsoleApi
-	KeyVault            *KeyVaultApi
-	Kubernetes          *KubernetesApi
-	MailAdmin           *MailAdminApi
-	Marketplace         *MarketplaceApi
-	Metrics             *MetricsApi
-	Mongo               *MongoApi
-	MySqlDatabase       *MySqlDatabaseApi
-	NetworkAccess       *NetworkAccessApi
-	Notification        *NotificationApi
-	OAuth               *OAuthApi
-	OVS                 *OVSApi
-	Oidc                *OidcApi
-	Panel               *PanelApi
-	PostgresDatabase    *PostgresDatabaseApi
-	Pricing             *PricingApi
-	Profile             *ProfileApi
-	Pulse               *PulseApi
-	RecentResources     *RecentResourcesApi
-	ResourceGovernance  *ResourceGovernanceApi
-	ResourceGroups      *ResourceGroupsApi
-	ResourceMetrics     *ResourceMetricsApi
-	ResourceOperations  *ResourceOperationsApi
-	Sandbox             *SandboxApi
-	Search              *SearchApi
-	ServiceBus          *ServiceBusApi
-	Slack               *SlackApi
-	SqlServerDatabase   *SqlServerDatabaseApi
-	Storage             *StorageApi
-	StorageAccount      *StorageAccountApi
-	StorageData         *StorageDataApi
-	StorageObject       *StorageObjectApi
-	StreamAnalytics     *StreamAnalyticsApi
-	StreamPipeline      *StreamPipelineApi
-	Streaming           *StreamingApi
-	Subscription        *SubscriptionApi
-	Support             *SupportApi
-	SupportQueue        *SupportQueueApi
-	Upload              *UploadApi
-	VPNGateway          *VPNGatewayApi
-	VXLAN               *VXLANApi
-	VirtualMachine      *VirtualMachineApi
-	VirtualNetwork      *VirtualNetworkApi
-	VmConsole           *VmConsoleApi
-	VmNetwork           *VmNetworkApi
-	VmOperations        *VmOperationsApi
-	Webmail             *WebmailApi
-	Widget              *WidgetApi
-	Yugabyte            *YugabyteApi
+	AccessControl        *AccessControlApi
+	Account              *AccountApi
+	Admin                *AdminApi
+	AdminAnalytics       *AdminAnalyticsApi
+	AdminData            *AdminDataApi
+	AdminDns             *AdminDnsApi
+	AdminInfrastructure  *AdminInfrastructureApi
+	AdminLicensing       *AdminLicensingApi
+	AdminMachines        *AdminMachinesApi
+	AdminMail            *AdminMailApi
+	AdminPayments        *AdminPaymentsApi
+	AdminVerification    *AdminVerificationApi
+	AdminVpn             *AdminVpnApi
+	Advisor              *AdvisorApi
+	AiConsole            *AiConsoleApi
+	AiOpenAi             *AiOpenAiApi
+	AiPublic             *AiPublicApi
+	AiSuites             *AiSuitesApi
+	AiWorkspace          *AiWorkspaceApi
+	Analytics            *AnalyticsApi
+	ApiManagement        *ApiManagementApi
+	Assistant            *AssistantApi
+	Bastion              *BastionApi
+	BillingWebhook       *BillingWebhookApi
+	Cache                *CacheApi
+	Cards                *CardsApi
+	CloudShell           *CloudShellApi
+	CloudSubscription    *CloudSubscriptionApi
+	CommonServices       *CommonServicesApi
+	Communication        *CommunicationApi
+	ContainerApp         *ContainerAppApi
+	ContainerJobs        *ContainerJobsApi
+	ContainerRegistry    *ContainerRegistryApi
+	Containers           *ContainersApi
+	CostTracking         *CostTrackingApi
+	CreateResource       *CreateResourceApi
+	Deployment           *DeploymentApi
+	DockerImages         *DockerImagesApi
+	Downloads            *DownloadsApi
+	Dps                  *DpsApi
+	Enquiries            *EnquiriesApi
+	Erp                  *ErpApi
+	ExternalMail         *ExternalMailApi
+	Fx                   *FxApi
+	Groups               *GroupsApi
+	HierarchyView        *HierarchyViewApi
+	HiokCloudGroups      *HiokCloudGroupsApi
+	HiokCloudHierarchy   *HiokCloudHierarchyApi
+	HiokId               *HiokIdApi
+	HiokUsers            *HiokUsersApi
+	Hybrid               *HybridApi
+	Identity             *IdentityApi
+	IdentityVerification *IdentityVerificationApi
+	Infrastructure       *InfrastructureApi
+	Installation         *InstallationApi
+	Integrations         *IntegrationsApi
+	IoTDeviceGateway     *IoTDeviceGatewayApi
+	IoTHub               *IoTHubApi
+	IoTHubDevice         *IoTHubDeviceApi
+	IoTHubDiagnostics    *IoTHubDiagnosticsApi
+	IoTHubManagement     *IoTHubManagementApi
+	IoTHubProtocol       *IoTHubProtocolApi
+	IphoneProfile        *IphoneProfileApi
+	K9sConsole           *K9sConsoleApi
+	KeyVault             *KeyVaultApi
+	Kubernetes           *KubernetesApi
+	KubernetesManagement *KubernetesManagementApi
+	Machines             *MachinesApi
+	MailAdmin            *MailAdminApi
+	Marketplace          *MarketplaceApi
+	Mesh                 *MeshApi
+	Metrics              *MetricsApi
+	Mongo                *MongoApi
+	MySqlDatabase        *MySqlDatabaseApi
+	NetworkAccess        *NetworkAccessApi
+	NetworkInterface     *NetworkInterfaceApi
+	NetworkPresence      *NetworkPresenceApi
+	NetworkSecurityGroup *NetworkSecurityGroupApi
+	Notification         *NotificationApi
+	OAuth                *OAuthApi
+	OVS                  *OVSApi
+	Oidc                 *OidcApi
+	Panel                *PanelApi
+	PhotosApp            *PhotosAppApi
+	PhotosShare          *PhotosShareApi
+	PostgresDatabase     *PostgresDatabaseApi
+	Pricing              *PricingApi
+	PrivateDns           *PrivateDnsApi
+	PrivateRegions       *PrivateRegionsApi
+	Profile              *ProfileApi
+	Pulse                *PulseApi
+	RecentResources      *RecentResourcesApi
+	RegionalCustomerKeys *RegionalCustomerKeysApi
+	RegionalHealth       *RegionalHealthApi
+	RegionalPlatformKeys *RegionalPlatformKeysApi
+	Regions              *RegionsApi
+	ResourceGovernance   *ResourceGovernanceApi
+	ResourceGroups       *ResourceGroupsApi
+	ResourceMetrics      *ResourceMetricsApi
+	ResourceOperations   *ResourceOperationsApi
+	Sandbox              *SandboxApi
+	Search               *SearchApi
+	SecondStep           *SecondStepApi
+	ServiceBus           *ServiceBusApi
+	Slack                *SlackApi
+	Storage              *StorageApi
+	StorageAccount       *StorageAccountApi
+	StorageData          *StorageDataApi
+	StorageImport        *StorageImportApi
+	StorageObject        *StorageObjectApi
+	StreamAnalytics      *StreamAnalyticsApi
+	StreamPipeline       *StreamPipelineApi
+	Streaming            *StreamingApi
+	Subscription         *SubscriptionApi
+	Support              *SupportApi
+	SupportQueue         *SupportQueueApi
+	Telemetry            *TelemetryApi
+	TopUp                *TopUpApi
+	Upload               *UploadApi
+	UrlAdmin             *UrlAdminApi
+	UrlApp               *UrlAppApi
+	VPNGateway           *VPNGatewayApi
+	VXLAN                *VXLANApi
+	VirtualMachine       *VirtualMachineApi
+	VirtualNetwork       *VirtualNetworkApi
+	VmConsole            *VmConsoleApi
+	VmDataDisk           *VmDataDiskApi
+	VmDnsName            *VmDnsNameApi
+	VmIso                *VmIsoApi
+	VmNetwork            *VmNetworkApi
+	VmOperations         *VmOperationsApi
+	Vpn                  *VpnApi
+	VpnApp               *VpnAppApi
+	VpnRegion            *VpnRegionApi
+	Webmail              *WebmailApi
+	Widget               *WidgetApi
+	Workplace            *WorkplaceApi
+	Yugabyte             *YugabyteApi
 }
 
 func newAPI(c *Client) *Api {
 	return &Api{
-		AccessControl:       &AccessControlApi{c: c},
-		Account:             &AccountApi{c: c},
-		Admin:               &AdminApi{c: c},
-		AdminData:           &AdminDataApi{c: c},
-		AdminDns:            &AdminDnsApi{c: c},
-		AdminInfrastructure: &AdminInfrastructureApi{c: c},
-		Advisor:             &AdvisorApi{c: c},
-		Analytics:           &AnalyticsApi{c: c},
-		ApiManagement:       &ApiManagementApi{c: c},
-		Assistant:           &AssistantApi{c: c},
-		Bastion:             &BastionApi{c: c},
-		BillingWebhook:      &BillingWebhookApi{c: c},
-		Cache:               &CacheApi{c: c},
-		Cards:               &CardsApi{c: c},
-		CloudShell:          &CloudShellApi{c: c},
-		CloudSubscription:   &CloudSubscriptionApi{c: c},
-		CommonServices:      &CommonServicesApi{c: c},
-		Communication:       &CommunicationApi{c: c},
-		ContainerApp:        &ContainerAppApi{c: c},
-		ContainerJobs:       &ContainerJobsApi{c: c},
-		ContainerRegistry:   &ContainerRegistryApi{c: c},
-		Containers:          &ContainersApi{c: c},
-		CostTracking:        &CostTrackingApi{c: c},
-		CreateResource:      &CreateResourceApi{c: c},
-		Deployment:          &DeploymentApi{c: c},
-		DockerImages:        &DockerImagesApi{c: c},
-		Downloads:           &DownloadsApi{c: c},
-		Dps:                 &DpsApi{c: c},
-		Fx:                  &FxApi{c: c},
-		Groups:              &GroupsApi{c: c},
-		HierarchyView:       &HierarchyViewApi{c: c},
-		HiokCloudGroups:     &HiokCloudGroupsApi{c: c},
-		HiokCloudHierarchy:  &HiokCloudHierarchyApi{c: c},
-		HiokId:              &HiokIdApi{c: c},
-		HiokUsers:           &HiokUsersApi{c: c},
-		Hybrid:              &HybridApi{c: c},
-		Identity:            &IdentityApi{c: c},
-		Infrastructure:      &InfrastructureApi{c: c},
-		Integrations:        &IntegrationsApi{c: c},
-		IoTDeviceGateway:    &IoTDeviceGatewayApi{c: c},
-		IoTHub:              &IoTHubApi{c: c},
-		IoTHubDevice:        &IoTHubDeviceApi{c: c},
-		IoTHubDiagnostics:   &IoTHubDiagnosticsApi{c: c},
-		IoTHubManagement:    &IoTHubManagementApi{c: c},
-		IoTHubProtocol:      &IoTHubProtocolApi{c: c},
-		K9sConsole:          &K9sConsoleApi{c: c},
-		KeyVault:            &KeyVaultApi{c: c},
-		Kubernetes:          &KubernetesApi{c: c},
-		MailAdmin:           &MailAdminApi{c: c},
-		Marketplace:         &MarketplaceApi{c: c},
-		Metrics:             &MetricsApi{c: c},
-		Mongo:               &MongoApi{c: c},
-		MySqlDatabase:       &MySqlDatabaseApi{c: c},
-		NetworkAccess:       &NetworkAccessApi{c: c},
-		Notification:        &NotificationApi{c: c},
-		OAuth:               &OAuthApi{c: c},
-		OVS:                 &OVSApi{c: c},
-		Oidc:                &OidcApi{c: c},
-		Panel:               &PanelApi{c: c},
-		PostgresDatabase:    &PostgresDatabaseApi{c: c},
-		Pricing:             &PricingApi{c: c},
-		Profile:             &ProfileApi{c: c},
-		Pulse:               &PulseApi{c: c},
-		RecentResources:     &RecentResourcesApi{c: c},
-		ResourceGovernance:  &ResourceGovernanceApi{c: c},
-		ResourceGroups:      &ResourceGroupsApi{c: c},
-		ResourceMetrics:     &ResourceMetricsApi{c: c},
-		ResourceOperations:  &ResourceOperationsApi{c: c},
-		Sandbox:             &SandboxApi{c: c},
-		Search:              &SearchApi{c: c},
-		ServiceBus:          &ServiceBusApi{c: c},
-		Slack:               &SlackApi{c: c},
-		SqlServerDatabase:   &SqlServerDatabaseApi{c: c},
-		Storage:             &StorageApi{c: c},
-		StorageAccount:      &StorageAccountApi{c: c},
-		StorageData:         &StorageDataApi{c: c},
-		StorageObject:       &StorageObjectApi{c: c},
-		StreamAnalytics:     &StreamAnalyticsApi{c: c},
-		StreamPipeline:      &StreamPipelineApi{c: c},
-		Streaming:           &StreamingApi{c: c},
-		Subscription:        &SubscriptionApi{c: c},
-		Support:             &SupportApi{c: c},
-		SupportQueue:        &SupportQueueApi{c: c},
-		Upload:              &UploadApi{c: c},
-		VPNGateway:          &VPNGatewayApi{c: c},
-		VXLAN:               &VXLANApi{c: c},
-		VirtualMachine:      &VirtualMachineApi{c: c},
-		VirtualNetwork:      &VirtualNetworkApi{c: c},
-		VmConsole:           &VmConsoleApi{c: c},
-		VmNetwork:           &VmNetworkApi{c: c},
-		VmOperations:        &VmOperationsApi{c: c},
-		Webmail:             &WebmailApi{c: c},
-		Widget:              &WidgetApi{c: c},
-		Yugabyte:            &YugabyteApi{c: c},
+		AccessControl:        &AccessControlApi{c: c},
+		Account:              &AccountApi{c: c},
+		Admin:                &AdminApi{c: c},
+		AdminAnalytics:       &AdminAnalyticsApi{c: c},
+		AdminData:            &AdminDataApi{c: c},
+		AdminDns:             &AdminDnsApi{c: c},
+		AdminInfrastructure:  &AdminInfrastructureApi{c: c},
+		AdminLicensing:       &AdminLicensingApi{c: c},
+		AdminMachines:        &AdminMachinesApi{c: c},
+		AdminMail:            &AdminMailApi{c: c},
+		AdminPayments:        &AdminPaymentsApi{c: c},
+		AdminVerification:    &AdminVerificationApi{c: c},
+		AdminVpn:             &AdminVpnApi{c: c},
+		Advisor:              &AdvisorApi{c: c},
+		AiConsole:            &AiConsoleApi{c: c},
+		AiOpenAi:             &AiOpenAiApi{c: c},
+		AiPublic:             &AiPublicApi{c: c},
+		AiSuites:             &AiSuitesApi{c: c},
+		AiWorkspace:          &AiWorkspaceApi{c: c},
+		Analytics:            &AnalyticsApi{c: c},
+		ApiManagement:        &ApiManagementApi{c: c},
+		Assistant:            &AssistantApi{c: c},
+		Bastion:              &BastionApi{c: c},
+		BillingWebhook:       &BillingWebhookApi{c: c},
+		Cache:                &CacheApi{c: c},
+		Cards:                &CardsApi{c: c},
+		CloudShell:           &CloudShellApi{c: c},
+		CloudSubscription:    &CloudSubscriptionApi{c: c},
+		CommonServices:       &CommonServicesApi{c: c},
+		Communication:        &CommunicationApi{c: c},
+		ContainerApp:         &ContainerAppApi{c: c},
+		ContainerJobs:        &ContainerJobsApi{c: c},
+		ContainerRegistry:    &ContainerRegistryApi{c: c},
+		Containers:           &ContainersApi{c: c},
+		CostTracking:         &CostTrackingApi{c: c},
+		CreateResource:       &CreateResourceApi{c: c},
+		Deployment:           &DeploymentApi{c: c},
+		DockerImages:         &DockerImagesApi{c: c},
+		Downloads:            &DownloadsApi{c: c},
+		Dps:                  &DpsApi{c: c},
+		Enquiries:            &EnquiriesApi{c: c},
+		Erp:                  &ErpApi{c: c},
+		ExternalMail:         &ExternalMailApi{c: c},
+		Fx:                   &FxApi{c: c},
+		Groups:               &GroupsApi{c: c},
+		HierarchyView:        &HierarchyViewApi{c: c},
+		HiokCloudGroups:      &HiokCloudGroupsApi{c: c},
+		HiokCloudHierarchy:   &HiokCloudHierarchyApi{c: c},
+		HiokId:               &HiokIdApi{c: c},
+		HiokUsers:            &HiokUsersApi{c: c},
+		Hybrid:               &HybridApi{c: c},
+		Identity:             &IdentityApi{c: c},
+		IdentityVerification: &IdentityVerificationApi{c: c},
+		Infrastructure:       &InfrastructureApi{c: c},
+		Installation:         &InstallationApi{c: c},
+		Integrations:         &IntegrationsApi{c: c},
+		IoTDeviceGateway:     &IoTDeviceGatewayApi{c: c},
+		IoTHub:               &IoTHubApi{c: c},
+		IoTHubDevice:         &IoTHubDeviceApi{c: c},
+		IoTHubDiagnostics:    &IoTHubDiagnosticsApi{c: c},
+		IoTHubManagement:     &IoTHubManagementApi{c: c},
+		IoTHubProtocol:       &IoTHubProtocolApi{c: c},
+		IphoneProfile:        &IphoneProfileApi{c: c},
+		K9sConsole:           &K9sConsoleApi{c: c},
+		KeyVault:             &KeyVaultApi{c: c},
+		Kubernetes:           &KubernetesApi{c: c},
+		KubernetesManagement: &KubernetesManagementApi{c: c},
+		Machines:             &MachinesApi{c: c},
+		MailAdmin:            &MailAdminApi{c: c},
+		Marketplace:          &MarketplaceApi{c: c},
+		Mesh:                 &MeshApi{c: c},
+		Metrics:              &MetricsApi{c: c},
+		Mongo:                &MongoApi{c: c},
+		MySqlDatabase:        &MySqlDatabaseApi{c: c},
+		NetworkAccess:        &NetworkAccessApi{c: c},
+		NetworkInterface:     &NetworkInterfaceApi{c: c},
+		NetworkPresence:      &NetworkPresenceApi{c: c},
+		NetworkSecurityGroup: &NetworkSecurityGroupApi{c: c},
+		Notification:         &NotificationApi{c: c},
+		OAuth:                &OAuthApi{c: c},
+		OVS:                  &OVSApi{c: c},
+		Oidc:                 &OidcApi{c: c},
+		Panel:                &PanelApi{c: c},
+		PhotosApp:            &PhotosAppApi{c: c},
+		PhotosShare:          &PhotosShareApi{c: c},
+		PostgresDatabase:     &PostgresDatabaseApi{c: c},
+		Pricing:              &PricingApi{c: c},
+		PrivateDns:           &PrivateDnsApi{c: c},
+		PrivateRegions:       &PrivateRegionsApi{c: c},
+		Profile:              &ProfileApi{c: c},
+		Pulse:                &PulseApi{c: c},
+		RecentResources:      &RecentResourcesApi{c: c},
+		RegionalCustomerKeys: &RegionalCustomerKeysApi{c: c},
+		RegionalHealth:       &RegionalHealthApi{c: c},
+		RegionalPlatformKeys: &RegionalPlatformKeysApi{c: c},
+		Regions:              &RegionsApi{c: c},
+		ResourceGovernance:   &ResourceGovernanceApi{c: c},
+		ResourceGroups:       &ResourceGroupsApi{c: c},
+		ResourceMetrics:      &ResourceMetricsApi{c: c},
+		ResourceOperations:   &ResourceOperationsApi{c: c},
+		Sandbox:              &SandboxApi{c: c},
+		Search:               &SearchApi{c: c},
+		SecondStep:           &SecondStepApi{c: c},
+		ServiceBus:           &ServiceBusApi{c: c},
+		Slack:                &SlackApi{c: c},
+		Storage:              &StorageApi{c: c},
+		StorageAccount:       &StorageAccountApi{c: c},
+		StorageData:          &StorageDataApi{c: c},
+		StorageImport:        &StorageImportApi{c: c},
+		StorageObject:        &StorageObjectApi{c: c},
+		StreamAnalytics:      &StreamAnalyticsApi{c: c},
+		StreamPipeline:       &StreamPipelineApi{c: c},
+		Streaming:            &StreamingApi{c: c},
+		Subscription:         &SubscriptionApi{c: c},
+		Support:              &SupportApi{c: c},
+		SupportQueue:         &SupportQueueApi{c: c},
+		Telemetry:            &TelemetryApi{c: c},
+		TopUp:                &TopUpApi{c: c},
+		Upload:               &UploadApi{c: c},
+		UrlAdmin:             &UrlAdminApi{c: c},
+		UrlApp:               &UrlAppApi{c: c},
+		VPNGateway:           &VPNGatewayApi{c: c},
+		VXLAN:                &VXLANApi{c: c},
+		VirtualMachine:       &VirtualMachineApi{c: c},
+		VirtualNetwork:       &VirtualNetworkApi{c: c},
+		VmConsole:            &VmConsoleApi{c: c},
+		VmDataDisk:           &VmDataDiskApi{c: c},
+		VmDnsName:            &VmDnsNameApi{c: c},
+		VmIso:                &VmIsoApi{c: c},
+		VmNetwork:            &VmNetworkApi{c: c},
+		VmOperations:         &VmOperationsApi{c: c},
+		Vpn:                  &VpnApi{c: c},
+		VpnApp:               &VpnAppApi{c: c},
+		VpnRegion:            &VpnRegionApi{c: c},
+		Webmail:              &WebmailApi{c: c},
+		Widget:               &WidgetApi{c: c},
+		Workplace:            &WorkplaceApi{c: c},
+		Yugabyte:             &YugabyteApi{c: c},
 	}
 }
 
@@ -328,6 +416,11 @@ func (a *AccountApi) TenantDeletionStatus(ctx context.Context, query Query) (jso
 // AdminApi holds the Admin operations.
 type AdminApi struct{ c *Client }
 
+// EndSignInWait — End sign in wait. [POST /api/Admin/sign-in-wait/end].
+func (a *AdminApi) EndSignInWait(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Admin/sign-in-wait/end", body, nil)
+}
+
 // Grant — Grant. [POST /api/Admin/access].
 func (a *AdminApi) Grant(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Admin/access", body, nil)
@@ -346,6 +439,59 @@ func (a *AdminApi) Me(ctx context.Context) (json.RawMessage, error) {
 // Revoke — Revoke. [DELETE /api/Admin/access/{id}].
 func (a *AdminApi) Revoke(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "DELETE", "/api/Admin/access/"+segment(id_, false), nil, nil)
+}
+
+// SecondStepOff — Second step off. [POST /api/Admin/second-step/off].
+func (a *AdminApi) SecondStepOff(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Admin/second-step/off", body, nil)
+}
+
+// SignInWait — Sign in wait. [GET /api/Admin/sign-in-wait]. Query keys: email.
+func (a *AdminApi) SignInWait(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Admin/sign-in-wait", nil, query)
+}
+
+// AdminAnalyticsApi holds the AdminAnalytics operations.
+type AdminAnalyticsApi struct{ c *Client }
+
+// Audience — Audience. [GET /api/admin/analytics/audience]. Query keys: days, region, country, product.
+func (a *AdminAnalyticsApi) Audience(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/audience", nil, query)
+}
+
+// Consent — Consent. [GET /api/admin/analytics/consent]. Query keys: days.
+func (a *AdminAnalyticsApi) Consent(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/consent", nil, query)
+}
+
+// Heatmap — Heatmap. [GET /api/admin/analytics/heatmap]. Query keys: path, days, device.
+func (a *AdminAnalyticsApi) Heatmap(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/heatmap", nil, query)
+}
+
+// Overview — Overview. [GET /api/admin/analytics/overview]. Query keys: days, region, country, product.
+func (a *AdminAnalyticsApi) Overview(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/overview", nil, query)
+}
+
+// People — People. [GET /api/admin/analytics/people]. Query keys: days, q, region, country, product, anonymous.
+func (a *AdminAnalyticsApi) People(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/people", nil, query)
+}
+
+// Replay — Replay. [GET /api/admin/analytics/sessions/{sessionId}/replay].
+func (a *AdminAnalyticsApi) Replay(ctx context.Context, sessionId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/sessions/"+segment(sessionId, false)+"/replay", nil, nil)
+}
+
+// Searches — Searches. [GET /api/admin/analytics/searches]. Query keys: days, region, country.
+func (a *AdminAnalyticsApi) Searches(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/searches", nil, query)
+}
+
+// Timeline — Timeline. [GET /api/admin/analytics/timeline]. Query keys: email, visitor, days.
+func (a *AdminAnalyticsApi) Timeline(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/analytics/timeline", nil, query)
 }
 
 // AdminDataApi holds the AdminData operations.
@@ -396,6 +542,11 @@ func (a *AdminDnsApi) Upsert(ctx context.Context, body any) (json.RawMessage, er
 
 // AdminInfrastructureApi holds the AdminInfrastructure operations.
 type AdminInfrastructureApi struct{ c *Client }
+
+// Backups — Backups. [GET /api/admin/infrastructure/backups]. Query keys: region.
+func (a *AdminInfrastructureApi) Backups(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/infrastructure/backups", nil, query)
+}
 
 // Bridges — Bridges. [GET /api/admin/infrastructure/bridges]. Query keys: region.
 func (a *AdminInfrastructureApi) Bridges(ctx context.Context, query Query) (json.RawMessage, error) {
@@ -467,6 +618,16 @@ func (a *AdminInfrastructureApi) Networks(ctx context.Context, query Query) (jso
 	return a.c.Call(ctx, "GET", "/api/admin/infrastructure/networks", nil, query)
 }
 
+// StartBackup — Start backup. [POST /api/admin/infrastructure/backups]. Query keys: region.
+func (a *AdminInfrastructureApi) StartBackup(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/infrastructure/backups", body, query)
+}
+
+// Storage — Storage. [GET /api/admin/infrastructure/storage]. Query keys: region.
+func (a *AdminInfrastructureApi) Storage(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/infrastructure/storage", nil, query)
+}
+
 // VirtualMachines — Virtual machines. [GET /api/admin/infrastructure/vms]. Query keys: region.
 func (a *AdminInfrastructureApi) VirtualMachines(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/admin/infrastructure/vms", nil, query)
@@ -475,6 +636,164 @@ func (a *AdminInfrastructureApi) VirtualMachines(ctx context.Context, query Quer
 // Volumes — Volumes. [GET /api/admin/infrastructure/volumes]. Query keys: region.
 func (a *AdminInfrastructureApi) Volumes(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/admin/infrastructure/volumes", nil, query)
+}
+
+// AdminLicensingApi holds the AdminLicensing operations.
+type AdminLicensingApi struct{ c *Client }
+
+// Enquiries — Enquiries. [GET /api/admin/licensing/enquiries]. Query keys: status.
+func (a *AdminLicensingApi) Enquiries(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/licensing/enquiries", nil, query)
+}
+
+// Issue — Issue. [POST /api/admin/licensing/licences].
+func (a *AdminLicensingApi) Issue(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/licensing/licences", body, nil)
+}
+
+// Key — Key. [GET /api/admin/licensing/licences/{id}/key].
+func (a *AdminLicensingApi) Key(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/licensing/licences/"+segment(id_, false)+"/key", nil, nil)
+}
+
+// Licences — Licences. [GET /api/admin/licensing/licences].
+func (a *AdminLicensingApi) Licences(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/licensing/licences", nil, nil)
+}
+
+// Revoke — Revoke. [POST /api/admin/licensing/licences/{id}/revoke].
+func (a *AdminLicensingApi) Revoke(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/licensing/licences/"+segment(id_, false)+"/revoke", body, nil)
+}
+
+// UpdateEnquiry — Update enquiry. [PUT /api/admin/licensing/enquiries/{id}].
+func (a *AdminLicensingApi) UpdateEnquiry(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/admin/licensing/enquiries/"+segment(id_, false), body, nil)
+}
+
+// Verify — Verify. [POST /api/admin/licensing/verify].
+func (a *AdminLicensingApi) Verify(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/licensing/verify", body, nil)
+}
+
+// AdminMachinesApi holds the AdminMachines operations.
+type AdminMachinesApi struct{ c *Client }
+
+// CloseMonth — Close month. [POST /api/admin/machines/payouts/close-month].
+func (a *AdminMachinesApi) CloseMonth(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/machines/payouts/close-month", body, nil)
+}
+
+// List — List. [GET /api/admin/machines].
+func (a *AdminMachinesApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/machines", nil, nil)
+}
+
+// Paid — Paid. [POST /api/admin/machines/payouts/{id}/paid].
+func (a *AdminMachinesApi) Paid(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/machines/payouts/"+segment(id_, false)+"/paid", body, nil)
+}
+
+// Review — Review. [POST /api/admin/machines/{id}/review].
+func (a *AdminMachinesApi) Review(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/machines/"+segment(id_, false)+"/review", body, nil)
+}
+
+// Terms — Terms. [PUT /api/admin/machines/{id}/terms].
+func (a *AdminMachinesApi) Terms(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/admin/machines/"+segment(id_, false)+"/terms", body, nil)
+}
+
+// AdminMailApi holds the AdminMail operations.
+type AdminMailApi struct{ c *Client }
+
+// Accounts — Accounts. [GET /api/admin/mail/accounts].
+func (a *AdminMailApi) Accounts(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/mail/accounts", nil, nil)
+}
+
+// Attachment — Attachment. [GET /api/admin/mail/accounts/{accountId}/messages/{id}/attachments/{attachmentId}].
+func (a *AdminMailApi) Attachment(ctx context.Context, accountId string, id_ string, attachmentId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/mail/accounts/"+segment(accountId, false)+"/messages/"+segment(id_, false)+"/attachments/"+segment(attachmentId, false), nil, nil)
+}
+
+// Message — Message. [GET /api/admin/mail/accounts/{accountId}/messages/{id}].
+func (a *AdminMailApi) Message(ctx context.Context, accountId string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/mail/accounts/"+segment(accountId, false)+"/messages/"+segment(id_, false), nil, nil)
+}
+
+// Messages — Messages. [GET /api/admin/mail/accounts/{accountId}/messages]. Query keys: folderId, q, page, pageSize.
+func (a *AdminMailApi) Messages(ctx context.Context, accountId string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/mail/accounts/"+segment(accountId, false)+"/messages", nil, query)
+}
+
+// AdminPaymentsApi holds the AdminPayments operations.
+type AdminPaymentsApi struct{ c *Client }
+
+// Approve — Approve. [POST /api/admin/payments/upi/{id}/approve].
+func (a *AdminPaymentsApi) Approve(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/payments/upi/"+segment(id_, false)+"/approve", body, nil)
+}
+
+// List — List. [GET /api/admin/payments/upi]. Query keys: status.
+func (a *AdminPaymentsApi) List(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/payments/upi", nil, query)
+}
+
+// Reject — Reject. [POST /api/admin/payments/upi/{id}/reject].
+func (a *AdminPaymentsApi) Reject(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/payments/upi/"+segment(id_, false)+"/reject", body, nil)
+}
+
+// UnmatchedAlerts — Unmatched alerts. [GET /api/admin/payments/upi/alerts].
+func (a *AdminPaymentsApi) UnmatchedAlerts(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/payments/upi/alerts", nil, nil)
+}
+
+// AdminVerificationApi holds the AdminVerification operations.
+type AdminVerificationApi struct{ c *Client }
+
+// Approve — Approve. [POST /api/admin/verification/{id}/approve].
+func (a *AdminVerificationApi) Approve(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/verification/"+segment(id_, false)+"/approve", nil, nil)
+}
+
+// Document — Document. [GET /api/admin/verification/{id}/documents/{documentId}].
+func (a *AdminVerificationApi) Document(ctx context.Context, id_ string, documentId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/verification/"+segment(id_, false)+"/documents/"+segment(documentId, false), nil, nil)
+}
+
+// List — List. [GET /api/admin/verification]. Query keys: status.
+func (a *AdminVerificationApi) List(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/verification", nil, query)
+}
+
+// Reject — Reject. [POST /api/admin/verification/{id}/reject].
+func (a *AdminVerificationApi) Reject(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/verification/"+segment(id_, false)+"/reject", body, nil)
+}
+
+// AdminVpnApi holds the AdminVpn operations.
+type AdminVpnApi struct{ c *Client }
+
+// Block — Block. [POST /api/admin/vpn/block].
+func (a *AdminVpnApi) Block(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/vpn/block", body, nil)
+}
+
+// Grant — Grant. [POST /api/admin/vpn/grant].
+func (a *AdminVpnApi) Grant(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/vpn/grant", body, nil)
+}
+
+// LookUp — Look up. [POST /api/admin/vpn/look-up].
+func (a *AdminVpnApi) LookUp(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/vpn/look-up", body, nil)
+}
+
+// Overview — Overview. [GET /api/admin/vpn].
+func (a *AdminVpnApi) Overview(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/vpn", nil, nil)
 }
 
 // AdvisorApi holds the Advisor operations.
@@ -513,6 +832,516 @@ func (a *AdvisorApi) Tasks(ctx context.Context) (json.RawMessage, error) {
 // UpdateTask — Update task. [PATCH /api/advisor/tasks/{id}].
 func (a *AdvisorApi) UpdateTask(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PATCH", "/api/advisor/tasks/"+segment(id_, false), body, nil)
+}
+
+// AiConsoleApi holds the AiConsole operations.
+type AiConsoleApi struct{ c *Client }
+
+// AddConnection — Add connection. [POST /api/ai/connections]. Query keys: suiteId.
+func (a *AiConsoleApi) AddConnection(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/connections", body, query)
+}
+
+// AddGuardrail — Add guardrail. [POST /api/ai/guardrails]. Query keys: suiteId.
+func (a *AiConsoleApi) AddGuardrail(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/guardrails", body, query)
+}
+
+// Catalog — Catalog. [GET /api/ai/catalog].
+func (a *AiConsoleApi) Catalog(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/catalog", nil, nil)
+}
+
+// Connections — Connections. [GET /api/ai/connections]. Query keys: suiteId.
+func (a *AiConsoleApi) Connections(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/connections", nil, query)
+}
+
+// CreateKey — Create key. [POST /api/ai/keys]. Query keys: suiteId.
+func (a *AiConsoleApi) CreateKey(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/keys", body, query)
+}
+
+// DeleteConnection — Delete connection. [DELETE /api/ai/connections/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) DeleteConnection(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/connections/"+segment(id_, false), nil, query)
+}
+
+// DeleteGuardrail — Delete guardrail. [DELETE /api/ai/guardrails/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) DeleteGuardrail(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/guardrails/"+segment(id_, false), nil, query)
+}
+
+// GetSettings — Get settings. [GET /api/ai/settings]. Query keys: suiteId.
+func (a *AiConsoleApi) GetSettings(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/settings", nil, query)
+}
+
+// Guardrails — Guardrails. [GET /api/ai/guardrails]. Query keys: suiteId.
+func (a *AiConsoleApi) Guardrails(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/guardrails", nil, query)
+}
+
+// HfFiles — Hf files. [GET /api/ai/hf/files]. Query keys: repo, suiteId.
+func (a *AiConsoleApi) HfFiles(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/hf/files", nil, query)
+}
+
+// HfSearch — Hf search. [GET /api/ai/hf/search]. Query keys: q, kind, suiteId.
+func (a *AiConsoleApi) HfSearch(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/hf/search", nil, query)
+}
+
+// Keys — Keys. [GET /api/ai/keys]. Query keys: suiteId.
+func (a *AiConsoleApi) Keys(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/keys", nil, query)
+}
+
+// Models — Models. [GET /api/ai/models]. Query keys: suiteId.
+func (a *AiConsoleApi) Models(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/models", nil, query)
+}
+
+// Overview — Overview. [GET /api/ai/overview]. Query keys: suiteId.
+func (a *AiConsoleApi) Overview(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/overview", nil, query)
+}
+
+// Playground — Playground. [POST /api/ai/playground/chat]. Query keys: suiteId.
+func (a *AiConsoleApi) Playground(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/playground/chat", nil, query)
+}
+
+// PlaygroundEmbeddings — Playground embeddings. [POST /api/ai/playground/embeddings]. Query keys: suiteId.
+func (a *AiConsoleApi) PlaygroundEmbeddings(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/playground/embeddings", body, query)
+}
+
+// Providers — Providers. [GET /api/ai/providers].
+func (a *AiConsoleApi) Providers(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/providers", nil, nil)
+}
+
+// PutSettings — Put settings. [PUT /api/ai/settings]. Query keys: suiteId.
+func (a *AiConsoleApi) PutSettings(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/settings", body, query)
+}
+
+// Requests — Requests. [GET /api/ai/requests]. Query keys: suiteId, page, status, model.
+func (a *AiConsoleApi) Requests(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/requests", nil, query)
+}
+
+// RevokeKey — Revoke key. [DELETE /api/ai/keys/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) RevokeKey(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/keys/"+segment(id_, false), nil, query)
+}
+
+// Score — Score. [POST /api/ai/traces/{id}/scores]. Query keys: suiteId.
+func (a *AiConsoleApi) Score(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/traces/"+segment(id_, false)+"/scores", body, query)
+}
+
+// Subscriptions — Subscriptions. [GET /api/ai/subscriptions].
+func (a *AiConsoleApi) Subscriptions(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/subscriptions", nil, nil)
+}
+
+// TestConnection — Test connection. [POST /api/ai/connections/{id}/test]. Query keys: suiteId.
+func (a *AiConsoleApi) TestConnection(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/connections/"+segment(id_, false)+"/test", nil, query)
+}
+
+// TestGuardrail — Test guardrail. [POST /api/ai/guardrails/test]. Query keys: suiteId.
+func (a *AiConsoleApi) TestGuardrail(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/guardrails/test", body, query)
+}
+
+// Trace — Trace. [GET /api/ai/traces/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) Trace(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/traces/"+segment(id_, false), nil, query)
+}
+
+// Traces — Traces. [GET /api/ai/traces]. Query keys: suiteId, q, source, status, session, page.
+func (a *AiConsoleApi) Traces(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/traces", nil, query)
+}
+
+// UpdateConnection — Update connection. [PUT /api/ai/connections/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) UpdateConnection(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/connections/"+segment(id_, false), body, query)
+}
+
+// UpdateGuardrail — Update guardrail. [PUT /api/ai/guardrails/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) UpdateGuardrail(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/guardrails/"+segment(id_, false), body, query)
+}
+
+// UpdateKey — Update key. [PUT /api/ai/keys/{id}]. Query keys: suiteId.
+func (a *AiConsoleApi) UpdateKey(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/keys/"+segment(id_, false), body, query)
+}
+
+// Usage — Usage. [GET /api/ai/usage]. Query keys: suiteId, days.
+func (a *AiConsoleApi) Usage(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/usage", nil, query)
+}
+
+// AiOpenAiApi holds the AiOpenAi operations.
+type AiOpenAiApi struct{ c *Client }
+
+// AgentRun — Agent run. [GET /api/ai/v1/agents/runs/{id}].
+func (a *AiOpenAiApi) AgentRun(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/v1/agents/runs/"+segment(id_, false), nil, nil)
+}
+
+// Chat — Chat. [POST /api/ai/v1/chat/completions].
+func (a *AiOpenAiApi) Chat(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/v1/chat/completions", nil, nil)
+}
+
+// Embeddings — Embeddings. [POST /api/ai/v1/embeddings].
+func (a *AiOpenAiApi) Embeddings(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/v1/embeddings", nil, nil)
+}
+
+// Models — Models. [GET /api/ai/v1/models].
+func (a *AiOpenAiApi) Models(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/v1/models", nil, nil)
+}
+
+// RunAgent — Run agent. [POST /api/ai/v1/agents/{name}/runs].
+func (a *AiOpenAiApi) RunAgent(ctx context.Context, name string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/v1/agents/"+segment(name, false)+"/runs", nil, nil)
+}
+
+// RunWorkflow — Run workflow. [POST /api/ai/v1/workflows/{name}/runs].
+func (a *AiOpenAiApi) RunWorkflow(ctx context.Context, name string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/v1/workflows/"+segment(name, false)+"/runs", nil, nil)
+}
+
+// AiPublicApi holds the AiPublic operations.
+type AiPublicApi struct{ c *Client }
+
+// AppAuth — App auth. [GET /api/ai/apps/auth].
+func (a *AiPublicApi) AppAuth(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/apps/auth", nil, nil)
+}
+
+// AppLaunch — App launch. [GET /api/ai/apps/launch]. Query keys: t.
+func (a *AiPublicApi) AppLaunch(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/apps/launch", nil, query)
+}
+
+// JobReport — Job report. [POST /api/ai/jobs/{id}/report].
+func (a *AiPublicApi) JobReport(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/jobs/"+segment(id_, false)+"/report", body, nil)
+}
+
+// LangfuseHealth — Langfuse health. [GET /api/ai/langfuse/api/public/health].
+func (a *AiPublicApi) LangfuseHealth(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/langfuse/api/public/health", nil, nil)
+}
+
+// LangfuseIngest — Langfuse ingest. [POST /api/ai/langfuse/api/public/ingestion].
+func (a *AiPublicApi) LangfuseIngest(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/langfuse/api/public/ingestion", body, nil)
+}
+
+// LangfuseProjects — Langfuse projects. [GET /api/ai/langfuse/api/public/projects].
+func (a *AiPublicApi) LangfuseProjects(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/langfuse/api/public/projects", nil, nil)
+}
+
+// Mcp — Mcp. [POST /api/ai/mcp].
+func (a *AiPublicApi) Mcp(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/mcp", nil, nil)
+}
+
+// McpGet — Mcp get. [GET /api/ai/mcp].
+func (a *AiPublicApi) McpGet(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/mcp", nil, nil)
+}
+
+// Otlp — Otlp. [POST /api/ai/otel/v1/traces].
+func (a *AiPublicApi) Otlp(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/otel/v1/traces", nil, nil)
+}
+
+// OtlpPost — Otlp post. [POST /api/ai/langfuse/api/public/otel/v1/traces].
+func (a *AiPublicApi) OtlpPost(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/langfuse/api/public/otel/v1/traces", nil, nil)
+}
+
+// AiSuitesApi holds the AiSuites operations.
+type AiSuitesApi struct{ c *Client }
+
+// ByApp — By app. [GET /api/ai/suites/by-app]. Query keys: host.
+func (a *AiSuitesApi) ByApp(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/suites/by-app", nil, query)
+}
+
+// Create — Create. [POST /api/ai/suites].
+func (a *AiSuitesApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/suites", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/ai/suites/{id}].
+func (a *AiSuitesApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/suites/"+segment(id_, false), nil, nil)
+}
+
+// Get — Get. [GET /api/ai/suites/{id}].
+func (a *AiSuitesApi) Get(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/suites/"+segment(id_, false), nil, nil)
+}
+
+// List — List. [GET /api/ai/suites].
+func (a *AiSuitesApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/suites", nil, nil)
+}
+
+// Update — Update. [PUT /api/ai/suites/{id}].
+func (a *AiSuitesApi) Update(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/suites/"+segment(id_, false), body, nil)
+}
+
+// AiWorkspaceApi holds the AiWorkspace operations.
+type AiWorkspaceApi struct{ c *Client }
+
+// AddMcp — Add mcp. [POST /api/ai/mcp-servers]. Query keys: suiteId.
+func (a *AiWorkspaceApi) AddMcp(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/mcp-servers", body, query)
+}
+
+// AgentRun — Agent run. [GET /api/ai/agent-runs/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) AgentRun(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/agent-runs/"+segment(id_, false), nil, query)
+}
+
+// AgentRuns — Agent runs. [GET /api/ai/agents/{id}/runs]. Query keys: suiteId.
+func (a *AiWorkspaceApi) AgentRuns(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/agents/"+segment(id_, false)+"/runs", nil, query)
+}
+
+// Agents — Agents. [GET /api/ai/agents]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Agents(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/agents", nil, query)
+}
+
+// AppLogs — App logs. [GET /api/ai/apps/{id}/logs]. Query keys: suiteId, tail.
+func (a *AiWorkspaceApi) AppLogs(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/apps/"+segment(id_, false)+"/logs", nil, query)
+}
+
+// Apps — Apps. [GET /api/ai/apps]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Apps(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/apps", nil, query)
+}
+
+// CancelAgentRun — Cancel agent run. [POST /api/ai/agent-runs/{id}/cancel]. Query keys: suiteId.
+func (a *AiWorkspaceApi) CancelAgentRun(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/agent-runs/"+segment(id_, false)+"/cancel", nil, query)
+}
+
+// CancelJob — Cancel job. [POST /api/ai/jobs/{id}/cancel]. Query keys: suiteId.
+func (a *AiWorkspaceApi) CancelJob(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/jobs/"+segment(id_, false)+"/cancel", nil, query)
+}
+
+// CreateAgent — Create agent. [POST /api/ai/agents]. Query keys: suiteId.
+func (a *AiWorkspaceApi) CreateAgent(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/agents", body, query)
+}
+
+// CreateDeployment — Create deployment. [POST /api/ai/deployments]. Query keys: suiteId.
+func (a *AiWorkspaceApi) CreateDeployment(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/deployments", body, query)
+}
+
+// CreateWorkflow — Create workflow. [POST /api/ai/workflows]. Query keys: suiteId.
+func (a *AiWorkspaceApi) CreateWorkflow(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/workflows", body, query)
+}
+
+// Dataset — Dataset. [GET /api/ai/datasets/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Dataset(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/datasets/"+segment(id_, false), nil, query)
+}
+
+// Datasets — Datasets. [GET /api/ai/datasets]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Datasets(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/datasets", nil, query)
+}
+
+// DeleteAgent — Delete agent. [DELETE /api/ai/agents/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteAgent(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/agents/"+segment(id_, false), nil, query)
+}
+
+// DeleteApp — Delete app. [DELETE /api/ai/apps/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteApp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/apps/"+segment(id_, false), nil, query)
+}
+
+// DeleteDataset — Delete dataset. [DELETE /api/ai/datasets/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteDataset(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/datasets/"+segment(id_, false), nil, query)
+}
+
+// DeleteDeployment — Delete deployment. [DELETE /api/ai/deployments/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteDeployment(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/deployments/"+segment(id_, false), nil, query)
+}
+
+// DeleteEval — Delete eval. [DELETE /api/ai/evals/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteEval(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/evals/"+segment(id_, false), nil, query)
+}
+
+// DeleteMcp — Delete mcp. [DELETE /api/ai/mcp-servers/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteMcp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/mcp-servers/"+segment(id_, false), nil, query)
+}
+
+// DeleteWorkflow — Delete workflow. [DELETE /api/ai/workflows/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) DeleteWorkflow(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/ai/workflows/"+segment(id_, false), nil, query)
+}
+
+// DeploymentLogs — Deployment logs. [GET /api/ai/deployments/{id}/logs]. Query keys: suiteId, replica, tail.
+func (a *AiWorkspaceApi) DeploymentLogs(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/deployments/"+segment(id_, false)+"/logs", nil, query)
+}
+
+// Deployments — Deployments. [GET /api/ai/deployments]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Deployments(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/deployments", nil, query)
+}
+
+// Eval — Eval. [GET /api/ai/evals/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Eval(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/evals/"+segment(id_, false), nil, query)
+}
+
+// Evals — Evals. [GET /api/ai/evals]. Query keys: suiteId, kind.
+func (a *AiWorkspaceApi) Evals(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/evals", nil, query)
+}
+
+// ImportHf — Import hf. [POST /api/ai/datasets/import-hf]. Query keys: suiteId.
+func (a *AiWorkspaceApi) ImportHf(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/datasets/import-hf", body, query)
+}
+
+// Job — Job. [GET /api/ai/jobs/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Job(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/jobs/"+segment(id_, false), nil, query)
+}
+
+// JobFile — Job file. [GET /api/ai/jobs/{id}/files]. Query keys: path, suiteId.
+func (a *AiWorkspaceApi) JobFile(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/jobs/"+segment(id_, false)+"/files", nil, query)
+}
+
+// Jobs — Jobs. [GET /api/ai/jobs]. Query keys: suiteId, kind.
+func (a *AiWorkspaceApi) Jobs(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/jobs", nil, query)
+}
+
+// LaunchApp — Launch app. [POST /api/ai/apps]. Query keys: suiteId.
+func (a *AiWorkspaceApi) LaunchApp(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/apps", body, query)
+}
+
+// McpServers — Mcp servers. [GET /api/ai/mcp-servers]. Query keys: suiteId.
+func (a *AiWorkspaceApi) McpServers(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/mcp-servers", nil, query)
+}
+
+// OpenApp — Open app. [POST /api/ai/apps/{id}/open]. Query keys: suiteId.
+func (a *AiWorkspaceApi) OpenApp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/apps/"+segment(id_, false)+"/open", nil, query)
+}
+
+// RefreshMcp — Refresh mcp. [POST /api/ai/mcp-servers/{id}/refresh]. Query keys: suiteId.
+func (a *AiWorkspaceApi) RefreshMcp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/mcp-servers/"+segment(id_, false)+"/refresh", nil, query)
+}
+
+// RunAgent — Run agent. [POST /api/ai/agents/{id}/runs]. Query keys: suiteId.
+func (a *AiWorkspaceApi) RunAgent(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/agents/"+segment(id_, false)+"/runs", body, query)
+}
+
+// RunWorkflow — Run workflow. [POST /api/ai/workflows/{id}/runs]. Query keys: suiteId.
+func (a *AiWorkspaceApi) RunWorkflow(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/workflows/"+segment(id_, false)+"/runs", body, query)
+}
+
+// StartApp — Start app. [POST /api/ai/apps/{id}/start]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StartApp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/apps/"+segment(id_, false)+"/start", nil, query)
+}
+
+// StartDeployment — Start deployment. [POST /api/ai/deployments/{id}/start]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StartDeployment(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/deployments/"+segment(id_, false)+"/start", nil, query)
+}
+
+// StartEval — Start eval. [POST /api/ai/evals]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StartEval(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/evals", body, query)
+}
+
+// StartJob — Start job. [POST /api/ai/jobs]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StartJob(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/jobs", body, query)
+}
+
+// StopApp — Stop app. [POST /api/ai/apps/{id}/stop]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StopApp(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/apps/"+segment(id_, false)+"/stop", nil, query)
+}
+
+// StopDeployment — Stop deployment. [POST /api/ai/deployments/{id}/stop]. Query keys: suiteId.
+func (a *AiWorkspaceApi) StopDeployment(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/ai/deployments/"+segment(id_, false)+"/stop", nil, query)
+}
+
+// UpdateAgent — Update agent. [PUT /api/ai/agents/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) UpdateAgent(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/agents/"+segment(id_, false), body, query)
+}
+
+// UpdateDeployment — Update deployment. [PUT /api/ai/deployments/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) UpdateDeployment(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/deployments/"+segment(id_, false), body, query)
+}
+
+// UpdateWorkflow — Update workflow. [PUT /api/ai/workflows/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) UpdateWorkflow(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/ai/workflows/"+segment(id_, false), body, query)
+}
+
+// UploadDataset — Upload dataset. [POST /api/ai/datasets]. Query keys: suiteId.
+func (a *AiWorkspaceApi) UploadDataset(ctx context.Context, form map[string]string, files map[string]FilePart, query Query) (json.RawMessage, error) {
+	return a.c.CallMultipart(ctx, "POST", "/api/ai/datasets", form, files, query)
+}
+
+// WorkflowRun — Workflow run. [GET /api/ai/workflow-runs/{id}]. Query keys: suiteId.
+func (a *AiWorkspaceApi) WorkflowRun(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/workflow-runs/"+segment(id_, false), nil, query)
+}
+
+// WorkflowRuns — Workflow runs. [GET /api/ai/workflows/{id}/runs]. Query keys: suiteId.
+func (a *AiWorkspaceApi) WorkflowRuns(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/workflows/"+segment(id_, false)+"/runs", nil, query)
+}
+
+// Workflows — Workflows. [GET /api/ai/workflows]. Query keys: suiteId.
+func (a *AiWorkspaceApi) Workflows(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ai/workflows", nil, query)
 }
 
 // AnalyticsApi holds the Analytics operations.
@@ -704,9 +1533,19 @@ func (a *AssistantApi) Ask(ctx context.Context, body any) (json.RawMessage, erro
 	return a.c.Call(ctx, "POST", "/api/assistant/ask", body, nil)
 }
 
+// Context — Context. [GET /api/assistant/context]. Query keys: part, focus.
+func (a *AssistantApi) Context(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/assistant/context", nil, query)
+}
+
 // Findings — Findings. [GET /api/assistant/findings].
 func (a *AssistantApi) Findings(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/assistant/findings", nil, nil)
+}
+
+// Form — Form. [POST /api/assistant/form].
+func (a *AssistantApi) Form(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/assistant/form", body, nil)
 }
 
 // Stream — Stream. [POST /api/assistant/stream].
@@ -745,6 +1584,11 @@ func (a *BastionApi) List(ctx context.Context) (json.RawMessage, error) {
 // ListSessions — List sessions. [GET /api/Bastion/{id}/sessions]. Query keys: limit.
 func (a *BastionApi) ListSessions(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Bastion/"+segment(id_, false)+"/sessions", nil, query)
+}
+
+// ListTargets — List targets. [GET /api/Bastion/{id}/targets].
+func (a *BastionApi) ListTargets(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Bastion/"+segment(id_, false)+"/targets", nil, nil)
 }
 
 // Refresh — Refresh. [POST /api/Bastion/{id}/refresh].
@@ -823,9 +1667,19 @@ func (a *CacheApi) Rotate(ctx context.Context, id_ string) (json.RawMessage, err
 	return a.c.Call(ctx, "POST", "/api/Cache/"+segment(id_, false)+"/keys/rotate", nil, nil)
 }
 
+// Start — Start. [POST /api/Cache/{id}/start].
+func (a *CacheApi) Start(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Cache/"+segment(id_, false)+"/start", nil, nil)
+}
+
 // Stats — Stats. [GET /api/Cache/{id}/stats]. Query keys: region.
 func (a *CacheApi) Stats(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Cache/"+segment(id_, false)+"/stats", nil, query)
+}
+
+// Stop — Stop. [POST /api/Cache/{id}/stop].
+func (a *CacheApi) Stop(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Cache/"+segment(id_, false)+"/stop", nil, nil)
 }
 
 // CardsApi holds the Cards operations.
@@ -892,6 +1746,11 @@ func (a *CloudSubscriptionApi) Delete(ctx context.Context, id_ string) (json.Raw
 	return a.c.Call(ctx, "DELETE", "/api/cloudsubscription/"+segment(id_, false), nil, nil)
 }
 
+// Invoices — Invoices. [GET /api/cloudsubscription/{id}/invoices].
+func (a *CloudSubscriptionApi) Invoices(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/cloudsubscription/"+segment(id_, false)+"/invoices", nil, nil)
+}
+
 // List — List. [GET /api/cloudsubscription].
 func (a *CloudSubscriptionApi) List(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/cloudsubscription", nil, nil)
@@ -900,6 +1759,16 @@ func (a *CloudSubscriptionApi) List(ctx context.Context) (json.RawMessage, error
 // PaymentMethods — Payment methods. [GET /api/cloudsubscription/payment-methods].
 func (a *CloudSubscriptionApi) PaymentMethods(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/cloudsubscription/payment-methods", nil, nil)
+}
+
+// SetPaymentMethod — Set payment method. [PUT /api/cloudsubscription/{id}/payment-method].
+func (a *CloudSubscriptionApi) SetPaymentMethod(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/cloudsubscription/"+segment(id_, false)+"/payment-method", body, nil)
+}
+
+// SetSpendingLimit — Set spending limit. [PUT /api/cloudsubscription/{id}/spending-limit].
+func (a *CloudSubscriptionApi) SetSpendingLimit(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/cloudsubscription/"+segment(id_, false)+"/spending-limit", body, nil)
 }
 
 // CommonServicesApi holds the CommonServices operations.
@@ -928,6 +1797,11 @@ func (a *CommunicationApi) CreateConnector(ctx context.Context, id_ string, body
 	return a.c.Call(ctx, "POST", "/api/Communication/services/"+segment(id_, false)+"/connectors", body, nil)
 }
 
+// CreatePushApp — Create push app. [POST /api/Communication/services/{id}/push-apps].
+func (a *CommunicationApi) CreatePushApp(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Communication/services/"+segment(id_, false)+"/push-apps", body, nil)
+}
+
 // CreateService — Create service. [POST /api/Communication/services].
 func (a *CommunicationApi) CreateService(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Communication/services", body, nil)
@@ -946,6 +1820,16 @@ func (a *CommunicationApi) DeleteDomain(ctx context.Context, id_ string, domainI
 // DeleteMessage — Delete message. [DELETE /api/Communication/services/{id}/emails/{messageId}].
 func (a *CommunicationApi) DeleteMessage(ctx context.Context, id_ string, messageId string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "DELETE", "/api/Communication/services/"+segment(id_, false)+"/emails/"+segment(messageId, false), nil, nil)
+}
+
+// DeletePushApp — Delete push app. [DELETE /api/Communication/services/{id}/push-apps/{appId}].
+func (a *CommunicationApi) DeletePushApp(ctx context.Context, id_ string, appId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false), nil, nil)
+}
+
+// DeletePushDevice — Delete push device. [DELETE /api/Communication/services/{id}/push-apps/{appId}/devices/{deviceId}].
+func (a *CommunicationApi) DeletePushDevice(ctx context.Context, id_ string, appId string, deviceId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false)+"/devices/"+segment(deviceId, false), nil, nil)
 }
 
 // DeleteSender — Delete sender. [DELETE /api/Communication/services/{id}/domains/{domainId}/senders/{senderId}].
@@ -983,14 +1867,39 @@ func (a *CommunicationApi) ListMessages(ctx context.Context, id_ string, query Q
 	return a.c.Call(ctx, "GET", "/api/Communication/services/"+segment(id_, false)+"/emails", nil, query)
 }
 
+// ListPushApps — List push apps. [GET /api/Communication/services/{id}/push-apps].
+func (a *CommunicationApi) ListPushApps(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Communication/services/"+segment(id_, false)+"/push-apps", nil, nil)
+}
+
+// ListPushDevices — List push devices. [GET /api/Communication/services/{id}/push-apps/{appId}/devices]. Query keys: limit.
+func (a *CommunicationApi) ListPushDevices(ctx context.Context, id_ string, appId string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false)+"/devices", nil, query)
+}
+
+// ListPushSends — List push sends. [GET /api/Communication/services/{id}/push-apps/{appId}/sends]. Query keys: limit.
+func (a *CommunicationApi) ListPushSends(ctx context.Context, id_ string, appId string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false)+"/sends", nil, query)
+}
+
 // ListServices — List services. [GET /api/Communication/services].
 func (a *CommunicationApi) ListServices(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Communication/services", nil, nil)
 }
 
+// RegisterPushDevice — Register push device. [POST /api/Communication/services/{id}/push-apps/{appId}/devices].
+func (a *CommunicationApi) RegisterPushDevice(ctx context.Context, id_ string, appId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false)+"/devices", body, nil)
+}
+
 // SendEmail — Send email. [POST /api/Communication/services/{id}/emails].
 func (a *CommunicationApi) SendEmail(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Communication/services/"+segment(id_, false)+"/emails", body, nil)
+}
+
+// SendPush — Send push. [POST /api/Communication/services/{id}/push-apps/{appId}/send].
+func (a *CommunicationApi) SendPush(ctx context.Context, id_ string, appId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Communication/services/"+segment(id_, false)+"/push-apps/"+segment(appId, false)+"/send", body, nil)
 }
 
 // VerifyDomain — Verify domain. [POST /api/Communication/services/{id}/domains/{domainId}/verify].
@@ -1059,6 +1968,11 @@ func (a *ContainerAppApi) ListEnvironments(ctx context.Context) (json.RawMessage
 // ListRevisions — List revisions. [GET /api/ContainerApp/{id}/revisions].
 func (a *ContainerAppApi) ListRevisions(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/ContainerApp/"+segment(id_, false)+"/revisions", nil, nil)
+}
+
+// Logs — Logs. [GET /api/ContainerApp/{id}/logs]. Query keys: replica, tail.
+func (a *ContainerAppApi) Logs(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/ContainerApp/"+segment(id_, false)+"/logs", nil, query)
 }
 
 // Rollback — Rollback. [POST /api/ContainerApp/{id}/revisions/{revisionName}/rollback].
@@ -1383,7 +2297,7 @@ func (a *CostTrackingApi) GetSubscriptionCost(ctx context.Context, subscriptionI
 	return a.c.Call(ctx, "GET", "/api/CostTracking/subscription/"+segment(subscriptionId, false), nil, query)
 }
 
-// Overview — Overview. [GET /api/CostTracking/overview]. Query keys: region, subscriptionId, from, to, resourceName.
+// Overview — Overview. [GET /api/CostTracking/overview]. Query keys: region, subscriptionId, from, to, resourceName, resourceType, resourceId.
 func (a *CostTrackingApi) Overview(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/CostTracking/overview", nil, query)
 }
@@ -1531,6 +2445,100 @@ func (a *DpsApi) Register(ctx context.Context, body any) (json.RawMessage, error
 // Registrations — Registrations. [GET /api/dps/enrollments/{id}/registrations].
 func (a *DpsApi) Registrations(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/dps/enrollments/"+segment(id_, false)+"/registrations", nil, nil)
+}
+
+// EnquiriesApi holds the Enquiries operations.
+type EnquiriesApi struct{ c *Client }
+
+// Pricing — Pricing. [GET /api/enquiries/onprem-pricing].
+func (a *EnquiriesApi) Pricing(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/enquiries/onprem-pricing", nil, nil)
+}
+
+// PublicKey — Public key. [GET /api/licensing/public-key].
+func (a *EnquiriesApi) PublicKey(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/licensing/public-key", nil, nil)
+}
+
+// Submit — Submit. [POST /api/enquiries].
+func (a *EnquiriesApi) Submit(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/enquiries", body, nil)
+}
+
+// ErpApi holds the Erp operations.
+type ErpApi struct{ c *Client }
+
+// List — List. [GET /api/erp].
+func (a *ErpApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/erp", nil, nil)
+}
+
+// NameAvailable — Name available. [GET /api/erp/name-available]. Query keys: name.
+func (a *ErpApi) NameAvailable(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/erp/name-available", nil, query)
+}
+
+// ExternalMailApi holds the ExternalMail operations.
+type ExternalMailApi struct{ c *Client }
+
+// Attempts — Attempts. [GET /api/workplace/{service}/external-accounts/{connection}/attempts].
+func (a *ExternalMailApi) Attempts(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/attempts", nil, nil)
+}
+
+// Capabilities — Capabilities. [GET /api/workplace/{service}/external-accounts/capabilities].
+func (a *ExternalMailApi) Capabilities(ctx context.Context, service string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts/capabilities", nil, nil)
+}
+
+// CompleteOAuth — Complete oauth. [POST /api/workplace/external-accounts/oauth/complete].
+func (a *ExternalMailApi) CompleteOAuth(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/external-accounts/oauth/complete", body, nil)
+}
+
+// Discover — Discover. [POST /api/workplace/{service}/external-accounts/{connection}/discover].
+func (a *ExternalMailApi) Discover(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/discover", nil, nil)
+}
+
+// Folders — Folders. [GET /api/workplace/{service}/external-accounts/{connection}/folders].
+func (a *ExternalMailApi) Folders(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/folders", nil, nil)
+}
+
+// Link — Link. [POST /api/workplace/{service}/external-accounts].
+func (a *ExternalMailApi) Link(ctx context.Context, service string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(service, false)+"/external-accounts", body, nil)
+}
+
+// List — List. [GET /api/workplace/{service}/external-accounts].
+func (a *ExternalMailApi) List(ctx context.Context, service string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts", nil, nil)
+}
+
+// Map — Map. [POST /api/workplace/{service}/external-accounts/{connection}/mappings].
+func (a *ExternalMailApi) Map(ctx context.Context, service string, connection string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/mappings", body, nil)
+}
+
+// Mappings — Mappings. [GET /api/workplace/{service}/external-accounts/{connection}/mappings].
+func (a *ExternalMailApi) Mappings(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/mappings", nil, nil)
+}
+
+// Revoke — Revoke. [DELETE /api/workplace/{service}/external-accounts/{connection}].
+func (a *ExternalMailApi) Revoke(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false), nil, nil)
+}
+
+// StartOAuth — Start oauth. [POST /api/workplace/{service}/external-accounts/oauth/start].
+func (a *ExternalMailApi) StartOAuth(ctx context.Context, service string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(service, false)+"/external-accounts/oauth/start", body, nil)
+}
+
+// Status — Status. [GET /api/workplace/{service}/external-accounts/{connection}/status].
+func (a *ExternalMailApi) Status(ctx context.Context, service string, connection string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(service, false)+"/external-accounts/"+segment(connection, false)+"/status", nil, nil)
 }
 
 // FxApi holds the Fx operations.
@@ -1864,6 +2872,16 @@ func (a *HiokUsersApi) ResetPassword(ctx context.Context, body any) (json.RawMes
 	return a.c.Call(ctx, "POST", "/api/HiokUsers/resetpassword", body, nil)
 }
 
+// SignUpDocument — Sign up document. [GET /api/HiokUsers/signup/{document}].
+func (a *HiokUsersApi) SignUpDocument(ctx context.Context, document string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/HiokUsers/signup/"+segment(document, false), nil, nil)
+}
+
+// SignUpForm — Sign up form. [GET /api/HiokUsers/signup].
+func (a *HiokUsersApi) SignUpForm(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/HiokUsers/signup", nil, nil)
+}
+
 // UpdateUserById — Update user by id. [PUT /api/HiokUsers/hiokuserupdate/{emailId}].
 func (a *HiokUsersApi) UpdateUserById(ctx context.Context, emailId string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PUT", "/api/HiokUsers/hiokuserupdate/"+segment(emailId, false), body, nil)
@@ -1890,6 +2908,11 @@ func (a *HybridApi) Delete(ctx context.Context, id_ string) (json.RawMessage, er
 // Heartbeat — Heartbeat. [POST /api/hybrid/heartbeat].
 func (a *HybridApi) Heartbeat(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/hybrid/heartbeat", body, nil)
+}
+
+// Install — Install. [POST /api/hybrid/resources/{id}/install].
+func (a *HybridApi) Install(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/hybrid/resources/"+segment(id_, false)+"/install", nil, nil)
 }
 
 // List — List. [GET /api/hybrid/resources].
@@ -1953,6 +2976,19 @@ func (a *IdentityApi) List(ctx context.Context, query Query) (json.RawMessage, e
 // Regenerate — Regenerate. [POST /api/identity/{id}/regenerate-secret].
 func (a *IdentityApi) Regenerate(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/identity/"+segment(id_, false)+"/regenerate-secret", nil, nil)
+}
+
+// IdentityVerificationApi holds the IdentityVerification operations.
+type IdentityVerificationApi struct{ c *Client }
+
+// Get — Get. [GET /api/billing/identity].
+func (a *IdentityVerificationApi) Get(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/billing/identity", nil, nil)
+}
+
+// Submit — Submit. [POST /api/billing/identity].
+func (a *IdentityVerificationApi) Submit(ctx context.Context, form map[string]string, files map[string]FilePart) (json.RawMessage, error) {
+	return a.c.CallMultipart(ctx, "POST", "/api/billing/identity", form, files, nil)
 }
 
 // InfrastructureApi holds the Infrastructure operations.
@@ -2026,6 +3062,24 @@ func (a *InfrastructureApi) Servers(ctx context.Context, region string) (json.Ra
 // SetReverse — Set reverse. [POST /api/Infrastructure/regions/{region}/reverse].
 func (a *InfrastructureApi) SetReverse(ctx context.Context, region string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Infrastructure/regions/"+segment(region, false)+"/reverse", body, nil)
+}
+
+// InstallationApi holds the Installation operations.
+type InstallationApi struct{ c *Client }
+
+// Activate — Activate. [POST /api/installation/licence].
+func (a *InstallationApi) Activate(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/installation/licence", body, nil)
+}
+
+// AddAccount — Add account. [POST /api/installation/accounts].
+func (a *InstallationApi) AddAccount(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/installation/accounts", body, nil)
+}
+
+// Get — Get. [GET /api/installation].
+func (a *InstallationApi) Get(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/installation", nil, nil)
 }
 
 // IntegrationsApi holds the Integrations operations.
@@ -2259,14 +3313,22 @@ func (a *IoTHubProtocolApi) PqSessions(ctx context.Context, hubId string) (json.
 	return a.c.Call(ctx, "GET", "/api/iothub/"+segment(hubId, false)+"/pq-sessions", nil, nil)
 }
 
-// Protocols — Protocols. [GET /api/iothub/protocols].
-func (a *IoTHubProtocolApi) Protocols(ctx context.Context) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/iothub/protocols", nil, nil)
+// Protocols — Protocols. [GET /api/iothub/protocols]. Query keys: hubId.
+func (a *IoTHubProtocolApi) Protocols(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/iothub/protocols", nil, query)
 }
 
 // Provision — Provision. [POST /api/iothub/{hubId}/provision].
 func (a *IoTHubProtocolApi) Provision(ctx context.Context, hubId string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/iothub/"+segment(hubId, false)+"/provision", body, nil)
+}
+
+// IphoneProfileApi holds the IphoneProfile operations.
+type IphoneProfileApi struct{ c *Client }
+
+// Get — Get. [GET /api/mail/iphone]. Query keys: signed.
+func (a *IphoneProfileApi) Get(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mail/iphone", nil, query)
 }
 
 // K9sConsoleApi holds the K9sConsole operations.
@@ -2275,6 +3337,16 @@ type K9sConsoleApi struct{ c *Client }
 // Console — Console. [GET /api/kubernetes/clusters/{id}/console].
 func (a *K9sConsoleApi) Console(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/kubernetes/clusters/"+segment(id_, false)+"/console", nil, nil)
+}
+
+// PermissionReview — Permission review. [POST /api/kubernetes/clusters/{id}/console-proxy/{path}].
+func (a *K9sConsoleApi) PermissionReview(ctx context.Context, id_ string, path string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/kubernetes/clusters/"+segment(id_, false)+"/console-proxy/"+segment(path, true), nil, nil)
+}
+
+// Proxy — Proxy. [GET /api/kubernetes/clusters/{id}/console-proxy/{path}].
+func (a *K9sConsoleApi) Proxy(ctx context.Context, id_ string, path string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/kubernetes/clusters/"+segment(id_, false)+"/console-proxy/"+segment(path, true), nil, nil)
 }
 
 // Status — Status. [GET /api/kubernetes/clusters/{id}/console/status].
@@ -2448,6 +3520,97 @@ func (a *KubernetesApi) Scale(ctx context.Context, id_ string, kind string, ns s
 	return a.c.Call(ctx, "POST", "/api/kubernetes/clusters/"+segment(id_, false)+"/workloads/"+segment(kind, false)+"/"+segment(ns, false)+"/"+segment(name, false)+"/scale", body, nil)
 }
 
+// ScalePool — Scale pool. [PUT /api/kubernetes/clusters/{id}/node-pools/{poolId}].
+func (a *KubernetesApi) ScalePool(ctx context.Context, id_ string, poolId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/kubernetes/clusters/"+segment(id_, false)+"/node-pools/"+segment(poolId, false), body, nil)
+}
+
+// KubernetesManagementApi holds the KubernetesManagement operations.
+type KubernetesManagementApi struct{ c *Client }
+
+// Create — Create. [POST /api/kubernetes/clusters/{id}/manage/{kind}]. Query keys: ns.
+func (a *KubernetesManagementApi) Create(ctx context.Context, id_ string, kind string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/kubernetes/clusters/"+segment(id_, false)+"/manage/"+segment(kind, false), body, query)
+}
+
+// Delete — Delete. [DELETE /api/kubernetes/clusters/{id}/manage/{kind}/{name}]. Query keys: ns.
+func (a *KubernetesManagementApi) Delete(ctx context.Context, id_ string, kind string, name string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/kubernetes/clusters/"+segment(id_, false)+"/manage/"+segment(kind, false)+"/"+segment(name, false), body, query)
+}
+
+// Get — Get. [GET /api/kubernetes/clusters/{id}/manage/{kind}/{name}]. Query keys: ns.
+func (a *KubernetesManagementApi) Get(ctx context.Context, id_ string, kind string, name string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/kubernetes/clusters/"+segment(id_, false)+"/manage/"+segment(kind, false)+"/"+segment(name, false), nil, query)
+}
+
+// Update — Update. [PUT /api/kubernetes/clusters/{id}/manage/{kind}/{name}]. Query keys: ns.
+func (a *KubernetesManagementApi) Update(ctx context.Context, id_ string, kind string, name string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/kubernetes/clusters/"+segment(id_, false)+"/manage/"+segment(kind, false)+"/"+segment(name, false), body, query)
+}
+
+// MachinesApi holds the Machines operations.
+type MachinesApi struct{ c *Client }
+
+// Attach — Attach. [POST /api/machines].
+func (a *MachinesApi) Attach(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/machines", body, nil)
+}
+
+// Bundle — Bundle. [GET /api/machines/bundle].
+func (a *MachinesApi) Bundle(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/machines/bundle", nil, nil)
+}
+
+// Detach — Detach. [DELETE /api/machines/{id}].
+func (a *MachinesApi) Detach(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/machines/"+segment(id_, false), nil, nil)
+}
+
+// Enroll — Enroll. [POST /api/machines/enroll].
+func (a *MachinesApi) Enroll(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/machines/enroll", body, nil)
+}
+
+// Heartbeat — Heartbeat. [POST /api/machines/agent/heartbeat].
+func (a *MachinesApi) Heartbeat(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/machines/agent/heartbeat", body, nil)
+}
+
+// Installer — Installer. [GET /api/machines/installer].
+func (a *MachinesApi) Installer(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/machines/installer", nil, nil)
+}
+
+// Jobs — Jobs. [GET /api/machines/agent/jobs]. Query keys: wait.
+func (a *MachinesApi) Jobs(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/machines/agent/jobs", nil, query)
+}
+
+// Mine — Mine. [GET /api/machines].
+func (a *MachinesApi) Mine(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/machines", nil, nil)
+}
+
+// NewInstall — New install. [POST /api/machines/{id}/install].
+func (a *MachinesApi) NewInstall(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/machines/"+segment(id_, false)+"/install", nil, nil)
+}
+
+// Regions — Regions. [GET /api/machines/regions].
+func (a *MachinesApi) Regions(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/machines/regions", nil, nil)
+}
+
+// Reply — Reply. [POST /api/machines/agent/replies].
+func (a *MachinesApi) Reply(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/machines/agent/replies", nil, nil)
+}
+
+// SetVisibility — Set visibility. [PUT /api/machines/{id}/visibility].
+func (a *MachinesApi) SetVisibility(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/machines/"+segment(id_, false)+"/visibility", body, nil)
+}
+
 // MailAdminApi holds the MailAdmin operations.
 type MailAdminApi struct{ c *Client }
 
@@ -2494,6 +3657,11 @@ func (a *MailAdminApi) Update(ctx context.Context, id_ string, body any) (json.R
 // MarketplaceApi holds the Marketplace operations.
 type MarketplaceApi struct{ c *Client }
 
+// AddPlan — Add plan. [POST /api/Marketplace/admin/offers/{id}/plans].
+func (a *MarketplaceApi) AddPlan(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/Marketplace/admin/offers/"+segment(id_, false)+"/plans", body, nil)
+}
+
 // Categories — Categories. [GET /api/Marketplace/categories].
 func (a *MarketplaceApi) Categories(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Marketplace/categories", nil, nil)
@@ -2509,6 +3677,11 @@ func (a *MarketplaceApi) DeleteDeployment(ctx context.Context, id_ string) (json
 	return a.c.Call(ctx, "DELETE", "/api/Marketplace/deployments/"+segment(id_, false), nil, nil)
 }
 
+// DeletePlan — Delete plan. [DELETE /api/Marketplace/admin/offers/{id}/plans/{planId}].
+func (a *MarketplaceApi) DeletePlan(ctx context.Context, id_ string, planId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/Marketplace/admin/offers/"+segment(id_, false)+"/plans/"+segment(planId, false), nil, nil)
+}
+
 // Deploy — Deploy. [POST /api/Marketplace/deploy].
 func (a *MarketplaceApi) Deploy(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Marketplace/deploy", body, nil)
@@ -2519,12 +3692,32 @@ func (a *MarketplaceApi) Deployments(ctx context.Context) (json.RawMessage, erro
 	return a.c.Call(ctx, "GET", "/api/Marketplace/deployments", nil, nil)
 }
 
+// EditOffer — Edit offer. [PUT /api/Marketplace/admin/offers/{id}].
+func (a *MarketplaceApi) EditOffer(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/Marketplace/admin/offers/"+segment(id_, false), body, nil)
+}
+
+// EditPlan — Edit plan. [PUT /api/Marketplace/admin/offers/{id}/plans/{planId}].
+func (a *MarketplaceApi) EditPlan(ctx context.Context, id_ string, planId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/Marketplace/admin/offers/"+segment(id_, false)+"/plans/"+segment(planId, false), body, nil)
+}
+
+// EditView — Edit view. [GET /api/Marketplace/admin/offers/{id}].
+func (a *MarketplaceApi) EditView(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Marketplace/admin/offers/"+segment(id_, false), nil, nil)
+}
+
+// Me — Me. [GET /api/Marketplace/me].
+func (a *MarketplaceApi) Me(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/Marketplace/me", nil, nil)
+}
+
 // Offer — Offer. [GET /api/Marketplace/offers/{slug}].
 func (a *MarketplaceApi) Offer(ctx context.Context, slug string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Marketplace/offers/"+segment(slug, false), nil, nil)
 }
 
-// Offers — Offers. [GET /api/Marketplace/offers]. Query keys: search, category, source, delivery, featured, take.
+// Offers — Offers. [GET /api/Marketplace/offers]. Query keys: search, category, source, delivery, featured, take, all.
 func (a *MarketplaceApi) Offers(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/Marketplace/offers", nil, query)
 }
@@ -2539,6 +3732,11 @@ func (a *MarketplaceApi) SaveConnection(ctx context.Context, body any) (json.Raw
 	return a.c.Call(ctx, "POST", "/api/Marketplace/connections", body, nil)
 }
 
+// SetListing — Set listing. [PATCH /api/Marketplace/offers/{id}/listing].
+func (a *MarketplaceApi) SetListing(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PATCH", "/api/Marketplace/offers/"+segment(id_, false)+"/listing", body, nil)
+}
+
 // Sync — Sync. [POST /api/Marketplace/connections/{id}/sync].
 func (a *MarketplaceApi) Sync(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Marketplace/connections/"+segment(id_, false)+"/sync", nil, nil)
@@ -2547,6 +3745,94 @@ func (a *MarketplaceApi) Sync(ctx context.Context, id_ string) (json.RawMessage,
 // Unpublish — Unpublish. [DELETE /api/Marketplace/offers/{id}].
 func (a *MarketplaceApi) Unpublish(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "DELETE", "/api/Marketplace/offers/"+segment(id_, false), nil, nil)
+}
+
+// MeshApi holds the Mesh operations.
+type MeshApi struct{ c *Client }
+
+// AddKey — Add key. [POST /api/mesh/{id}/keys].
+func (a *MeshApi) AddKey(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mesh/"+segment(id_, false)+"/keys", body, nil)
+}
+
+// Create — Create. [POST /api/mesh].
+func (a *MeshApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mesh", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/mesh/{id}].
+func (a *MeshApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mesh/"+segment(id_, false), nil, nil)
+}
+
+// Devices — Devices. [GET /api/mesh/{id}/devices].
+func (a *MeshApi) Devices(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/"+segment(id_, false)+"/devices", nil, nil)
+}
+
+// Get — Get. [GET /api/mesh/{id}].
+func (a *MeshApi) Get(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/"+segment(id_, false), nil, nil)
+}
+
+// Keys — Keys. [GET /api/mesh/{id}/keys].
+func (a *MeshApi) Keys(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/"+segment(id_, false)+"/keys", nil, nil)
+}
+
+// List — List. [GET /api/mesh].
+func (a *MeshApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh", nil, nil)
+}
+
+// NameAvailable — Name available. [GET /api/mesh/name-available]. Query keys: name.
+func (a *MeshApi) NameAvailable(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/name-available", nil, query)
+}
+
+// Networks — Networks. [PUT /api/mesh/{id}/devices/{device}/networks].
+func (a *MeshApi) Networks(ctx context.Context, id_ string, device string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/mesh/"+segment(id_, false)+"/devices/"+segment(device, false)+"/networks", body, nil)
+}
+
+// Regions — Regions. [GET /api/mesh/regions].
+func (a *MeshApi) Regions(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/regions", nil, nil)
+}
+
+// RemoveDevice — Remove device. [DELETE /api/mesh/{id}/devices/{device}].
+func (a *MeshApi) RemoveDevice(ctx context.Context, id_ string, device string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mesh/"+segment(id_, false)+"/devices/"+segment(device, false), nil, nil)
+}
+
+// RemoveKey — Remove key. [DELETE /api/mesh/{id}/keys/{key}].
+func (a *MeshApi) RemoveKey(ctx context.Context, id_ string, key string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mesh/"+segment(id_, false)+"/keys/"+segment(key, true), nil, nil)
+}
+
+// Rename — Rename. [PUT /api/mesh/{id}/devices/{device}].
+func (a *MeshApi) Rename(ctx context.Context, id_ string, device string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/mesh/"+segment(id_, false)+"/devices/"+segment(device, false), body, nil)
+}
+
+// Save — Save. [PUT /api/mesh/{id}/settings].
+func (a *MeshApi) Save(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/mesh/"+segment(id_, false)+"/settings", body, nil)
+}
+
+// Settings — Settings. [GET /api/mesh/{id}/settings].
+func (a *MeshApi) Settings(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mesh/"+segment(id_, false)+"/settings", nil, nil)
+}
+
+// Start — Start. [POST /api/mesh/{id}/start].
+func (a *MeshApi) Start(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mesh/"+segment(id_, false)+"/start", nil, nil)
+}
+
+// Stop — Stop. [POST /api/mesh/{id}/stop].
+func (a *MeshApi) Stop(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mesh/"+segment(id_, false)+"/stop", nil, nil)
 }
 
 // MetricsApi holds the Metrics operations.
@@ -2648,6 +3934,16 @@ func (a *MongoApi) Stop(ctx context.Context, id_ string) (json.RawMessage, error
 // MySqlDatabaseApi holds the MySqlDatabase operations.
 type MySqlDatabaseApi struct{ c *Client }
 
+// BackUpNow — Back up now. [POST /api/MySqlDatabase/{id}/backups].
+func (a *MySqlDatabaseApi) BackUpNow(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/MySqlDatabase/"+segment(id_, false)+"/backups", body, nil)
+}
+
+// Backups — Backups. [GET /api/MySqlDatabase/{id}/backups].
+func (a *MySqlDatabaseApi) Backups(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/MySqlDatabase/"+segment(id_, false)+"/backups", nil, nil)
+}
+
 // Columns — Columns. [GET /api/MySqlDatabase/{id}/objects/{schema}/{table}/columns]. Query keys: database.
 func (a *MySqlDatabaseApi) Columns(ctx context.Context, id_ string, schema string, table string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/MySqlDatabase/"+segment(id_, false)+"/objects/"+segment(schema, false)+"/"+segment(table, false)+"/columns", nil, query)
@@ -2673,6 +3969,21 @@ func (a *MySqlDatabaseApi) Delete(ctx context.Context, id_ string) (json.RawMess
 	return a.c.Call(ctx, "DELETE", "/api/MySqlDatabase/"+segment(id_, false), nil, nil)
 }
 
+// DeleteBackup — Delete backup. [DELETE /api/MySqlDatabase/{id}/backups/{backupId}].
+func (a *MySqlDatabaseApi) DeleteBackup(ctx context.Context, id_ string, backupId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/MySqlDatabase/"+segment(id_, false)+"/backups/"+segment(backupId, false), nil, nil)
+}
+
+// DeletedServers — Deleted servers. [GET /api/MySqlDatabase/deleted].
+func (a *MySqlDatabaseApi) DeletedServers(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/MySqlDatabase/deleted", nil, nil)
+}
+
+// ForgetDeletedServer — Forget deleted server. [DELETE /api/MySqlDatabase/deleted/{id}].
+func (a *MySqlDatabaseApi) ForgetDeletedServer(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/MySqlDatabase/deleted/"+segment(id_, false), nil, nil)
+}
+
 // Get — Get. [GET /api/MySqlDatabase/{id}].
 func (a *MySqlDatabaseApi) Get(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/MySqlDatabase/"+segment(id_, false), nil, nil)
@@ -2696,6 +4007,21 @@ func (a *MySqlDatabaseApi) Query(ctx context.Context, id_ string, body any) (jso
 // ResetPassword — Reset password. [POST /api/MySqlDatabase/{id}/reset-password].
 func (a *MySqlDatabaseApi) ResetPassword(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/MySqlDatabase/"+segment(id_, false)+"/reset-password", body, nil)
+}
+
+// SetBackupPolicy — Set backup policy. [PUT /api/MySqlDatabase/{id}/backups/policy].
+func (a *MySqlDatabaseApi) SetBackupPolicy(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/MySqlDatabase/"+segment(id_, false)+"/backups/policy", body, nil)
+}
+
+// Start — Start. [POST /api/MySqlDatabase/{id}/start].
+func (a *MySqlDatabaseApi) Start(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/MySqlDatabase/"+segment(id_, false)+"/start", nil, nil)
+}
+
+// Stop — Stop. [POST /api/MySqlDatabase/{id}/stop].
+func (a *MySqlDatabaseApi) Stop(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/MySqlDatabase/"+segment(id_, false)+"/stop", nil, nil)
 }
 
 // NetworkAccessApi holds the NetworkAccess operations.
@@ -2731,6 +4057,95 @@ func (a *NetworkAccessApi) SourcePresets(ctx context.Context, query Query) (json
 	return a.c.Call(ctx, "GET", "/api/network-access/source-presets", nil, query)
 }
 
+// NetworkInterfaceApi holds the NetworkInterface operations.
+type NetworkInterfaceApi struct{ c *Client }
+
+// Attach — Attach. [POST /api/network-interfaces/{id}/attach].
+func (a *NetworkInterfaceApi) Attach(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-interfaces/"+segment(id_, false)+"/attach", body, nil)
+}
+
+// Create — Create. [POST /api/network-interfaces].
+func (a *NetworkInterfaceApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-interfaces", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/network-interfaces/{id}].
+func (a *NetworkInterfaceApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/network-interfaces/"+segment(id_, false), nil, nil)
+}
+
+// Detach — Detach. [POST /api/network-interfaces/{id}/detach].
+func (a *NetworkInterfaceApi) Detach(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-interfaces/"+segment(id_, false)+"/detach", nil, nil)
+}
+
+// Get — Get. [GET /api/network-interfaces/{id}].
+func (a *NetworkInterfaceApi) Get(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/network-interfaces/"+segment(id_, false), nil, nil)
+}
+
+// List — List. [GET /api/network-interfaces]. Query keys: vm.
+func (a *NetworkInterfaceApi) List(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/network-interfaces", nil, query)
+}
+
+// Update — Update. [PATCH /api/network-interfaces/{id}].
+func (a *NetworkInterfaceApi) Update(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PATCH", "/api/network-interfaces/"+segment(id_, false), body, nil)
+}
+
+// NetworkPresenceApi holds the NetworkPresence operations.
+type NetworkPresenceApi struct{ c *Client }
+
+// Get — Get. [GET /api/network-presence/{resourceType}/{resourceId}].
+func (a *NetworkPresenceApi) Get(ctx context.Context, resourceType string, resourceId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/network-presence/"+segment(resourceType, false)+"/"+segment(resourceId, false), nil, nil)
+}
+
+// Pass — Pass. [POST /api/network-presence/passes].
+func (a *NetworkPresenceApi) Pass(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-presence/passes", body, nil)
+}
+
+// Ticket — Ticket. [POST /api/network-presence/tickets].
+func (a *NetworkPresenceApi) Ticket(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-presence/tickets", body, nil)
+}
+
+// NetworkSecurityGroupApi holds the NetworkSecurityGroup operations.
+type NetworkSecurityGroupApi struct{ c *Client }
+
+// Associate — Associate. [PUT /api/network-security-groups/associations/{kind}/{id}].
+func (a *NetworkSecurityGroupApi) Associate(ctx context.Context, kind string, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/network-security-groups/associations/"+segment(kind, false)+"/"+segment(id_, false), body, nil)
+}
+
+// Create — Create. [POST /api/network-security-groups].
+func (a *NetworkSecurityGroupApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/network-security-groups", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/network-security-groups/{id}].
+func (a *NetworkSecurityGroupApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/network-security-groups/"+segment(id_, false), nil, nil)
+}
+
+// GetAssociation — Get association. [GET /api/network-security-groups/associations/{kind}/{id}].
+func (a *NetworkSecurityGroupApi) GetAssociation(ctx context.Context, kind string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/network-security-groups/associations/"+segment(kind, false)+"/"+segment(id_, false), nil, nil)
+}
+
+// List — List. [GET /api/network-security-groups].
+func (a *NetworkSecurityGroupApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/network-security-groups", nil, nil)
+}
+
+// Rules — Rules. [PUT /api/network-security-groups/{id}/rules].
+func (a *NetworkSecurityGroupApi) Rules(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/network-security-groups/"+segment(id_, false)+"/rules", body, nil)
+}
+
 // NotificationApi holds the Notification operations.
 type NotificationApi struct{ c *Client }
 
@@ -2742,6 +4157,11 @@ func (a *NotificationApi) GetNotification(ctx context.Context) (json.RawMessage,
 // OAuthApi holds the OAuth operations.
 type OAuthApi struct{ c *Client }
 
+// FinishSignIn — Finish sign in. [POST /api/OAuth/token/second]. Query keys: handoff.
+func (a *OAuthApi) FinishSignIn(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/OAuth/token/second", body, query)
+}
+
 // GetClientToken — Get client token. [POST /api/OAuth/token/client].
 func (a *OAuthApi) GetClientToken(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/OAuth/token/client", body, nil)
@@ -2750,6 +4170,16 @@ func (a *OAuthApi) GetClientToken(ctx context.Context, body any) (json.RawMessag
 // GetToken — Get token. [POST /api/OAuth/token]. Query keys: handoff.
 func (a *OAuthApi) GetToken(ctx context.Context, body any, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/OAuth/token", body, query)
+}
+
+// IssueHandoff — Issue handoff. [POST /api/OAuth/handoff].
+func (a *OAuthApi) IssueHandoff(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/OAuth/handoff", body, nil)
+}
+
+// MailSecondStep — Mail second step. [POST /api/OAuth/token/second/email].
+func (a *OAuthApi) MailSecondStep(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/OAuth/token/second/email", body, nil)
 }
 
 // RedeemHandoff — Redeem handoff. [POST /api/OAuth/handoff/redeem].
@@ -2763,6 +4193,11 @@ type OVSApi struct{ c *Client }
 // AddPort — Add port. [POST /api/OVS/bridges/{bridgeId}/ports].
 func (a *OVSApi) AddPort(ctx context.Context, bridgeId string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/OVS/bridges/"+segment(bridgeId, false)+"/ports", body, nil)
+}
+
+// BridgeFlows — Bridge flows. [GET /api/OVS/bridges/{bridgeName}/flows].
+func (a *OVSApi) BridgeFlows(ctx context.Context, bridgeName string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/OVS/bridges/"+segment(bridgeName, false)+"/flows", nil, nil)
 }
 
 // CreateBridge — Create bridge. [POST /api/OVS/bridges].
@@ -2785,9 +4220,9 @@ func (a *OVSApi) GetBridge(ctx context.Context, bridgeId string) (json.RawMessag
 	return a.c.Call(ctx, "GET", "/api/OVS/bridges/"+segment(bridgeId, false), nil, nil)
 }
 
-// ListBridges — List bridges. [GET /api/OVS/bridges].
-func (a *OVSApi) ListBridges(ctx context.Context) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/OVS/bridges", nil, nil)
+// ListBridges — List bridges. [GET /api/OVS/bridges]. Query keys: region.
+func (a *OVSApi) ListBridges(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/OVS/bridges", nil, query)
 }
 
 // OidcApi holds the Oidc operations.
@@ -2856,8 +4291,234 @@ func (a *PanelApi) UpdatePanel(ctx context.Context, id_ string, body any) (json.
 	return a.c.Call(ctx, "PUT", "/api/Panel/updatepanel/"+segment(id_, false), body, nil)
 }
 
+// PhotosAppApi holds the PhotosApp operations.
+type PhotosAppApi struct{ c *Client }
+
+// AddToAlbum — Add to album. [POST /api/photos/albums/{id}/add].
+func (a *PhotosAppApi) AddToAlbum(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/albums/"+segment(id_, false)+"/add", body, nil)
+}
+
+// AskZip — Ask zip. [POST /api/photos/zip].
+func (a *PhotosAppApi) AskZip(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/zip", body, nil)
+}
+
+// Changes — Changes. [GET /api/photos/changes]. Query keys: since.
+func (a *PhotosAppApi) Changes(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/changes", nil, query)
+}
+
+// Close — Close. [POST /api/photos/close].
+func (a *PhotosAppApi) Close(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/close", body, nil)
+}
+
+// Contacts — Contacts. [GET /api/photos/contacts]. Query keys: trashed.
+func (a *PhotosAppApi) Contacts(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/contacts", nil, query)
+}
+
+// CreateAlbum — Create album. [POST /api/photos/albums].
+func (a *PhotosAppApi) CreateAlbum(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/albums", body, nil)
+}
+
+// CreateShare — Create share. [POST /api/photos/shares].
+func (a *PhotosAppApi) CreateShare(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/shares", body, nil)
+}
+
+// Delete — Delete. [POST /api/photos/items/delete].
+func (a *PhotosAppApi) Delete(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/items/delete", body, nil)
+}
+
+// DeleteAlbum — Delete album. [DELETE /api/photos/albums/{id}].
+func (a *PhotosAppApi) DeleteAlbum(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/photos/albums/"+segment(id_, false), nil, nil)
+}
+
+// Edit — Edit. [POST /api/photos/items/edit].
+func (a *PhotosAppApi) Edit(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/items/edit", body, nil)
+}
+
+// EmptyTrash — Empty trash. [POST /api/photos/trash/empty].
+func (a *PhotosAppApi) EmptyTrash(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/trash/empty", nil, nil)
+}
+
+// EndShare — End share. [DELETE /api/photos/shares/{id}].
+func (a *PhotosAppApi) EndShare(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/photos/shares/"+segment(id_, false), nil, nil)
+}
+
+// Finish — Finish. [POST /api/photos/uploads/{id}/finish].
+func (a *PhotosAppApi) Finish(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/uploads/"+segment(id_, false)+"/finish", nil, nil)
+}
+
+// GetFile — Get file. [GET /api/photos/items/{id}/file]. Query keys: save.
+func (a *PhotosAppApi) GetFile(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/items/"+segment(id_, false)+"/file", nil, query)
+}
+
+// GetFileHead — Get file head. [HEAD /api/photos/items/{id}/file]. Query keys: save.
+func (a *PhotosAppApi) GetFileHead(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "HEAD", "/api/photos/items/"+segment(id_, false)+"/file", nil, query)
+}
+
+// GetPicture — Get picture. [GET /api/photos/items/{id}/{part}].
+func (a *PhotosAppApi) GetPicture(ctx context.Context, id_ string, part string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/items/"+segment(id_, false)+"/"+segment(part, false), nil, nil)
+}
+
+// GetZip — Get zip. [GET /api/photos/zip/{ticket}].
+func (a *PhotosAppApi) GetZip(ctx context.Context, ticket string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/zip/"+segment(ticket, false), nil, nil)
+}
+
+// Gone — Gone. [POST /api/photos/gone].
+func (a *PhotosAppApi) Gone(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/gone", body, nil)
+}
+
+// Known — Known. [POST /api/photos/known].
+func (a *PhotosAppApi) Known(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/known", body, nil)
+}
+
+// Me — Me. [GET /api/photos/me].
+func (a *PhotosAppApi) Me(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/me", nil, nil)
+}
+
+// MoveContacts — Move contacts. [POST /api/photos/contacts/{where}].
+func (a *PhotosAppApi) MoveContacts(ctx context.Context, where string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/contacts/"+segment(where, false), body, nil)
+}
+
+// OlderContacts — Older contacts. [GET /api/photos/contacts/{id}/older].
+func (a *PhotosAppApi) OlderContacts(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/contacts/"+segment(id_, false)+"/older", nil, nil)
+}
+
+// Part — Part. [PUT /api/photos/uploads/{id}/parts/{number}].
+func (a *PhotosAppApi) Part(ctx context.Context, id_ string, number string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/photos/uploads/"+segment(id_, false)+"/parts/"+segment(number, false), nil, nil)
+}
+
+// RemoveDevice — Remove device. [DELETE /api/photos/devices/{id}].
+func (a *PhotosAppApi) RemoveDevice(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/photos/devices/"+segment(id_, false), nil, nil)
+}
+
+// Restore — Restore. [POST /api/photos/items/restore].
+func (a *PhotosAppApi) Restore(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/items/restore", body, nil)
+}
+
+// SaveAlbum — Save album. [PUT /api/photos/albums/{id}].
+func (a *PhotosAppApi) SaveAlbum(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/photos/albums/"+segment(id_, false), body, nil)
+}
+
+// SaveContacts — Save contacts. [POST /api/photos/contacts].
+func (a *PhotosAppApi) SaveContacts(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/contacts", body, nil)
+}
+
+// SaveDevice — Save device. [PUT /api/photos/devices/{id}].
+func (a *PhotosAppApi) SaveDevice(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/photos/devices/"+segment(id_, false), body, nil)
+}
+
+// SendPicture — Send picture. [PUT /api/photos/uploads/{id}/{part}].
+func (a *PhotosAppApi) SendPicture(ctx context.Context, id_ string, part string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/photos/uploads/"+segment(id_, false)+"/"+segment(part, false), nil, nil)
+}
+
+// SendPicturePut — Send picture put. [PUT /api/photos/items/{id}/{part}].
+func (a *PhotosAppApi) SendPicturePut(ctx context.Context, id_ string, part string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/photos/items/"+segment(id_, false)+"/"+segment(part, false), nil, nil)
+}
+
+// Shares — Shares. [GET /api/photos/shares].
+func (a *PhotosAppApi) Shares(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/shares", nil, nil)
+}
+
+// SignIn — Sign in. [POST /api/photos/sign-in].
+func (a *PhotosAppApi) SignIn(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/sign-in", body, nil)
+}
+
+// SignOutHere — Sign out here. [POST /api/photos/sign-out].
+func (a *PhotosAppApi) SignOutHere(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/sign-out", nil, nil)
+}
+
+// Start — Start. [GET /api/photos/start].
+func (a *PhotosAppApi) Start(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/start", nil, nil)
+}
+
+// StartUpload — Start upload. [POST /api/photos/uploads].
+func (a *PhotosAppApi) StartUpload(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/uploads", body, nil)
+}
+
+// TakeFromAlbum — Take from album. [POST /api/photos/albums/{id}/remove].
+func (a *PhotosAppApi) TakeFromAlbum(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/albums/"+segment(id_, false)+"/remove", body, nil)
+}
+
+// Trash — Trash. [POST /api/photos/items/trash].
+func (a *PhotosAppApi) Trash(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/items/trash", body, nil)
+}
+
+// PhotosShareApi holds the PhotosShare operations.
+type PhotosShareApi struct{ c *Client }
+
+// Get — Get. [GET /api/photos/shared/{token}].
+func (a *PhotosShareApi) Get(ctx context.Context, token string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/shared/"+segment(token, false), nil, nil)
+}
+
+// GetFile — Get file. [GET /api/photos/shared/{token}/items/{id}/file]. Query keys: save.
+func (a *PhotosShareApi) GetFile(ctx context.Context, token string, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/shared/"+segment(token, false)+"/items/"+segment(id_, false)+"/file", nil, query)
+}
+
+// GetFileHead — Get file head. [HEAD /api/photos/shared/{token}/items/{id}/file]. Query keys: save.
+func (a *PhotosShareApi) GetFileHead(ctx context.Context, token string, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "HEAD", "/api/photos/shared/"+segment(token, false)+"/items/"+segment(id_, false)+"/file", nil, query)
+}
+
+// GetPicture — Get picture. [GET /api/photos/shared/{token}/items/{id}/{part}].
+func (a *PhotosShareApi) GetPicture(ctx context.Context, token string, id_ string, part string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/photos/shared/"+segment(token, false)+"/items/"+segment(id_, false)+"/"+segment(part, false), nil, nil)
+}
+
+// Open — Open. [POST /api/photos/shared/{token}/open].
+func (a *PhotosShareApi) Open(ctx context.Context, token string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/photos/shared/"+segment(token, false)+"/open", body, nil)
+}
+
 // PostgresDatabaseApi holds the PostgresDatabase operations.
 type PostgresDatabaseApi struct{ c *Client }
+
+// BackUpNow — Back up now. [POST /api/PostgresDatabase/{id}/backups].
+func (a *PostgresDatabaseApi) BackUpNow(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/PostgresDatabase/"+segment(id_, false)+"/backups", body, nil)
+}
+
+// Backups — Backups. [GET /api/PostgresDatabase/{id}/backups].
+func (a *PostgresDatabaseApi) Backups(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/PostgresDatabase/"+segment(id_, false)+"/backups", nil, nil)
+}
 
 // Columns — Columns. [GET /api/PostgresDatabase/{id}/objects/{schema}/{table}/columns]. Query keys: database.
 func (a *PostgresDatabaseApi) Columns(ctx context.Context, id_ string, schema string, table string, query Query) (json.RawMessage, error) {
@@ -2882,6 +4543,21 @@ func (a *PostgresDatabaseApi) Databases(ctx context.Context, id_ string) (json.R
 // Delete — Delete. [DELETE /api/PostgresDatabase/{id}].
 func (a *PostgresDatabaseApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "DELETE", "/api/PostgresDatabase/"+segment(id_, false), nil, nil)
+}
+
+// DeleteBackup — Delete backup. [DELETE /api/PostgresDatabase/{id}/backups/{backupId}].
+func (a *PostgresDatabaseApi) DeleteBackup(ctx context.Context, id_ string, backupId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/PostgresDatabase/"+segment(id_, false)+"/backups/"+segment(backupId, false), nil, nil)
+}
+
+// DeletedServers — Deleted servers. [GET /api/PostgresDatabase/deleted].
+func (a *PostgresDatabaseApi) DeletedServers(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/PostgresDatabase/deleted", nil, nil)
+}
+
+// ForgetDeletedServer — Forget deleted server. [DELETE /api/PostgresDatabase/deleted/{id}].
+func (a *PostgresDatabaseApi) ForgetDeletedServer(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/PostgresDatabase/deleted/"+segment(id_, false), nil, nil)
 }
 
 // Get — Get. [GET /api/PostgresDatabase/{id}].
@@ -2909,6 +4585,21 @@ func (a *PostgresDatabaseApi) ResetPassword(ctx context.Context, id_ string, bod
 	return a.c.Call(ctx, "POST", "/api/PostgresDatabase/"+segment(id_, false)+"/reset-password", body, nil)
 }
 
+// SetBackupPolicy — Set backup policy. [PUT /api/PostgresDatabase/{id}/backups/policy].
+func (a *PostgresDatabaseApi) SetBackupPolicy(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/PostgresDatabase/"+segment(id_, false)+"/backups/policy", body, nil)
+}
+
+// Start — Start. [POST /api/PostgresDatabase/{id}/start].
+func (a *PostgresDatabaseApi) Start(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/PostgresDatabase/"+segment(id_, false)+"/start", nil, nil)
+}
+
+// Stop — Stop. [POST /api/PostgresDatabase/{id}/stop].
+func (a *PostgresDatabaseApi) Stop(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/PostgresDatabase/"+segment(id_, false)+"/stop", nil, nil)
+}
+
 // PricingApi holds the Pricing operations.
 type PricingApi struct{ c *Client }
 
@@ -2925,6 +4616,107 @@ func (a *PricingApi) RateCard(ctx context.Context) (json.RawMessage, error) {
 // Update — Update. [PUT /api/Pricing].
 func (a *PricingApi) Update(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PUT", "/api/Pricing", body, nil)
+}
+
+// PrivateDnsApi holds the PrivateDns operations.
+type PrivateDnsApi struct{ c *Client }
+
+// AddLink — Add link. [POST /api/privatedns/zones/{zoneId}/links].
+func (a *PrivateDnsApi) AddLink(ctx context.Context, zoneId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/privatedns/zones/"+segment(zoneId, false)+"/links", body, nil)
+}
+
+// AddRecord — Add record. [POST /api/privatedns/zones/{zoneId}/records].
+func (a *PrivateDnsApi) AddRecord(ctx context.Context, zoneId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/privatedns/zones/"+segment(zoneId, false)+"/records", body, nil)
+}
+
+// CreateZone — Create zone. [POST /api/privatedns/zones].
+func (a *PrivateDnsApi) CreateZone(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/privatedns/zones", body, nil)
+}
+
+// DeleteLink — Delete link. [DELETE /api/privatedns/zones/{zoneId}/links/{id}].
+func (a *PrivateDnsApi) DeleteLink(ctx context.Context, zoneId string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/privatedns/zones/"+segment(zoneId, false)+"/links/"+segment(id_, false), nil, nil)
+}
+
+// DeleteRecord — Delete record. [DELETE /api/privatedns/zones/{zoneId}/records/{id}].
+func (a *PrivateDnsApi) DeleteRecord(ctx context.Context, zoneId string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/privatedns/zones/"+segment(zoneId, false)+"/records/"+segment(id_, false), nil, nil)
+}
+
+// DeleteZone — Delete zone. [DELETE /api/privatedns/zones/{id}].
+func (a *PrivateDnsApi) DeleteZone(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/privatedns/zones/"+segment(id_, false), nil, nil)
+}
+
+// Links — Links. [GET /api/privatedns/zones/{zoneId}/links].
+func (a *PrivateDnsApi) Links(ctx context.Context, zoneId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/privatedns/zones/"+segment(zoneId, false)+"/links", nil, nil)
+}
+
+// Records — Records. [GET /api/privatedns/zones/{zoneId}/records].
+func (a *PrivateDnsApi) Records(ctx context.Context, zoneId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/privatedns/zones/"+segment(zoneId, false)+"/records", nil, nil)
+}
+
+// Zone — Zone. [GET /api/privatedns/zones/{id}].
+func (a *PrivateDnsApi) Zone(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/privatedns/zones/"+segment(id_, false), nil, nil)
+}
+
+// Zones — Zones. [GET /api/privatedns/zones].
+func (a *PrivateDnsApi) Zones(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/privatedns/zones", nil, nil)
+}
+
+// PrivateRegionsApi holds the PrivateRegions operations.
+type PrivateRegionsApi struct{ c *Client }
+
+// Bundle — Bundle. [GET /api/private-regions/bundle]. Query keys: kind.
+func (a *PrivateRegionsApi) Bundle(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/private-regions/bundle", nil, query)
+}
+
+// Create — Create. [POST /api/private-regions].
+func (a *PrivateRegionsApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/private-regions", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/private-regions/{id}].
+func (a *PrivateRegionsApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/private-regions/"+segment(id_, false), nil, nil)
+}
+
+// Enroll — Enroll. [POST /api/private-regions/enroll].
+func (a *PrivateRegionsApi) Enroll(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/private-regions/enroll", body, nil)
+}
+
+// Heartbeat — Heartbeat. [POST /api/private-regions/heartbeat].
+func (a *PrivateRegionsApi) Heartbeat(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/private-regions/heartbeat", body, nil)
+}
+
+// Installer — Installer. [GET /api/private-regions/installer].
+func (a *PrivateRegionsApi) Installer(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/private-regions/installer", nil, nil)
+}
+
+// List — List. [GET /api/private-regions].
+func (a *PrivateRegionsApi) List(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/private-regions", nil, nil)
+}
+
+// RotateToken — Rotate token. [POST /api/private-regions/{id}/token].
+func (a *PrivateRegionsApi) RotateToken(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/private-regions/"+segment(id_, false)+"/token", nil, nil)
+}
+
+// SetProfile — Set profile. [PUT /api/private-regions/{id}/profile].
+func (a *PrivateRegionsApi) SetProfile(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/private-regions/"+segment(id_, false)+"/profile", body, nil)
 }
 
 // ProfileApi holds the Profile operations.
@@ -3051,6 +4843,93 @@ func (a *RecentResourcesApi) ToggleFavourite(ctx context.Context, body any) (jso
 	return a.c.Call(ctx, "POST", "/api/recent-resources/favourite", body, nil)
 }
 
+// RegionalCustomerKeysApi holds the RegionalCustomerKeys operations.
+type RegionalCustomerKeysApi struct{ c *Client }
+
+// Import — Import. [POST /api/customer-keys/{region}].
+func (a *RegionalCustomerKeysApi) Import(ctx context.Context, region string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/customer-keys/"+segment(region, false), body, nil)
+}
+
+// List — List. [GET /api/customer-keys/{region}].
+func (a *RegionalCustomerKeysApi) List(ctx context.Context, region string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/customer-keys/"+segment(region, false), nil, nil)
+}
+
+// MemoryProtection — Memory protection. [GET /api/customer-keys/{region}/memory-protection].
+func (a *RegionalCustomerKeysApi) MemoryProtection(ctx context.Context, region string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/customer-keys/"+segment(region, false)+"/memory-protection", nil, nil)
+}
+
+// Reconcile — Reconcile. [POST /api/customer-keys/{region}/{id}/reconcile].
+func (a *RegionalCustomerKeysApi) Reconcile(ctx context.Context, region string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/customer-keys/"+segment(region, false)+"/"+segment(id_, false)+"/reconcile", nil, nil)
+}
+
+// RegionalHealthApi holds the RegionalHealth operations.
+type RegionalHealthApi struct{ c *Client }
+
+// Get — Get. [GET /healthz].
+func (a *RegionalHealthApi) Get(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/healthz", nil, nil)
+}
+
+// GetGet — Get get. [GET /api/healthz].
+func (a *RegionalHealthApi) GetGet(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/healthz", nil, nil)
+}
+
+// RegionalPlatformKeysApi holds the RegionalPlatformKeys operations.
+type RegionalPlatformKeysApi struct{ c *Client }
+
+// Activate — Activate. [POST /api/admin/platform-keys/{region}/activate].
+func (a *RegionalPlatformKeysApi) Activate(ctx context.Context, region string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/activate", body, nil)
+}
+
+// Create — Create. [POST /api/admin/platform-keys/{region}].
+func (a *RegionalPlatformKeysApi) Create(ctx context.Context, region string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false), body, nil)
+}
+
+// Inventory — Inventory. [GET /api/admin/platform-keys/{region}].
+func (a *RegionalPlatformKeysApi) Inventory(ctx context.Context, region string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/platform-keys/"+segment(region, false), nil, nil)
+}
+
+// Reconcile — Reconcile. [POST /api/admin/platform-keys/{region}/{id}/reconcile].
+func (a *RegionalPlatformKeysApi) Reconcile(ctx context.Context, region string, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/"+segment(id_, false)+"/reconcile", nil, nil)
+}
+
+// Renew — Renew. [POST /api/admin/platform-keys/{region}/renew].
+func (a *RegionalPlatformKeysApi) Renew(ctx context.Context, region string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/renew", nil, nil)
+}
+
+// Rotate — Rotate. [POST /api/admin/platform-keys/{region}/{id}/rotate].
+func (a *RegionalPlatformKeysApi) Rotate(ctx context.Context, region string, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/"+segment(id_, false)+"/rotate", body, nil)
+}
+
+// Setup — Setup. [POST /api/admin/platform-keys/{region}/setup].
+func (a *RegionalPlatformKeysApi) Setup(ctx context.Context, region string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/setup", body, nil)
+}
+
+// Unseal — Unseal. [POST /api/admin/platform-keys/{region}/unseal].
+func (a *RegionalPlatformKeysApi) Unseal(ctx context.Context, region string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/platform-keys/"+segment(region, false)+"/unseal", body, nil)
+}
+
+// RegionsApi holds the Regions operations.
+type RegionsApi struct{ c *Client }
+
+// Get — Get. [GET /api/regions].
+func (a *RegionsApi) Get(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/regions", nil, nil)
+}
+
 // ResourceGovernanceApi holds the ResourceGovernance operations.
 type ResourceGovernanceApi struct{ c *Client }
 
@@ -3115,6 +4994,11 @@ func (a *ResourceGroupsApi) DeleteResourceGroup(ctx context.Context, id_ string)
 // ListResourceGroups — List resource groups. [GET /api/resourcegroups].
 func (a *ResourceGroupsApi) ListResourceGroups(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/resourcegroups", nil, nil)
+}
+
+// MoveIntoResourceGroup — Move into resource group. [POST /api/resourcegroups/{id}/resources].
+func (a *ResourceGroupsApi) MoveIntoResourceGroup(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/resourcegroups/"+segment(id_, false)+"/resources", body, nil)
 }
 
 // ResourceMetricsApi holds the ResourceMetrics operations.
@@ -3274,9 +5158,67 @@ func (a *SandboxApi) Regions(ctx context.Context) (json.RawMessage, error) {
 // SearchApi holds the Search operations.
 type SearchApi struct{ c *Client }
 
-// Search — Search. [GET /api/search]. Query keys: q, type, region, status, limit.
+// Search — Search. [GET /api/search]. Query keys: q, type, region, status, limit, offers.
 func (a *SearchApi) Search(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/search", nil, query)
+}
+
+// SecondStepApi holds the SecondStep operations.
+type SecondStepApi struct{ c *Client }
+
+// Confirm — Confirm. [POST /api/account/second-step/apps/{id}/confirm].
+func (a *SecondStepApi) Confirm(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/apps/"+segment(id_, false)+"/confirm", body, nil)
+}
+
+// Distrust — Distrust. [DELETE /api/account/second-step/devices]. Query keys: id.
+func (a *SecondStepApi) Distrust(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/account/second-step/devices", nil, query)
+}
+
+// EmailCodes — Email codes. [POST /api/account/second-step/email-codes].
+func (a *SecondStepApi) EmailCodes(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/email-codes", body, nil)
+}
+
+// Mail — Mail. [POST /api/account/second-step/email].
+func (a *SecondStepApi) Mail(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/email", nil, nil)
+}
+
+// Off — Off. [POST /api/account/second-step/off].
+func (a *SecondStepApi) Off(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/off", body, nil)
+}
+
+// Offered — Offered. [POST /api/account/second-step/offered].
+func (a *SecondStepApi) Offered(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/offered", nil, nil)
+}
+
+// Recovery — Recovery. [POST /api/account/second-step/recovery].
+func (a *SecondStepApi) Recovery(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/recovery", body, nil)
+}
+
+// Remove — Remove. [POST /api/account/second-step/apps/{id}/remove].
+func (a *SecondStepApi) Remove(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/apps/"+segment(id_, false)+"/remove", body, nil)
+}
+
+// Rename — Rename. [PUT /api/account/second-step/apps/{id}].
+func (a *SecondStepApi) Rename(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/account/second-step/apps/"+segment(id_, false), body, nil)
+}
+
+// Show — Show. [GET /api/account/second-step].
+func (a *SecondStepApi) Show(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/account/second-step", nil, nil)
+}
+
+// Start — Start. [POST /api/account/second-step/apps].
+func (a *SecondStepApi) Start(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/account/second-step/apps", body, nil)
 }
 
 // ServiceBusApi holds the ServiceBus operations.
@@ -3438,59 +5380,6 @@ func (a *SlackApi) Link(ctx context.Context, body any) (json.RawMessage, error) 
 // OAuth — OAuth. [GET /api/integrations/slack/oauth]. Query keys: code, state, error.
 func (a *SlackApi) OAuth(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/integrations/slack/oauth", nil, query)
-}
-
-// SqlServerDatabaseApi holds the SqlServerDatabase operations.
-type SqlServerDatabaseApi struct{ c *Client }
-
-// Columns — Columns. [GET /api/SqlServerDatabase/{id}/objects/{schema}/{table}/columns]. Query keys: database.
-func (a *SqlServerDatabaseApi) Columns(ctx context.Context, id_ string, schema string, table string, query Query) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase/"+segment(id_, false)+"/objects/"+segment(schema, false)+"/"+segment(table, false)+"/columns", nil, query)
-}
-
-// Connection — Connection. [GET /api/SqlServerDatabase/{id}/connection].
-func (a *SqlServerDatabaseApi) Connection(ctx context.Context, id_ string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase/"+segment(id_, false)+"/connection", nil, nil)
-}
-
-// Create — Create. [POST /api/SqlServerDatabase].
-func (a *SqlServerDatabaseApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "POST", "/api/SqlServerDatabase", body, nil)
-}
-
-// Databases — Databases. [GET /api/SqlServerDatabase/{id}/databases].
-func (a *SqlServerDatabaseApi) Databases(ctx context.Context, id_ string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase/"+segment(id_, false)+"/databases", nil, nil)
-}
-
-// Delete — Delete. [DELETE /api/SqlServerDatabase/{id}].
-func (a *SqlServerDatabaseApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "DELETE", "/api/SqlServerDatabase/"+segment(id_, false), nil, nil)
-}
-
-// Get — Get. [GET /api/SqlServerDatabase/{id}].
-func (a *SqlServerDatabaseApi) Get(ctx context.Context, id_ string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase/"+segment(id_, false), nil, nil)
-}
-
-// List — List. [GET /api/SqlServerDatabase].
-func (a *SqlServerDatabaseApi) List(ctx context.Context) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase", nil, nil)
-}
-
-// Objects — Objects. [GET /api/SqlServerDatabase/{id}/objects]. Query keys: database.
-func (a *SqlServerDatabaseApi) Objects(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/SqlServerDatabase/"+segment(id_, false)+"/objects", nil, query)
-}
-
-// Query — Query. [POST /api/SqlServerDatabase/{id}/query].
-func (a *SqlServerDatabaseApi) Query(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "POST", "/api/SqlServerDatabase/"+segment(id_, false)+"/query", body, nil)
-}
-
-// ResetPassword — Reset password. [POST /api/SqlServerDatabase/{id}/reset-password].
-func (a *SqlServerDatabaseApi) ResetPassword(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "POST", "/api/SqlServerDatabase/"+segment(id_, false)+"/reset-password", body, nil)
 }
 
 // StorageApi holds the Storage operations.
@@ -3759,11 +5648,6 @@ func (a *StorageAccountApi) GetLifecycleRules(ctx context.Context, id_ string) (
 	return a.c.Call(ctx, "GET", "/api/StorageAccount/"+segment(id_, false)+"/lifecycle", nil, nil)
 }
 
-// GetNetworking — Get networking. [GET /api/StorageAccount/{id}/networking].
-func (a *StorageAccountApi) GetNetworking(ctx context.Context, id_ string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/StorageAccount/"+segment(id_, false)+"/networking", nil, nil)
-}
-
 // GetOperationStatus — Get operation status. [GET /api/StorageAccount/operations/{operationId}].
 func (a *StorageAccountApi) GetOperationStatus(ctx context.Context, operationId string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/StorageAccount/operations/"+segment(operationId, false), nil, nil)
@@ -3782,6 +5666,11 @@ func (a *StorageAccountApi) GetRoleAssignments(ctx context.Context, id_ string) 
 // GetRoleDefinitions — Get role definitions. [GET /api/StorageAccount/role-definitions].
 func (a *StorageAccountApi) GetRoleDefinitions(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/StorageAccount/role-definitions", nil, nil)
+}
+
+// GetShareLink — Get share link. [GET /api/StorageAccount/items/{itemId}/sharelink].
+func (a *StorageAccountApi) GetShareLink(ctx context.Context, itemId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/StorageAccount/items/"+segment(itemId, false)+"/sharelink", nil, nil)
 }
 
 // GetStorageAccount — Get storage account. [GET /api/StorageAccount/{id}].
@@ -3834,6 +5723,16 @@ func (a *StorageAccountApi) MoveItem(ctx context.Context, body any) (json.RawMes
 	return a.c.Call(ctx, "PUT", "/api/StorageAccount/items/move", body, nil)
 }
 
+// OpenSharedFile — Open shared file. [GET /api/StorageAccount/shared/{token}].
+func (a *StorageAccountApi) OpenSharedFile(ctx context.Context, token string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/StorageAccount/shared/"+segment(token, false), nil, nil)
+}
+
+// QuotaRequests — Quota requests. [GET /api/StorageAccount/{id}/quota-requests].
+func (a *StorageAccountApi) QuotaRequests(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/StorageAccount/"+segment(id_, false)+"/quota-requests", nil, nil)
+}
+
 // RegenerateAccessKey — Regenerate access key. [POST /api/StorageAccount/{id}/keys/{keyNumber}/regenerate].
 func (a *StorageAccountApi) RegenerateAccessKey(ctx context.Context, id_ string, keyNumber string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/StorageAccount/"+segment(id_, false)+"/keys/"+segment(keyNumber, false)+"/regenerate", body, nil)
@@ -3854,9 +5753,19 @@ func (a *StorageAccountApi) RemoveShare(ctx context.Context, shareId string) (js
 	return a.c.Call(ctx, "DELETE", "/api/StorageAccount/shares/"+segment(shareId, false), nil, nil)
 }
 
+// RemoveShareLink — Remove share link. [DELETE /api/StorageAccount/items/{itemId}/sharelink].
+func (a *StorageAccountApi) RemoveShareLink(ctx context.Context, itemId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/StorageAccount/items/"+segment(itemId, false)+"/sharelink", nil, nil)
+}
+
 // RenameItem — Rename item. [PUT /api/StorageAccount/items/rename].
 func (a *StorageAccountApi) RenameItem(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PUT", "/api/StorageAccount/items/rename", body, nil)
+}
+
+// RequestQuotaIncrease — Request quota increase. [POST /api/StorageAccount/{id}/quota-requests].
+func (a *StorageAccountApi) RequestQuotaIncrease(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/StorageAccount/"+segment(id_, false)+"/quota-requests", body, nil)
 }
 
 // RestoreBackup — Restore backup. [POST /api/StorageAccount/{id}/backups/{backupId}/restore].
@@ -3892,11 +5801,6 @@ func (a *StorageAccountApi) SetDefaultStorageAccount(ctx context.Context, id_ st
 // ShareItem — Share item. [POST /api/StorageAccount/items/share].
 func (a *StorageAccountApi) ShareItem(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/StorageAccount/items/share", body, nil)
-}
-
-// UpdateNetworking — Update networking. [PUT /api/StorageAccount/{id}/networking].
-func (a *StorageAccountApi) UpdateNetworking(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "PUT", "/api/StorageAccount/"+segment(id_, false)+"/networking", body, nil)
 }
 
 // UpdateStorageAccount — Update storage account. [PUT /api/StorageAccount/{id}].
@@ -3970,6 +5874,24 @@ func (a *StorageDataApi) UpdateVisibility(ctx context.Context, accountId string,
 // UpsertEntity — Upsert entity. [PUT /api/storageaccount/{accountId}/tables/{tableName}/entities].
 func (a *StorageDataApi) UpsertEntity(ctx context.Context, accountId string, tableName string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PUT", "/api/storageaccount/"+segment(accountId, false)+"/tables/"+segment(tableName, false)+"/entities", body, nil)
+}
+
+// StorageImportApi holds the StorageImport operations.
+type StorageImportApi struct{ c *Client }
+
+// Cancel — Cancel. [DELETE /api/storageaccount/{accountId}/imports/{jobId}].
+func (a *StorageImportApi) Cancel(ctx context.Context, accountId string, jobId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/storageaccount/"+segment(accountId, false)+"/imports/"+segment(jobId, false), nil, nil)
+}
+
+// List — List. [GET /api/storageaccount/{accountId}/imports].
+func (a *StorageImportApi) List(ctx context.Context, accountId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/storageaccount/"+segment(accountId, false)+"/imports", nil, nil)
+}
+
+// Start — Start. [POST /api/storageaccount/{accountId}/imports].
+func (a *StorageImportApi) Start(ctx context.Context, accountId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/storageaccount/"+segment(accountId, false)+"/imports", body, nil)
 }
 
 // StorageObjectApi holds the StorageObject operations.
@@ -4058,6 +5980,11 @@ func (a *StorageObjectApi) PutObject(ctx context.Context, accountId string, cont
 // Reconcile — Reconcile. [POST /api/storageaccount/{accountId}/replication-status/reconcile].
 func (a *StorageObjectApi) Reconcile(ctx context.Context, accountId string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/storageaccount/"+segment(accountId, false)+"/replication-status/reconcile", nil, nil)
+}
+
+// ReconcileStatus — Reconcile status. [GET /api/storageaccount/{accountId}/replication-status/reconcile/{operationId}].
+func (a *StorageObjectApi) ReconcileStatus(ctx context.Context, accountId string, operationId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/storageaccount/"+segment(accountId, false)+"/replication-status/reconcile/"+segment(operationId, false), nil, nil)
 }
 
 // RenamePath — Rename path. [POST /api/storageaccount/{accountId}/containers/{container}/rename].
@@ -4340,6 +6267,11 @@ func (a *SubscriptionApi) Subscriptions(ctx context.Context) (json.RawMessage, e
 // SupportApi holds the Support operations.
 type SupportApi struct{ c *Client }
 
+// AddFiles — Add files. [POST /api/support/tickets/{id}/files].
+func (a *SupportApi) AddFiles(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/support/tickets/"+segment(id_, false)+"/files", body, nil)
+}
+
 // Close — Close. [POST /api/support/tickets/{id}/close].
 func (a *SupportApi) Close(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/support/tickets/"+segment(id_, false)+"/close", body, nil)
@@ -4350,13 +6282,38 @@ func (a *SupportApi) Mine(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/support/tickets", nil, nil)
 }
 
+// OpenFile — Open file. [GET /api/support/files/{id}].
+func (a *SupportApi) OpenFile(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/support/files/"+segment(id_, false), nil, nil)
+}
+
 // Raise — Raise. [POST /api/support/tickets].
 func (a *SupportApi) Raise(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/support/tickets", body, nil)
 }
 
+// RemoveFile — Remove file. [DELETE /api/support/files/{id}].
+func (a *SupportApi) RemoveFile(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/support/files/"+segment(id_, false), nil, nil)
+}
+
+// Upload — Upload. [POST /api/support/files].
+func (a *SupportApi) Upload(ctx context.Context, form map[string]string, files map[string]FilePart) (json.RawMessage, error) {
+	return a.c.CallMultipart(ctx, "POST", "/api/support/files", form, files, nil)
+}
+
 // SupportQueueApi holds the SupportQueue operations.
 type SupportQueueApi struct{ c *Client }
+
+// DecideQuota — Decide quota. [POST /api/admin/support/{id}/quota-decision].
+func (a *SupportQueueApi) DecideQuota(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/support/"+segment(id_, false)+"/quota-decision", body, nil)
+}
+
+// OpenFile — Open file. [GET /api/admin/support/files/{id}].
+func (a *SupportQueueApi) OpenFile(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/support/files/"+segment(id_, false), nil, nil)
+}
 
 // Queue — Queue. [GET /api/admin/support]. Query keys: status.
 func (a *SupportQueueApi) Queue(ctx context.Context, query Query) (json.RawMessage, error) {
@@ -4366,6 +6323,87 @@ func (a *SupportQueueApi) Queue(ctx context.Context, query Query) (json.RawMessa
 // Update — Update. [PUT /api/admin/support/{id}].
 func (a *SupportQueueApi) Update(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PUT", "/api/admin/support/"+segment(id_, false), body, nil)
+}
+
+// TelemetryApi holds the Telemetry operations.
+type TelemetryApi struct{ c *Client }
+
+// Events — Events. [POST /api/telemetry/events].
+func (a *TelemetryApi) Events(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/telemetry/events", body, nil)
+}
+
+// ForgetMe — Forget me. [DELETE /api/telemetry/mine].
+func (a *TelemetryApi) ForgetMe(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/telemetry/mine", nil, nil)
+}
+
+// GetConsent — Get consent. [GET /api/telemetry/consent].
+func (a *TelemetryApi) GetConsent(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/telemetry/consent", nil, nil)
+}
+
+// Mine — Mine. [GET /api/telemetry/mine].
+func (a *TelemetryApi) Mine(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/telemetry/mine", nil, nil)
+}
+
+// Replay — Replay. [POST /api/telemetry/replay]. Query keys: session, seq, path.
+func (a *TelemetryApi) Replay(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/telemetry/replay", nil, query)
+}
+
+// SaveConsent — Save consent. [PUT /api/telemetry/consent].
+func (a *TelemetryApi) SaveConsent(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/telemetry/consent", body, nil)
+}
+
+// TopUpApi holds the TopUp operations.
+type TopUpApi struct{ c *Client }
+
+// Cancel — Cancel. [POST /api/billing/topup/{id}/cancel].
+func (a *TopUpApi) Cancel(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/billing/topup/"+segment(id_, false)+"/cancel", nil, nil)
+}
+
+// Capture — Capture. [POST /api/billing/topup/{id}/capture].
+func (a *TopUpApi) Capture(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/billing/topup/"+segment(id_, false)+"/capture", nil, nil)
+}
+
+// History — History. [GET /api/billing/topup/history]. Query keys: subscriptionId.
+func (a *TopUpApi) History(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/billing/topup/history", nil, query)
+}
+
+// Ledger — Ledger. [GET /api/billing/topup/ledger]. Query keys: subscriptionId.
+func (a *TopUpApi) Ledger(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/billing/topup/ledger", nil, query)
+}
+
+// Options — Options. [GET /api/billing/topup/options].
+func (a *TopUpApi) Options(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/billing/topup/options", nil, nil)
+}
+
+// PayPalWebhook — Pay pal webhook. [POST /api/billing/paypal/webhook].
+func (a *TopUpApi) PayPalWebhook(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/billing/paypal/webhook", nil, nil)
+}
+
+// Start — Start. [POST /api/billing/topup/order].
+func (a *TopUpApi) Start(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/billing/topup/order", body, nil)
+}
+
+// Status — Status. [GET /api/billing/topup/{id}].
+func (a *TopUpApi) Status(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/billing/topup/"+segment(id_, false), nil, nil)
+}
+
+// SubmitUtr — Submit utr. [POST /api/billing/topup/{id}/utr].
+func (a *TopUpApi) SubmitUtr(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/billing/topup/"+segment(id_, false)+"/utr", body, nil)
 }
 
 // UploadApi holds the Upload operations.
@@ -4384,6 +6422,187 @@ func (a *UploadApi) InitiateUpload(ctx context.Context, form map[string]string, 
 // UploadChunk — Upload chunk. [POST /api/Upload/uploadchunk]. Query keys: directoryName, chunkindex, uploadDirPath, folderDirPath.
 func (a *UploadApi) UploadChunk(ctx context.Context, form map[string]string, files map[string]FilePart, query Query) (json.RawMessage, error) {
 	return a.c.CallMultipart(ctx, "POST", "/api/Upload/uploadchunk", form, files, query)
+}
+
+// UrlAdminApi holds the UrlAdmin operations.
+type UrlAdminApi struct{ c *Client }
+
+// Do — Do. [POST /api/admin/url/act].
+func (a *UrlAdminApi) Do(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/url/act", body, nil)
+}
+
+// Link — Link. [GET /api/admin/url/links/{id}]. Query keys: at.
+func (a *UrlAdminApi) Link(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/url/links/"+segment(id_, false), nil, query)
+}
+
+// Overview — Overview. [GET /api/admin/url].
+func (a *UrlAdminApi) Overview(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/admin/url", nil, nil)
+}
+
+// Settled — Settled. [POST /api/admin/url/reports/{id}].
+func (a *UrlAdminApi) Settled(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/admin/url/reports/"+segment(id_, false), body, nil)
+}
+
+// UrlAppApi holds the UrlApp operations.
+type UrlAppApi struct{ c *Client }
+
+// Bulk — Bulk. [POST /api/url/links/bulk].
+func (a *UrlAppApi) Bulk(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/links/bulk", body, nil)
+}
+
+// Change — Change. [PUT /api/url/links/{id}].
+func (a *UrlAppApi) Change(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/url/links/"+segment(id_, false), body, nil)
+}
+
+// CheckDomain — Check domain. [POST /api/url/domains/{code}/check].
+func (a *UrlAppApi) CheckDomain(ctx context.Context, code string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/domains/"+segment(code, false)+"/check", nil, nil)
+}
+
+// Choose — Choose. [POST /api/url/plan].
+func (a *UrlAppApi) Choose(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/plan", body, nil)
+}
+
+// Close — Close. [POST /api/url/close].
+func (a *UrlAppApi) Close(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/close", body, nil)
+}
+
+// DeleteKey — Delete key. [DELETE /api/url/keys/{id}].
+func (a *UrlAppApi) DeleteKey(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/url/keys/"+segment(id_, false), nil, nil)
+}
+
+// DomainHome — Domain home. [PUT /api/url/domains/{code}].
+func (a *UrlAppApi) DomainHome(ctx context.Context, code string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/url/domains/"+segment(code, false), body, nil)
+}
+
+// Domains — Domains. [GET /api/url/domains].
+func (a *UrlAppApi) Domains(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/domains", nil, nil)
+}
+
+// Export — Export. [GET /api/url/stats/clicks.csv]. Query keys: link, from, to, zone.
+func (a *UrlAppApi) Export(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/stats/clicks.csv", nil, query)
+}
+
+// Identity — Identity. [GET /api/url/identity].
+func (a *UrlAppApi) Identity(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/identity", nil, nil)
+}
+
+// Keys — Keys. [GET /api/url/keys].
+func (a *UrlAppApi) Keys(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/keys", nil, nil)
+}
+
+// Link — Link. [GET /api/url/links/{id}].
+func (a *UrlAppApi) Link(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/links/"+segment(id_, false), nil, nil)
+}
+
+// Links — Links. [GET /api/url/links]. Query keys: search, tag, archived, before, take.
+func (a *UrlAppApi) Links(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/links", nil, query)
+}
+
+// Me — Me. [GET /api/url/me].
+func (a *UrlAppApi) Me(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/me", nil, nil)
+}
+
+// Name — Name. [GET /api/url/names/{name}]. Query keys: domain.
+func (a *UrlAppApi) Name(ctx context.Context, name string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/names/"+segment(name, false), nil, query)
+}
+
+// New — New. [POST /api/url/links].
+func (a *UrlAppApi) New(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/links", body, nil)
+}
+
+// NewDomain — New domain. [POST /api/url/domains].
+func (a *UrlAppApi) NewDomain(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/domains", body, nil)
+}
+
+// NewKey — New key. [POST /api/url/keys].
+func (a *UrlAppApi) NewKey(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/keys", body, nil)
+}
+
+// Offer — Offer. [GET /api/url/plan/offer]. Query keys: plan, yearly.
+func (a *UrlAppApi) Offer(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/plan/offer", nil, query)
+}
+
+// Qr — Qr. [POST /api/url/qr].
+func (a *UrlAppApi) Qr(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/qr", body, nil)
+}
+
+// QrOf — Qr of. [GET /api/url/links/{id}/qr.svg].
+func (a *UrlAppApi) QrOf(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/links/"+segment(id_, false)+"/qr.svg", nil, nil)
+}
+
+// Remove — Remove. [DELETE /api/url/links/{id}].
+func (a *UrlAppApi) Remove(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/url/links/"+segment(id_, false), nil, nil)
+}
+
+// RemoveDomain — Remove domain. [DELETE /api/url/domains/{code}].
+func (a *UrlAppApi) RemoveDomain(ctx context.Context, code string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/url/domains/"+segment(code, false), nil, nil)
+}
+
+// Report — Report. [POST /api/url/report].
+func (a *UrlAppApi) Report(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/report", body, nil)
+}
+
+// ShowIdentity — Show identity. [POST /api/url/identity].
+func (a *UrlAppApi) ShowIdentity(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/identity", nil, nil)
+}
+
+// SignIn — Sign in. [POST /api/url/sign-in].
+func (a *UrlAppApi) SignIn(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/sign-in", body, nil)
+}
+
+// SignOutHere — Sign out here. [POST /api/url/sign-out].
+func (a *UrlAppApi) SignOutHere(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/url/sign-out", nil, nil)
+}
+
+// Start — Start. [GET /api/url/start].
+func (a *UrlAppApi) Start(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/start", nil, nil)
+}
+
+// Stats — Stats. [GET /api/url/stats]. Query keys: link, from, to, zone.
+func (a *UrlAppApi) Stats(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/stats", nil, query)
+}
+
+// Tags — Tags. [GET /api/url/tags].
+func (a *UrlAppApi) Tags(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/url/tags", nil, nil)
+}
+
+// Track — Track. [PUT /api/url/tracking].
+func (a *UrlAppApi) Track(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/url/tracking", body, nil)
 }
 
 // VPNGatewayApi holds the VPNGateway operations.
@@ -4462,11 +6681,6 @@ func (a *VPNGatewayApi) RevokeP2SClient(ctx context.Context, clientId string, qu
 // VXLANApi holds the VXLAN operations.
 type VXLANApi struct{ c *Client }
 
-// AddVtep — Add vtep. [POST /api/VXLAN/tunnels/{tunnelId}/vteps].
-func (a *VXLANApi) AddVtep(ctx context.Context, tunnelId string, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "POST", "/api/VXLAN/tunnels/"+segment(tunnelId, false)+"/vteps", body, nil)
-}
-
 // CreateTunnel — Create tunnel. [POST /api/VXLAN/tunnels].
 func (a *VXLANApi) CreateTunnel(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/VXLAN/tunnels", body, nil)
@@ -4482,14 +6696,9 @@ func (a *VXLANApi) GetTunnel(ctx context.Context, tunnelId string) (json.RawMess
 	return a.c.Call(ctx, "GET", "/api/VXLAN/tunnels/"+segment(tunnelId, false), nil, nil)
 }
 
-// ListTunnels — List tunnels. [GET /api/VXLAN/tunnels].
-func (a *VXLANApi) ListTunnels(ctx context.Context) (json.RawMessage, error) {
-	return a.c.Call(ctx, "GET", "/api/VXLAN/tunnels", nil, nil)
-}
-
-// RemoveVtep — Remove vtep. [DELETE /api/VXLAN/tunnels/{tunnelId}/vteps/{vtepIp}].
-func (a *VXLANApi) RemoveVtep(ctx context.Context, tunnelId string, vtepIp string) (json.RawMessage, error) {
-	return a.c.Call(ctx, "DELETE", "/api/VXLAN/tunnels/"+segment(tunnelId, false)+"/vteps/"+segment(vtepIp, false), nil, nil)
+// ListTunnels — List tunnels. [GET /api/VXLAN/tunnels]. Query keys: region.
+func (a *VXLANApi) ListTunnels(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/VXLAN/tunnels", nil, query)
 }
 
 // VirtualMachineApi holds the VirtualMachine operations.
@@ -4538,6 +6747,11 @@ func (a *VirtualMachineApi) ListVMsInfo(ctx context.Context, query Query) (json.
 // ResetPassword — Reset password. [POST /api/VirtualMachine/reset-password].
 func (a *VirtualMachineApi) ResetPassword(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/VirtualMachine/reset-password", body, nil)
+}
+
+// RestartVM — Restart vm. [POST /api/VirtualMachine/restart-vm].
+func (a *VirtualMachineApi) RestartVM(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/VirtualMachine/restart-vm", body, nil)
 }
 
 // StartVM — Start vm. [POST /api/VirtualMachine/start-vm].
@@ -4629,6 +6843,125 @@ func (a *VmConsoleApi) Console(ctx context.Context, id_ string) (json.RawMessage
 // ConsoleTicket — Console ticket. [GET /api/VirtualMachine/{id}/console-ticket].
 func (a *VmConsoleApi) ConsoleTicket(ctx context.Context, id_ string) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/VirtualMachine/"+segment(id_, false)+"/console-ticket", nil, nil)
+}
+
+// VmDataDiskApi holds the VmDataDisk operations.
+type VmDataDiskApi struct{ c *Client }
+
+// Attach — Attach. [POST /api/vm-disks/{id}/attach].
+func (a *VmDataDiskApi) Attach(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vm-disks/"+segment(id_, false)+"/attach", body, nil)
+}
+
+// BootConfig — Boot config. [GET /api/vm-boot/{vm}].
+func (a *VmDataDiskApi) BootConfig(ctx context.Context, vm string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-boot/"+segment(vm, false), nil, nil)
+}
+
+// BootOrder — Boot order. [PUT /api/vm-boot/{vm}/order].
+func (a *VmDataDiskApi) BootOrder(ctx context.Context, vm string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/vm-boot/"+segment(vm, false)+"/order", body, nil)
+}
+
+// Browse — Browse. [GET /api/vm-disks/{id}/browse]. Query keys: path, fs.
+func (a *VmDataDiskApi) Browse(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-disks/"+segment(id_, false)+"/browse", nil, query)
+}
+
+// Create — Create. [POST /api/vm-disks].
+func (a *VmDataDiskApi) Create(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vm-disks", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/vm-disks/{id}].
+func (a *VmDataDiskApi) Delete(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/vm-disks/"+segment(id_, false), nil, nil)
+}
+
+// Detach — Detach. [POST /api/vm-disks/{id}/detach].
+func (a *VmDataDiskApi) Detach(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vm-disks/"+segment(id_, false)+"/detach", nil, nil)
+}
+
+// DownloadFile — Download file. [GET /api/vm-disks/{id}/file]. Query keys: path, fs.
+func (a *VmDataDiskApi) DownloadFile(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-disks/"+segment(id_, false)+"/file", nil, query)
+}
+
+// List — List. [GET /api/vm-disks]. Query keys: vm.
+func (a *VmDataDiskApi) List(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-disks", nil, query)
+}
+
+// Media — Media. [POST /api/vm-boot/{vm}/media].
+func (a *VmDataDiskApi) Media(ctx context.Context, vm string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vm-boot/"+segment(vm, false)+"/media", body, nil)
+}
+
+// MountShare — Mount share. [POST /api/vm-disks/mount-share/{vm}].
+func (a *VmDataDiskApi) MountShare(ctx context.Context, vm string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vm-disks/mount-share/"+segment(vm, false), body, nil)
+}
+
+// Resize — Resize. [PUT /api/vm-disks/{id}/size].
+func (a *VmDataDiskApi) Resize(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/vm-disks/"+segment(id_, false)+"/size", body, nil)
+}
+
+// Snapshots — Snapshots. [GET /api/vm-disks/{id}/snapshots].
+func (a *VmDataDiskApi) Snapshots(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-disks/"+segment(id_, false)+"/snapshots", nil, nil)
+}
+
+// VmDnsNameApi holds the VmDnsName operations.
+type VmDnsNameApi struct{ c *Client }
+
+// Availability — Availability. [GET /api/vm-dns/availability]. Query keys: label, region, vmId.
+func (a *VmDnsNameApi) Availability(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vm-dns/availability", nil, query)
+}
+
+// Set — Set. [PUT /api/vm-dns/{vmId}].
+func (a *VmDnsNameApi) Set(ctx context.Context, vmId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/vm-dns/"+segment(vmId, false), body, nil)
+}
+
+// VmIsoApi holds the VmIso operations.
+type VmIsoApi struct{ c *Client }
+
+// AbortUpload — Abort upload. [DELETE /api/VirtualMachine/iso/uploads/{uploadId}]. Query keys: region.
+func (a *VmIsoApi) AbortUpload(ctx context.Context, uploadId string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/VirtualMachine/iso/uploads/"+segment(uploadId, false), nil, query)
+}
+
+// Complete — Complete. [POST /api/VirtualMachine/iso/uploads/{uploadId}/complete].
+func (a *VmIsoApi) Complete(ctx context.Context, uploadId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/VirtualMachine/iso/uploads/"+segment(uploadId, false)+"/complete", body, nil)
+}
+
+// Delete — Delete. [DELETE /api/VirtualMachine/iso/{name}]. Query keys: region.
+func (a *VmIsoApi) Delete(ctx context.Context, name string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/VirtualMachine/iso/"+segment(name, false), nil, query)
+}
+
+// Import — Import. [POST /api/VirtualMachine/iso/import].
+func (a *VmIsoApi) Import(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/VirtualMachine/iso/import", body, nil)
+}
+
+// List — List. [GET /api/VirtualMachine/iso]. Query keys: region.
+func (a *VmIsoApi) List(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/VirtualMachine/iso", nil, query)
+}
+
+// StartUpload — Start upload. [POST /api/VirtualMachine/iso/uploads].
+func (a *VmIsoApi) StartUpload(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/VirtualMachine/iso/uploads", body, nil)
+}
+
+// WriteSlice — Write slice. [PUT /api/VirtualMachine/iso/uploads/{uploadId}]. Query keys: offset, region.
+func (a *VmIsoApi) WriteSlice(ctx context.Context, uploadId string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/VirtualMachine/iso/uploads/"+segment(uploadId, false), nil, query)
 }
 
 // VmNetworkApi holds the VmNetwork operations.
@@ -4732,6 +7065,95 @@ func (a *VmOperationsApi) SshKey(ctx context.Context, vmName string) (json.RawMe
 	return a.c.Call(ctx, "GET", "/api/VirtualMachine/"+segment(vmName, false)+"/ssh-key", nil, nil)
 }
 
+// VpnApi holds the Vpn operations.
+type VpnApi struct{ c *Client }
+
+// Overview — Overview. [GET /api/vpn]. Query keys: days.
+func (a *VpnApi) Overview(ctx context.Context, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn", nil, query)
+}
+
+// Remove — Remove. [DELETE /api/vpn/phones/{id}].
+func (a *VpnApi) Remove(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/vpn/phones/"+segment(id_, false), nil, nil)
+}
+
+// VpnAppApi holds the VpnApp operations.
+type VpnAppApi struct{ c *Client }
+
+// Address — Address. [GET /api/vpn/app/address].
+func (a *VpnAppApi) Address(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn/app/address", nil, nil)
+}
+
+// Close — Close. [DELETE /api/vpn/app/account].
+func (a *VpnAppApi) Close(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/vpn/app/account", nil, nil)
+}
+
+// History — History. [GET /api/vpn/app/history].
+func (a *VpnAppApi) History(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn/app/history", nil, nil)
+}
+
+// Me — Me. [GET /api/vpn/app/me].
+func (a *VpnAppApi) Me(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn/app/me", nil, nil)
+}
+
+// Purchase — Purchase. [POST /api/vpn/app/purchase].
+func (a *VpnAppApi) Purchase(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/app/purchase", body, nil)
+}
+
+// Regions — Regions. [GET /api/vpn/app/regions].
+func (a *VpnAppApi) Regions(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn/app/regions", nil, nil)
+}
+
+// Remove — Remove. [DELETE /api/vpn/app/phones/{id}].
+func (a *VpnAppApi) Remove(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/vpn/app/phones/"+segment(id_, false), nil, nil)
+}
+
+// Rename — Rename. [PUT /api/vpn/app/phones/{id}].
+func (a *VpnAppApi) Rename(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/vpn/app/phones/"+segment(id_, false), body, nil)
+}
+
+// SaveDetails — Save details. [POST /api/vpn/app/details].
+func (a *VpnAppApi) SaveDetails(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/app/details", body, nil)
+}
+
+// SignIn — Sign in. [POST /api/vpn/app/sign-in].
+func (a *VpnAppApi) SignIn(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/app/sign-in", body, nil)
+}
+
+// Start — Start. [GET /api/vpn/app/start].
+func (a *VpnAppApi) Start(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/vpn/app/start", nil, nil)
+}
+
+// Trial — Trial. [POST /api/vpn/app/trial].
+func (a *VpnAppApi) Trial(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/app/trial", body, nil)
+}
+
+// VpnRegionApi holds the VpnRegion operations.
+type VpnRegionApi struct{ c *Client }
+
+// Phones — Phones. [POST /api/vpn/region/phones].
+func (a *VpnRegionApi) Phones(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/region/phones", body, nil)
+}
+
+// Sessions — Sessions. [POST /api/vpn/region/sessions].
+func (a *VpnRegionApi) Sessions(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/vpn/region/sessions", body, nil)
+}
+
 // WebmailApi holds the Webmail operations.
 type WebmailApi struct{ c *Client }
 
@@ -4740,14 +7162,19 @@ func (a *WebmailApi) Assist(ctx context.Context, body any, query Query) (json.Ra
 	return a.c.Call(ctx, "POST", "/api/mail/assist", body, query)
 }
 
+// AssistStream — Assist stream. [POST /api/mail/assist/stream]. Query keys: accountId.
+func (a *WebmailApi) AssistStream(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/assist/stream", body, query)
+}
+
 // Attachment — Attachment. [GET /api/mail/messages/{id}/attachments/{attachmentId}]. Query keys: accountId.
 func (a *WebmailApi) Attachment(ctx context.Context, id_ string, attachmentId string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/mail/messages/"+segment(id_, false)+"/attachments/"+segment(attachmentId, false), nil, query)
 }
 
-// ChangePassword — Change password. [POST /api/mail/password].
-func (a *WebmailApi) ChangePassword(ctx context.Context, body any) (json.RawMessage, error) {
-	return a.c.Call(ctx, "POST", "/api/mail/password", body, nil)
+// ChangePassword — Change password. [POST /api/mail/password]. Query keys: accountId.
+func (a *WebmailApi) ChangePassword(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/password", body, query)
 }
 
 // Contacts — Contacts. [GET /api/mail/contacts]. Query keys: accountId, q.
@@ -4780,6 +7207,16 @@ func (a *WebmailApi) DeleteFilter(ctx context.Context, id_ string, query Query) 
 	return a.c.Call(ctx, "DELETE", "/api/mail/filters/"+segment(id_, false), nil, query)
 }
 
+// DeleteFolder — Delete folder. [DELETE /api/mail/folders/{id}]. Query keys: accountId.
+func (a *WebmailApi) DeleteFolder(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mail/folders/"+segment(id_, false), nil, query)
+}
+
+// DeleteLabel — Delete label. [DELETE /api/mail/labels/{id}]. Query keys: accountId.
+func (a *WebmailApi) DeleteLabel(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mail/labels/"+segment(id_, false), nil, query)
+}
+
 // DropUpload — Drop upload. [DELETE /api/mail/attachments/{id}]. Query keys: accountId.
 func (a *WebmailApi) DropUpload(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "DELETE", "/api/mail/attachments/"+segment(id_, false), nil, query)
@@ -4795,9 +7232,19 @@ func (a *WebmailApi) Flag(ctx context.Context, body any, query Query) (json.RawM
 	return a.c.Call(ctx, "POST", "/api/mail/messages/flag", body, query)
 }
 
-// Folders — Folders. [GET /api/mail/folders]. Query keys: accountId.
+// Folders — Folders. [GET /api/mail/folders]. Query keys: accountId, outbox.
 func (a *WebmailApi) Folders(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/mail/folders", nil, query)
+}
+
+// HiokIdCode — Hiok id code. [POST /api/mail/hiokid/code].
+func (a *WebmailApi) HiokIdCode(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/hiokid/code", body, nil)
+}
+
+// LabelMessages — Label messages. [POST /api/mail/messages/labels]. Query keys: accountId.
+func (a *WebmailApi) LabelMessages(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/messages/labels", body, query)
 }
 
 // Me — Me. [GET /api/mail/me].
@@ -4810,7 +7257,7 @@ func (a *WebmailApi) Message(ctx context.Context, id_ string, query Query) (json
 	return a.c.Call(ctx, "GET", "/api/mail/messages/"+segment(id_, false), nil, query)
 }
 
-// Messages — Messages. [GET /api/mail/messages]. Query keys: accountId, folderId, q, unread, starred, page, pageSize.
+// Messages — Messages. [GET /api/mail/messages]. Query keys: accountId, folderId, q, unread, starred, page, pageSize, labelId.
 func (a *WebmailApi) Messages(ctx context.Context, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/mail/messages", nil, query)
 }
@@ -4825,9 +7272,39 @@ func (a *WebmailApi) Move(ctx context.Context, body any, query Query) (json.RawM
 	return a.c.Call(ctx, "POST", "/api/mail/messages/move", body, query)
 }
 
+// Mute — Mute. [POST /api/mail/messages/mute]. Query keys: accountId.
+func (a *WebmailApi) Mute(ctx context.Context, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/messages/mute", body, query)
+}
+
+// Push — Push. [GET /api/mail/push].
+func (a *WebmailApi) Push(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mail/push", nil, nil)
+}
+
+// PushOff — Push off. [DELETE /api/mail/push].
+func (a *WebmailApi) PushOff(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/mail/push", nil, nil)
+}
+
+// PushOn — Push on. [PUT /api/mail/push].
+func (a *WebmailApi) PushOn(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PUT", "/api/mail/push", body, nil)
+}
+
+// PushTest — Push test. [POST /api/mail/push/test].
+func (a *WebmailApi) PushTest(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/push/test", nil, nil)
+}
+
 // Quote — Quote. [GET /api/mail/messages/{id}/quote]. Query keys: accountId, forward.
 func (a *WebmailApi) Quote(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "GET", "/api/mail/messages/"+segment(id_, false)+"/quote", nil, query)
+}
+
+// Recall — Recall. [POST /api/mail/messages/{id}/recall]. Query keys: accountId.
+func (a *WebmailApi) Recall(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/messages/"+segment(id_, false)+"/recall", nil, query)
 }
 
 // SaveDraft — Save draft. [POST /api/mail/draft]. Query keys: accountId.
@@ -4845,6 +7322,16 @@ func (a *WebmailApi) Send(ctx context.Context, body any, query Query) (json.RawM
 	return a.c.Call(ctx, "POST", "/api/mail/send", body, query)
 }
 
+// SendAgain — Send again. [POST /api/mail/outbox/{id}/again]. Query keys: accountId.
+func (a *WebmailApi) SendAgain(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/outbox/"+segment(id_, false)+"/again", nil, query)
+}
+
+// SessionAccounts — Session accounts. [GET /api/mail/accounts].
+func (a *WebmailApi) SessionAccounts(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/mail/accounts", nil, nil)
+}
+
 // Settings — Settings. [PATCH /api/mail/settings]. Query keys: accountId.
 func (a *WebmailApi) Settings(ctx context.Context, body any, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "PATCH", "/api/mail/settings", body, query)
@@ -4855,14 +7342,34 @@ func (a *WebmailApi) SignIn(ctx context.Context, body any) (json.RawMessage, err
 	return a.c.Call(ctx, "POST", "/api/mail/signin", body, nil)
 }
 
+// SignInWithHiokId — Sign in with hiok id. [POST /api/mail/signin/hiokid].
+func (a *WebmailApi) SignInWithHiokId(ctx context.Context, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/signin/hiokid", body, nil)
+}
+
 // SignOut — Sign out. [POST /api/mail/signout].
 func (a *WebmailApi) SignOut(ctx context.Context) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/mail/signout", nil, nil)
 }
 
+// StopSending — Stop sending. [POST /api/mail/outbox/{id}/stop]. Query keys: accountId.
+func (a *WebmailApi) StopSending(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/mail/outbox/"+segment(id_, false)+"/stop", nil, query)
+}
+
 // Unschedule — Unschedule. [POST /api/mail/schedule/{id}/cancel]. Query keys: accountId.
 func (a *WebmailApi) Unschedule(ctx context.Context, id_ string, query Query) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/mail/schedule/"+segment(id_, false)+"/cancel", nil, query)
+}
+
+// UpdateFolder — Update folder. [PATCH /api/mail/folders/{id}]. Query keys: accountId.
+func (a *WebmailApi) UpdateFolder(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PATCH", "/api/mail/folders/"+segment(id_, false), body, query)
+}
+
+// UpdateLabel — Update label. [PATCH /api/mail/labels/{id}]. Query keys: accountId.
+func (a *WebmailApi) UpdateLabel(ctx context.Context, id_ string, body any, query Query) (json.RawMessage, error) {
+	return a.c.Call(ctx, "PATCH", "/api/mail/labels/"+segment(id_, false), body, query)
 }
 
 // Upload — Upload. [POST /api/mail/attachments]. Query keys: accountId.
@@ -4951,6 +7458,49 @@ func (a *WidgetApi) WidgetOptions(ctx context.Context, body any) (json.RawMessag
 // Widgets — Widgets. [POST /api/Widget/widgets].
 func (a *WidgetApi) Widgets(ctx context.Context, body any) (json.RawMessage, error) {
 	return a.c.Call(ctx, "POST", "/api/Widget/widgets", body, nil)
+}
+
+// WorkplaceApi holds the Workplace operations.
+type WorkplaceApi struct{ c *Client }
+
+// Accept — Accept. [POST /api/workplace/invitations/{invitationId}/accept].
+func (a *WorkplaceApi) Accept(ctx context.Context, invitationId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/invitations/"+segment(invitationId, false)+"/accept", nil, nil)
+}
+
+// Create — Create. [POST /api/workplace/{id}/mailboxes].
+func (a *WorkplaceApi) Create(ctx context.Context, id_ string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(id_, false)+"/mailboxes", body, nil)
+}
+
+// Invitations — Invitations. [GET /api/workplace/invitations].
+func (a *WorkplaceApi) Invitations(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/invitations", nil, nil)
+}
+
+// InviteMember — Invite member. [POST /api/workplace/{id}/mailboxes/{accountId}/invitations].
+func (a *WorkplaceApi) InviteMember(ctx context.Context, id_ string, accountId string, body any) (json.RawMessage, error) {
+	return a.c.Call(ctx, "POST", "/api/workplace/"+segment(id_, false)+"/mailboxes/"+segment(accountId, false)+"/invitations", body, nil)
+}
+
+// Mailboxes — Mailboxes. [GET /api/workplace/{id}/mailboxes].
+func (a *WorkplaceApi) Mailboxes(ctx context.Context, id_ string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(id_, false)+"/mailboxes", nil, nil)
+}
+
+// Members — Members. [GET /api/workplace/{id}/mailboxes/{accountId}/members].
+func (a *WorkplaceApi) Members(ctx context.Context, id_ string, accountId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/"+segment(id_, false)+"/mailboxes/"+segment(accountId, false)+"/members", nil, nil)
+}
+
+// Plan — Plan. [GET /api/workplace/plan].
+func (a *WorkplaceApi) Plan(ctx context.Context) (json.RawMessage, error) {
+	return a.c.Call(ctx, "GET", "/api/workplace/plan", nil, nil)
+}
+
+// Revoke — Revoke. [DELETE /api/workplace/{id}/mailboxes/{accountId}/members/{memberId}].
+func (a *WorkplaceApi) Revoke(ctx context.Context, id_ string, accountId string, memberId string) (json.RawMessage, error) {
+	return a.c.Call(ctx, "DELETE", "/api/workplace/"+segment(id_, false)+"/mailboxes/"+segment(accountId, false)+"/members/"+segment(memberId, false), nil, nil)
 }
 
 // YugabyteApi holds the Yugabyte operations.

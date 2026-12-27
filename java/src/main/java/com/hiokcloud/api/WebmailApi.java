@@ -21,6 +21,16 @@ public final class WebmailApi {
         return assist(body, null);
     }
 
+    /** Assist stream. [POST /api/mail/assist/stream] */
+    public JsonNode assistStream(Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/assist/stream", body, query_);
+    }
+    public JsonNode assistStream(Object body) {
+        return assistStream(body, null);
+    }
+
     /** Attachment. [GET /api/mail/messages/{id}/attachments/{attachmentId}] */
     public JsonNode attachment(String id, String attachmentId, Object accountId) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -32,8 +42,13 @@ public final class WebmailApi {
     }
 
     /** Change password. [POST /api/mail/password] */
+    public JsonNode changePassword(Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/password", body, query_);
+    }
     public JsonNode changePassword(Object body) {
-        return c.send("POST", "/api/mail/password", body, null);
+        return changePassword(body, null);
     }
 
     /** Contacts. [GET /api/mail/contacts] */
@@ -97,6 +112,26 @@ public final class WebmailApi {
         return deleteFilter(id, null);
     }
 
+    /** Delete folder. [DELETE /api/mail/folders/{id}] */
+    public JsonNode deleteFolder(String id, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("DELETE", "/api/mail/folders/" + HiokClient.segment(id), null, query_);
+    }
+    public JsonNode deleteFolder(String id) {
+        return deleteFolder(id, null);
+    }
+
+    /** Delete label. [DELETE /api/mail/labels/{id}] */
+    public JsonNode deleteLabel(String id, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("DELETE", "/api/mail/labels/" + HiokClient.segment(id), null, query_);
+    }
+    public JsonNode deleteLabel(String id) {
+        return deleteLabel(id, null);
+    }
+
     /** Drop upload. [DELETE /api/mail/attachments/{id}] */
     public JsonNode dropUpload(String id, Object accountId) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -128,13 +163,29 @@ public final class WebmailApi {
     }
 
     /** Folders. [GET /api/mail/folders] */
-    public JsonNode folders(Object accountId) {
+    public JsonNode folders(Object accountId, Object outbox) {
         Map<String, Object> query_ = new LinkedHashMap<>();
         query_.put("accountId", accountId);
+        query_.put("outbox", outbox);
         return c.send("GET", "/api/mail/folders", null, query_);
     }
     public JsonNode folders() {
-        return folders(null);
+        return folders(null, null);
+    }
+
+    /** Hiok id code. [POST /api/mail/hiokid/code] */
+    public JsonNode hiokIdCode(Object body) {
+        return c.send("POST", "/api/mail/hiokid/code", body, null);
+    }
+
+    /** Label messages. [POST /api/mail/messages/labels] */
+    public JsonNode labelMessages(Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/messages/labels", body, query_);
+    }
+    public JsonNode labelMessages(Object body) {
+        return labelMessages(body, null);
     }
 
     /** Me. [GET /api/mail/me] */
@@ -154,7 +205,7 @@ public final class WebmailApi {
     }
 
     /** Messages. [GET /api/mail/messages] */
-    public JsonNode messages(Object accountId, Object folderId, Object q, Object unread, Object starred, Object page, Object pageSize) {
+    public JsonNode messages(Object accountId, Object folderId, Object q, Object unread, Object starred, Object page, Object pageSize, Object labelId) {
         Map<String, Object> query_ = new LinkedHashMap<>();
         query_.put("accountId", accountId);
         query_.put("folderId", folderId);
@@ -163,10 +214,11 @@ public final class WebmailApi {
         query_.put("starred", starred);
         query_.put("page", page);
         query_.put("pageSize", pageSize);
+        query_.put("labelId", labelId);
         return c.send("GET", "/api/mail/messages", null, query_);
     }
     public JsonNode messages() {
-        return messages(null, null, null, null, null, null, null);
+        return messages(null, null, null, null, null, null, null, null);
     }
 
     /** Mine. [GET /api/mail/mine] */
@@ -184,6 +236,36 @@ public final class WebmailApi {
         return move(body, null);
     }
 
+    /** Mute. [POST /api/mail/messages/mute] */
+    public JsonNode mute(Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/messages/mute", body, query_);
+    }
+    public JsonNode mute(Object body) {
+        return mute(body, null);
+    }
+
+    /** Push. [GET /api/mail/push] */
+    public JsonNode push() {
+        return c.send("GET", "/api/mail/push", null, null);
+    }
+
+    /** Push off. [DELETE /api/mail/push] */
+    public JsonNode pushOff() {
+        return c.send("DELETE", "/api/mail/push", null, null);
+    }
+
+    /** Push on. [PUT /api/mail/push] */
+    public JsonNode pushOn(Object body) {
+        return c.send("PUT", "/api/mail/push", body, null);
+    }
+
+    /** Push test. [POST /api/mail/push/test] */
+    public JsonNode pushTest() {
+        return c.send("POST", "/api/mail/push/test", null, null);
+    }
+
     /** Quote. [GET /api/mail/messages/{id}/quote] */
     public JsonNode quote(String id, Object accountId, Object forward) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -193,6 +275,16 @@ public final class WebmailApi {
     }
     public JsonNode quote(String id) {
         return quote(id, null, null);
+    }
+
+    /** Recall. [POST /api/mail/messages/{id}/recall] */
+    public JsonNode recall(String id, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/messages/" + HiokClient.segment(id) + "/recall", null, query_);
+    }
+    public JsonNode recall(String id) {
+        return recall(id, null);
     }
 
     /** Save draft. [POST /api/mail/draft] */
@@ -225,6 +317,21 @@ public final class WebmailApi {
         return send(body, null);
     }
 
+    /** Send again. [POST /api/mail/outbox/{id}/again] */
+    public JsonNode sendAgain(String id, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/outbox/" + HiokClient.segment(id) + "/again", null, query_);
+    }
+    public JsonNode sendAgain(String id) {
+        return sendAgain(id, null);
+    }
+
+    /** Session accounts. [GET /api/mail/accounts] */
+    public JsonNode sessionAccounts() {
+        return c.send("GET", "/api/mail/accounts", null, null);
+    }
+
     /** Settings. [PATCH /api/mail/settings] */
     public JsonNode settings(Object body, Object accountId) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -240,9 +347,24 @@ public final class WebmailApi {
         return c.send("POST", "/api/mail/signin", body, null);
     }
 
+    /** Sign in with hiok id. [POST /api/mail/signin/hiokid] */
+    public JsonNode signInWithHiokId(Object body) {
+        return c.send("POST", "/api/mail/signin/hiokid", body, null);
+    }
+
     /** Sign out. [POST /api/mail/signout] */
     public JsonNode signOut() {
         return c.send("POST", "/api/mail/signout", null, null);
+    }
+
+    /** Stop sending. [POST /api/mail/outbox/{id}/stop] */
+    public JsonNode stopSending(String id, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("POST", "/api/mail/outbox/" + HiokClient.segment(id) + "/stop", null, query_);
+    }
+    public JsonNode stopSending(String id) {
+        return stopSending(id, null);
     }
 
     /** Unschedule. [POST /api/mail/schedule/{id}/cancel] */
@@ -253,6 +375,26 @@ public final class WebmailApi {
     }
     public JsonNode unschedule(String id) {
         return unschedule(id, null);
+    }
+
+    /** Update folder. [PATCH /api/mail/folders/{id}] */
+    public JsonNode updateFolder(String id, Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("PATCH", "/api/mail/folders/" + HiokClient.segment(id), body, query_);
+    }
+    public JsonNode updateFolder(String id, Object body) {
+        return updateFolder(id, body, null);
+    }
+
+    /** Update label. [PATCH /api/mail/labels/{id}] */
+    public JsonNode updateLabel(String id, Object body, Object accountId) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("accountId", accountId);
+        return c.send("PATCH", "/api/mail/labels/" + HiokClient.segment(id), body, query_);
+    }
+    public JsonNode updateLabel(String id, Object body) {
+        return updateLabel(id, body, null);
     }
 
     /** Upload. [POST /api/mail/attachments] */

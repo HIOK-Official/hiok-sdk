@@ -11,6 +11,16 @@ public final class AdminInfrastructureApi {
     private final HiokClient c;
     public AdminInfrastructureApi(HiokClient client) { this.c = client; }
 
+    /** Backups. [GET /api/admin/infrastructure/backups] */
+    public JsonNode backups(Object region) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("region", region);
+        return c.send("GET", "/api/admin/infrastructure/backups", null, query_);
+    }
+    public JsonNode backups() {
+        return backups(null);
+    }
+
     /** Bridges. [GET /api/admin/infrastructure/bridges] */
     public JsonNode bridges(Object region) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -151,6 +161,26 @@ public final class AdminInfrastructureApi {
     }
     public JsonNode networks() {
         return networks(null);
+    }
+
+    /** Start backup. [POST /api/admin/infrastructure/backups] */
+    public JsonNode startBackup(Object body, Object region) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("region", region);
+        return c.send("POST", "/api/admin/infrastructure/backups", body, query_);
+    }
+    public JsonNode startBackup(Object body) {
+        return startBackup(body, null);
+    }
+
+    /** Storage. [GET /api/admin/infrastructure/storage] */
+    public JsonNode storage(Object region) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("region", region);
+        return c.send("GET", "/api/admin/infrastructure/storage", null, query_);
+    }
+    public JsonNode storage() {
+        return storage(null);
     }
 
     /** Virtual machines. [GET /api/admin/infrastructure/vms] */

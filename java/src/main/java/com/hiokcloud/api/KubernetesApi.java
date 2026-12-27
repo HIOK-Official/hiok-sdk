@@ -90,4 +90,9 @@ public final class KubernetesApi {
     public JsonNode scale(String id, String kind, String ns, String name, Object body) {
         return c.send("POST", "/api/kubernetes/clusters/" + HiokClient.segment(id) + "/workloads/" + HiokClient.segment(kind) + "/" + HiokClient.segment(ns) + "/" + HiokClient.segment(name) + "/scale", body, null);
     }
+
+    /** Scale pool. [PUT /api/kubernetes/clusters/{id}/node-pools/{poolId}] */
+    public JsonNode scalePool(String id, String poolId, Object body) {
+        return c.send("PUT", "/api/kubernetes/clusters/" + HiokClient.segment(id) + "/node-pools/" + HiokClient.segment(poolId), body, null);
+    }
 }

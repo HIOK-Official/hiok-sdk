@@ -117,6 +117,10 @@ class AdminApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
+    def end_sign_in_wait(self, body: Any = None) -> Any:
+        """End sign in wait.  [POST /api/Admin/sign-in-wait/end]"""
+        return self._c.request("POST", "/api/Admin/sign-in-wait/end", body, query=None)
+
     def grant(self, body: Any = None) -> Any:
         """Grant.  [POST /api/Admin/access]"""
         return self._c.request("POST", "/api/Admin/access", body, query=None)
@@ -132,6 +136,52 @@ class AdminApi:
     def revoke(self, id_: str) -> Any:
         """Revoke.  [DELETE /api/Admin/access/{id}]"""
         return self._c.request("DELETE", "/api/Admin/access/" + self._c._seg(id_), None, query=None)
+
+    def second_step_off(self, body: Any = None) -> Any:
+        """Second step off.  [POST /api/Admin/second-step/off]"""
+        return self._c.request("POST", "/api/Admin/second-step/off", body, query=None)
+
+    def sign_in_wait(self, *, email: Any = None) -> Any:
+        """Sign in wait.  [GET /api/Admin/sign-in-wait]"""
+        return self._c.request("GET", "/api/Admin/sign-in-wait", None, query={"email": email})
+
+class AdminAnalyticsApi:
+    """AdminAnalytics operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def audience(self, *, days: Any = None, region: Any = None, country: Any = None, product: Any = None) -> Any:
+        """Audience.  [GET /api/admin/analytics/audience]"""
+        return self._c.request("GET", "/api/admin/analytics/audience", None, query={"days": days, "region": region, "country": country, "product": product})
+
+    def consent(self, *, days: Any = None) -> Any:
+        """Consent.  [GET /api/admin/analytics/consent]"""
+        return self._c.request("GET", "/api/admin/analytics/consent", None, query={"days": days})
+
+    def heatmap(self, *, path: Any = None, days: Any = None, device: Any = None) -> Any:
+        """Heatmap.  [GET /api/admin/analytics/heatmap]"""
+        return self._c.request("GET", "/api/admin/analytics/heatmap", None, query={"path": path, "days": days, "device": device})
+
+    def overview(self, *, days: Any = None, region: Any = None, country: Any = None, product: Any = None) -> Any:
+        """Overview.  [GET /api/admin/analytics/overview]"""
+        return self._c.request("GET", "/api/admin/analytics/overview", None, query={"days": days, "region": region, "country": country, "product": product})
+
+    def people(self, *, days: Any = None, q: Any = None, region: Any = None, country: Any = None, product: Any = None, anonymous: Any = None) -> Any:
+        """People.  [GET /api/admin/analytics/people]"""
+        return self._c.request("GET", "/api/admin/analytics/people", None, query={"days": days, "q": q, "region": region, "country": country, "product": product, "anonymous": anonymous})
+
+    def replay(self, session_id: str) -> Any:
+        """Replay.  [GET /api/admin/analytics/sessions/{sessionId}/replay]"""
+        return self._c.request("GET", "/api/admin/analytics/sessions/" + self._c._seg(session_id) + "/replay", None, query=None)
+
+    def searches(self, *, days: Any = None, region: Any = None, country: Any = None) -> Any:
+        """Searches.  [GET /api/admin/analytics/searches]"""
+        return self._c.request("GET", "/api/admin/analytics/searches", None, query={"days": days, "region": region, "country": country})
+
+    def timeline(self, *, email: Any = None, visitor: Any = None, days: Any = None) -> Any:
+        """Timeline.  [GET /api/admin/analytics/timeline]"""
+        return self._c.request("GET", "/api/admin/analytics/timeline", None, query={"email": email, "visitor": visitor, "days": days})
 
 class AdminDataApi:
     """AdminData operations."""
@@ -182,6 +232,10 @@ class AdminInfrastructureApi:
 
     def __init__(self, client: "HiokClient"):
         self._c = client
+
+    def backups(self, *, region: Any = None) -> Any:
+        """Backups.  [GET /api/admin/infrastructure/backups]"""
+        return self._c.request("GET", "/api/admin/infrastructure/backups", None, query={"region": region})
 
     def bridges(self, *, region: Any = None) -> Any:
         """Bridges.  [GET /api/admin/infrastructure/bridges]"""
@@ -239,6 +293,14 @@ class AdminInfrastructureApi:
         """Networks.  [GET /api/admin/infrastructure/networks]"""
         return self._c.request("GET", "/api/admin/infrastructure/networks", None, query={"region": region})
 
+    def start_backup(self, body: Any = None, *, region: Any = None) -> Any:
+        """Start backup.  [POST /api/admin/infrastructure/backups]"""
+        return self._c.request("POST", "/api/admin/infrastructure/backups", body, query={"region": region})
+
+    def storage(self, *, region: Any = None) -> Any:
+        """Storage.  [GET /api/admin/infrastructure/storage]"""
+        return self._c.request("GET", "/api/admin/infrastructure/storage", None, query={"region": region})
+
     def virtual_machines(self, *, region: Any = None) -> Any:
         """Virtual machines.  [GET /api/admin/infrastructure/vms]"""
         return self._c.request("GET", "/api/admin/infrastructure/vms", None, query={"region": region})
@@ -246,6 +308,154 @@ class AdminInfrastructureApi:
     def volumes(self, *, region: Any = None) -> Any:
         """Volumes.  [GET /api/admin/infrastructure/volumes]"""
         return self._c.request("GET", "/api/admin/infrastructure/volumes", None, query={"region": region})
+
+class AdminLicensingApi:
+    """AdminLicensing operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def enquiries(self, *, status: Any = None) -> Any:
+        """Enquiries.  [GET /api/admin/licensing/enquiries]"""
+        return self._c.request("GET", "/api/admin/licensing/enquiries", None, query={"status": status})
+
+    def issue(self, body: Any = None) -> Any:
+        """Issue.  [POST /api/admin/licensing/licences]"""
+        return self._c.request("POST", "/api/admin/licensing/licences", body, query=None)
+
+    def key(self, id_: str) -> Any:
+        """Key.  [GET /api/admin/licensing/licences/{id}/key]"""
+        return self._c.request("GET", "/api/admin/licensing/licences/" + self._c._seg(id_) + "/key", None, query=None)
+
+    def licences(self) -> Any:
+        """Licences.  [GET /api/admin/licensing/licences]"""
+        return self._c.request("GET", "/api/admin/licensing/licences", None, query=None)
+
+    def revoke(self, id_: str, body: Any = None) -> Any:
+        """Revoke.  [POST /api/admin/licensing/licences/{id}/revoke]"""
+        return self._c.request("POST", "/api/admin/licensing/licences/" + self._c._seg(id_) + "/revoke", body, query=None)
+
+    def update_enquiry(self, id_: str, body: Any = None) -> Any:
+        """Update enquiry.  [PUT /api/admin/licensing/enquiries/{id}]"""
+        return self._c.request("PUT", "/api/admin/licensing/enquiries/" + self._c._seg(id_), body, query=None)
+
+    def verify(self, body: Any = None) -> Any:
+        """Verify.  [POST /api/admin/licensing/verify]"""
+        return self._c.request("POST", "/api/admin/licensing/verify", body, query=None)
+
+class AdminMachinesApi:
+    """AdminMachines operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def close_month(self, body: Any = None) -> Any:
+        """Close month.  [POST /api/admin/machines/payouts/close-month]"""
+        return self._c.request("POST", "/api/admin/machines/payouts/close-month", body, query=None)
+
+    def list(self) -> Any:
+        """List.  [GET /api/admin/machines]"""
+        return self._c.request("GET", "/api/admin/machines", None, query=None)
+
+    def paid(self, id_: str, body: Any = None) -> Any:
+        """Paid.  [POST /api/admin/machines/payouts/{id}/paid]"""
+        return self._c.request("POST", "/api/admin/machines/payouts/" + self._c._seg(id_) + "/paid", body, query=None)
+
+    def review(self, id_: str, body: Any = None) -> Any:
+        """Review.  [POST /api/admin/machines/{id}/review]"""
+        return self._c.request("POST", "/api/admin/machines/" + self._c._seg(id_) + "/review", body, query=None)
+
+    def terms(self, id_: str, body: Any = None) -> Any:
+        """Terms.  [PUT /api/admin/machines/{id}/terms]"""
+        return self._c.request("PUT", "/api/admin/machines/" + self._c._seg(id_) + "/terms", body, query=None)
+
+class AdminMailApi:
+    """AdminMail operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def accounts(self) -> Any:
+        """Accounts.  [GET /api/admin/mail/accounts]"""
+        return self._c.request("GET", "/api/admin/mail/accounts", None, query=None)
+
+    def attachment(self, account_id: str, id_: str, attachment_id: str) -> Any:
+        """Attachment.  [GET /api/admin/mail/accounts/{accountId}/messages/{id}/attachments/{attachmentId}]"""
+        return self._c.request("GET", "/api/admin/mail/accounts/" + self._c._seg(account_id) + "/messages/" + self._c._seg(id_) + "/attachments/" + self._c._seg(attachment_id), None, query=None)
+
+    def message(self, account_id: str, id_: str) -> Any:
+        """Message.  [GET /api/admin/mail/accounts/{accountId}/messages/{id}]"""
+        return self._c.request("GET", "/api/admin/mail/accounts/" + self._c._seg(account_id) + "/messages/" + self._c._seg(id_), None, query=None)
+
+    def messages(self, account_id: str, *, folder_id: Any = None, q: Any = None, page: Any = None, page_size: Any = None) -> Any:
+        """Messages.  [GET /api/admin/mail/accounts/{accountId}/messages]"""
+        return self._c.request("GET", "/api/admin/mail/accounts/" + self._c._seg(account_id) + "/messages", None, query={"folderId": folder_id, "q": q, "page": page, "pageSize": page_size})
+
+class AdminPaymentsApi:
+    """AdminPayments operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def approve(self, id_: str, body: Any = None) -> Any:
+        """Approve.  [POST /api/admin/payments/upi/{id}/approve]"""
+        return self._c.request("POST", "/api/admin/payments/upi/" + self._c._seg(id_) + "/approve", body, query=None)
+
+    def list(self, *, status: Any = None) -> Any:
+        """List.  [GET /api/admin/payments/upi]"""
+        return self._c.request("GET", "/api/admin/payments/upi", None, query={"status": status})
+
+    def reject(self, id_: str, body: Any = None) -> Any:
+        """Reject.  [POST /api/admin/payments/upi/{id}/reject]"""
+        return self._c.request("POST", "/api/admin/payments/upi/" + self._c._seg(id_) + "/reject", body, query=None)
+
+    def unmatched_alerts(self) -> Any:
+        """Unmatched alerts.  [GET /api/admin/payments/upi/alerts]"""
+        return self._c.request("GET", "/api/admin/payments/upi/alerts", None, query=None)
+
+class AdminVerificationApi:
+    """AdminVerification operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def approve(self, id_: str) -> Any:
+        """Approve.  [POST /api/admin/verification/{id}/approve]"""
+        return self._c.request("POST", "/api/admin/verification/" + self._c._seg(id_) + "/approve", None, query=None)
+
+    def document(self, id_: str, document_id: str) -> Any:
+        """Document.  [GET /api/admin/verification/{id}/documents/{documentId}]"""
+        return self._c.request("GET", "/api/admin/verification/" + self._c._seg(id_) + "/documents/" + self._c._seg(document_id), None, query=None)
+
+    def list(self, *, status: Any = None) -> Any:
+        """List.  [GET /api/admin/verification]"""
+        return self._c.request("GET", "/api/admin/verification", None, query={"status": status})
+
+    def reject(self, id_: str, body: Any = None) -> Any:
+        """Reject.  [POST /api/admin/verification/{id}/reject]"""
+        return self._c.request("POST", "/api/admin/verification/" + self._c._seg(id_) + "/reject", body, query=None)
+
+class AdminVpnApi:
+    """AdminVpn operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def block(self, body: Any = None) -> Any:
+        """Block.  [POST /api/admin/vpn/block]"""
+        return self._c.request("POST", "/api/admin/vpn/block", body, query=None)
+
+    def grant(self, body: Any = None) -> Any:
+        """Grant.  [POST /api/admin/vpn/grant]"""
+        return self._c.request("POST", "/api/admin/vpn/grant", body, query=None)
+
+    def look_up(self, body: Any = None) -> Any:
+        """Look up.  [POST /api/admin/vpn/look-up]"""
+        return self._c.request("POST", "/api/admin/vpn/look-up", body, query=None)
+
+    def overview(self) -> Any:
+        """Overview.  [GET /api/admin/vpn]"""
+        return self._c.request("GET", "/api/admin/vpn", None, query=None)
 
 class AdvisorApi:
     """Advisor operations."""
@@ -280,6 +490,432 @@ class AdvisorApi:
     def update_task(self, id_: str, body: Any = None) -> Any:
         """Update task.  [PATCH /api/advisor/tasks/{id}]"""
         return self._c.request("PATCH", "/api/advisor/tasks/" + self._c._seg(id_), body, query=None)
+
+class AiConsoleApi:
+    """AiConsole operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def add_connection(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Add connection.  [POST /api/ai/connections]"""
+        return self._c.request("POST", "/api/ai/connections", body, query={"suiteId": suite_id})
+
+    def add_guardrail(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Add guardrail.  [POST /api/ai/guardrails]"""
+        return self._c.request("POST", "/api/ai/guardrails", body, query={"suiteId": suite_id})
+
+    def catalog(self) -> Any:
+        """Catalog.  [GET /api/ai/catalog]"""
+        return self._c.request("GET", "/api/ai/catalog", None, query=None)
+
+    def connections(self, *, suite_id: Any = None) -> Any:
+        """Connections.  [GET /api/ai/connections]"""
+        return self._c.request("GET", "/api/ai/connections", None, query={"suiteId": suite_id})
+
+    def create_key(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Create key.  [POST /api/ai/keys]"""
+        return self._c.request("POST", "/api/ai/keys", body, query={"suiteId": suite_id})
+
+    def delete_connection(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete connection.  [DELETE /api/ai/connections/{id}]"""
+        return self._c.request("DELETE", "/api/ai/connections/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_guardrail(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete guardrail.  [DELETE /api/ai/guardrails/{id}]"""
+        return self._c.request("DELETE", "/api/ai/guardrails/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def get_settings(self, *, suite_id: Any = None) -> Any:
+        """Get settings.  [GET /api/ai/settings]"""
+        return self._c.request("GET", "/api/ai/settings", None, query={"suiteId": suite_id})
+
+    def guardrails(self, *, suite_id: Any = None) -> Any:
+        """Guardrails.  [GET /api/ai/guardrails]"""
+        return self._c.request("GET", "/api/ai/guardrails", None, query={"suiteId": suite_id})
+
+    def hf_files(self, *, repo: Any = None, suite_id: Any = None) -> Any:
+        """Hf files.  [GET /api/ai/hf/files]"""
+        return self._c.request("GET", "/api/ai/hf/files", None, query={"repo": repo, "suiteId": suite_id})
+
+    def hf_search(self, *, q: Any = None, kind: Any = None, suite_id: Any = None) -> Any:
+        """Hf search.  [GET /api/ai/hf/search]"""
+        return self._c.request("GET", "/api/ai/hf/search", None, query={"q": q, "kind": kind, "suiteId": suite_id})
+
+    def keys(self, *, suite_id: Any = None) -> Any:
+        """Keys.  [GET /api/ai/keys]"""
+        return self._c.request("GET", "/api/ai/keys", None, query={"suiteId": suite_id})
+
+    def models(self, *, suite_id: Any = None) -> Any:
+        """Models.  [GET /api/ai/models]"""
+        return self._c.request("GET", "/api/ai/models", None, query={"suiteId": suite_id})
+
+    def overview(self, *, suite_id: Any = None) -> Any:
+        """Overview.  [GET /api/ai/overview]"""
+        return self._c.request("GET", "/api/ai/overview", None, query={"suiteId": suite_id})
+
+    def playground(self, *, suite_id: Any = None) -> Any:
+        """Playground.  [POST /api/ai/playground/chat]"""
+        return self._c.request("POST", "/api/ai/playground/chat", None, query={"suiteId": suite_id})
+
+    def playground_embeddings(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Playground embeddings.  [POST /api/ai/playground/embeddings]"""
+        return self._c.request("POST", "/api/ai/playground/embeddings", body, query={"suiteId": suite_id})
+
+    def providers(self) -> Any:
+        """Providers.  [GET /api/ai/providers]"""
+        return self._c.request("GET", "/api/ai/providers", None, query=None)
+
+    def put_settings(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Put settings.  [PUT /api/ai/settings]"""
+        return self._c.request("PUT", "/api/ai/settings", body, query={"suiteId": suite_id})
+
+    def requests(self, *, suite_id: Any = None, page: Any = None, status: Any = None, model: Any = None) -> Any:
+        """Requests.  [GET /api/ai/requests]"""
+        return self._c.request("GET", "/api/ai/requests", None, query={"suiteId": suite_id, "page": page, "status": status, "model": model})
+
+    def revoke_key(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Revoke key.  [DELETE /api/ai/keys/{id}]"""
+        return self._c.request("DELETE", "/api/ai/keys/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def score(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Score.  [POST /api/ai/traces/{id}/scores]"""
+        return self._c.request("POST", "/api/ai/traces/" + self._c._seg(id_) + "/scores", body, query={"suiteId": suite_id})
+
+    def subscriptions(self) -> Any:
+        """Subscriptions.  [GET /api/ai/subscriptions]"""
+        return self._c.request("GET", "/api/ai/subscriptions", None, query=None)
+
+    def test_connection(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Test connection.  [POST /api/ai/connections/{id}/test]"""
+        return self._c.request("POST", "/api/ai/connections/" + self._c._seg(id_) + "/test", None, query={"suiteId": suite_id})
+
+    def test_guardrail(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Test guardrail.  [POST /api/ai/guardrails/test]"""
+        return self._c.request("POST", "/api/ai/guardrails/test", body, query={"suiteId": suite_id})
+
+    def trace(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Trace.  [GET /api/ai/traces/{id}]"""
+        return self._c.request("GET", "/api/ai/traces/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def traces(self, *, suite_id: Any = None, q: Any = None, source: Any = None, status: Any = None, session: Any = None, page: Any = None) -> Any:
+        """Traces.  [GET /api/ai/traces]"""
+        return self._c.request("GET", "/api/ai/traces", None, query={"suiteId": suite_id, "q": q, "source": source, "status": status, "session": session, "page": page})
+
+    def update_connection(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update connection.  [PUT /api/ai/connections/{id}]"""
+        return self._c.request("PUT", "/api/ai/connections/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def update_guardrail(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update guardrail.  [PUT /api/ai/guardrails/{id}]"""
+        return self._c.request("PUT", "/api/ai/guardrails/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def update_key(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update key.  [PUT /api/ai/keys/{id}]"""
+        return self._c.request("PUT", "/api/ai/keys/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def usage(self, *, suite_id: Any = None, days: Any = None) -> Any:
+        """Usage.  [GET /api/ai/usage]"""
+        return self._c.request("GET", "/api/ai/usage", None, query={"suiteId": suite_id, "days": days})
+
+class AiOpenAiApi:
+    """AiOpenAi operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def agent_run(self, id_: str) -> Any:
+        """Agent run.  [GET /api/ai/v1/agents/runs/{id}]"""
+        return self._c.request("GET", "/api/ai/v1/agents/runs/" + self._c._seg(id_), None, query=None)
+
+    def chat(self) -> Any:
+        """Chat.  [POST /api/ai/v1/chat/completions]"""
+        return self._c.request("POST", "/api/ai/v1/chat/completions", None, query=None)
+
+    def embeddings(self) -> Any:
+        """Embeddings.  [POST /api/ai/v1/embeddings]"""
+        return self._c.request("POST", "/api/ai/v1/embeddings", None, query=None)
+
+    def models(self) -> Any:
+        """Models.  [GET /api/ai/v1/models]"""
+        return self._c.request("GET", "/api/ai/v1/models", None, query=None)
+
+    def run_agent(self, name: str) -> Any:
+        """Run agent.  [POST /api/ai/v1/agents/{name}/runs]"""
+        return self._c.request("POST", "/api/ai/v1/agents/" + self._c._seg(name) + "/runs", None, query=None)
+
+    def run_workflow(self, name: str) -> Any:
+        """Run workflow.  [POST /api/ai/v1/workflows/{name}/runs]"""
+        return self._c.request("POST", "/api/ai/v1/workflows/" + self._c._seg(name) + "/runs", None, query=None)
+
+class AiPublicApi:
+    """AiPublic operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def app_auth(self) -> Any:
+        """App auth.  [GET /api/ai/apps/auth]"""
+        return self._c.request("GET", "/api/ai/apps/auth", None, query=None)
+
+    def app_launch(self, *, t: Any = None) -> Any:
+        """App launch.  [GET /api/ai/apps/launch]"""
+        return self._c.request("GET", "/api/ai/apps/launch", None, query={"t": t})
+
+    def job_report(self, id_: str, body: Any = None) -> Any:
+        """Job report.  [POST /api/ai/jobs/{id}/report]"""
+        return self._c.request("POST", "/api/ai/jobs/" + self._c._seg(id_) + "/report", body, query=None)
+
+    def langfuse_health(self) -> Any:
+        """Langfuse health.  [GET /api/ai/langfuse/api/public/health]"""
+        return self._c.request("GET", "/api/ai/langfuse/api/public/health", None, query=None)
+
+    def langfuse_ingest(self, body: Any = None) -> Any:
+        """Langfuse ingest.  [POST /api/ai/langfuse/api/public/ingestion]"""
+        return self._c.request("POST", "/api/ai/langfuse/api/public/ingestion", body, query=None)
+
+    def langfuse_projects(self) -> Any:
+        """Langfuse projects.  [GET /api/ai/langfuse/api/public/projects]"""
+        return self._c.request("GET", "/api/ai/langfuse/api/public/projects", None, query=None)
+
+    def mcp(self) -> Any:
+        """Mcp.  [POST /api/ai/mcp]"""
+        return self._c.request("POST", "/api/ai/mcp", None, query=None)
+
+    def mcp_get(self) -> Any:
+        """Mcp get.  [GET /api/ai/mcp]"""
+        return self._c.request("GET", "/api/ai/mcp", None, query=None)
+
+    def otlp(self) -> Any:
+        """Otlp.  [POST /api/ai/otel/v1/traces]"""
+        return self._c.request("POST", "/api/ai/otel/v1/traces", None, query=None)
+
+    def otlp_post(self) -> Any:
+        """Otlp post.  [POST /api/ai/langfuse/api/public/otel/v1/traces]"""
+        return self._c.request("POST", "/api/ai/langfuse/api/public/otel/v1/traces", None, query=None)
+
+class AiSuitesApi:
+    """AiSuites operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def by_app(self, *, host: Any = None) -> Any:
+        """By app.  [GET /api/ai/suites/by-app]"""
+        return self._c.request("GET", "/api/ai/suites/by-app", None, query={"host": host})
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/ai/suites]"""
+        return self._c.request("POST", "/api/ai/suites", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/ai/suites/{id}]"""
+        return self._c.request("DELETE", "/api/ai/suites/" + self._c._seg(id_), None, query=None)
+
+    def get(self, id_: str) -> Any:
+        """Get.  [GET /api/ai/suites/{id}]"""
+        return self._c.request("GET", "/api/ai/suites/" + self._c._seg(id_), None, query=None)
+
+    def list(self) -> Any:
+        """List.  [GET /api/ai/suites]"""
+        return self._c.request("GET", "/api/ai/suites", None, query=None)
+
+    def update(self, id_: str, body: Any = None) -> Any:
+        """Update.  [PUT /api/ai/suites/{id}]"""
+        return self._c.request("PUT", "/api/ai/suites/" + self._c._seg(id_), body, query=None)
+
+class AiWorkspaceApi:
+    """AiWorkspace operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def add_mcp(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Add mcp.  [POST /api/ai/mcp-servers]"""
+        return self._c.request("POST", "/api/ai/mcp-servers", body, query={"suiteId": suite_id})
+
+    def agent_run(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Agent run.  [GET /api/ai/agent-runs/{id}]"""
+        return self._c.request("GET", "/api/ai/agent-runs/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def agent_runs(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Agent runs.  [GET /api/ai/agents/{id}/runs]"""
+        return self._c.request("GET", "/api/ai/agents/" + self._c._seg(id_) + "/runs", None, query={"suiteId": suite_id})
+
+    def agents(self, *, suite_id: Any = None) -> Any:
+        """Agents.  [GET /api/ai/agents]"""
+        return self._c.request("GET", "/api/ai/agents", None, query={"suiteId": suite_id})
+
+    def app_logs(self, id_: str, *, suite_id: Any = None, tail: Any = None) -> Any:
+        """App logs.  [GET /api/ai/apps/{id}/logs]"""
+        return self._c.request("GET", "/api/ai/apps/" + self._c._seg(id_) + "/logs", None, query={"suiteId": suite_id, "tail": tail})
+
+    def apps(self, *, suite_id: Any = None) -> Any:
+        """Apps.  [GET /api/ai/apps]"""
+        return self._c.request("GET", "/api/ai/apps", None, query={"suiteId": suite_id})
+
+    def cancel_agent_run(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Cancel agent run.  [POST /api/ai/agent-runs/{id}/cancel]"""
+        return self._c.request("POST", "/api/ai/agent-runs/" + self._c._seg(id_) + "/cancel", None, query={"suiteId": suite_id})
+
+    def cancel_job(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Cancel job.  [POST /api/ai/jobs/{id}/cancel]"""
+        return self._c.request("POST", "/api/ai/jobs/" + self._c._seg(id_) + "/cancel", None, query={"suiteId": suite_id})
+
+    def create_agent(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Create agent.  [POST /api/ai/agents]"""
+        return self._c.request("POST", "/api/ai/agents", body, query={"suiteId": suite_id})
+
+    def create_deployment(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Create deployment.  [POST /api/ai/deployments]"""
+        return self._c.request("POST", "/api/ai/deployments", body, query={"suiteId": suite_id})
+
+    def create_workflow(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Create workflow.  [POST /api/ai/workflows]"""
+        return self._c.request("POST", "/api/ai/workflows", body, query={"suiteId": suite_id})
+
+    def dataset(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Dataset.  [GET /api/ai/datasets/{id}]"""
+        return self._c.request("GET", "/api/ai/datasets/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def datasets(self, *, suite_id: Any = None) -> Any:
+        """Datasets.  [GET /api/ai/datasets]"""
+        return self._c.request("GET", "/api/ai/datasets", None, query={"suiteId": suite_id})
+
+    def delete_agent(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete agent.  [DELETE /api/ai/agents/{id}]"""
+        return self._c.request("DELETE", "/api/ai/agents/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_app(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete app.  [DELETE /api/ai/apps/{id}]"""
+        return self._c.request("DELETE", "/api/ai/apps/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_dataset(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete dataset.  [DELETE /api/ai/datasets/{id}]"""
+        return self._c.request("DELETE", "/api/ai/datasets/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_deployment(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete deployment.  [DELETE /api/ai/deployments/{id}]"""
+        return self._c.request("DELETE", "/api/ai/deployments/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_eval(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete eval.  [DELETE /api/ai/evals/{id}]"""
+        return self._c.request("DELETE", "/api/ai/evals/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_mcp(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete mcp.  [DELETE /api/ai/mcp-servers/{id}]"""
+        return self._c.request("DELETE", "/api/ai/mcp-servers/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def delete_workflow(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Delete workflow.  [DELETE /api/ai/workflows/{id}]"""
+        return self._c.request("DELETE", "/api/ai/workflows/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def deployment_logs(self, id_: str, *, suite_id: Any = None, replica: Any = None, tail: Any = None) -> Any:
+        """Deployment logs.  [GET /api/ai/deployments/{id}/logs]"""
+        return self._c.request("GET", "/api/ai/deployments/" + self._c._seg(id_) + "/logs", None, query={"suiteId": suite_id, "replica": replica, "tail": tail})
+
+    def deployments(self, *, suite_id: Any = None) -> Any:
+        """Deployments.  [GET /api/ai/deployments]"""
+        return self._c.request("GET", "/api/ai/deployments", None, query={"suiteId": suite_id})
+
+    def eval(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Eval.  [GET /api/ai/evals/{id}]"""
+        return self._c.request("GET", "/api/ai/evals/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def evals(self, *, suite_id: Any = None, kind: Any = None) -> Any:
+        """Evals.  [GET /api/ai/evals]"""
+        return self._c.request("GET", "/api/ai/evals", None, query={"suiteId": suite_id, "kind": kind})
+
+    def import_hf(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Import hf.  [POST /api/ai/datasets/import-hf]"""
+        return self._c.request("POST", "/api/ai/datasets/import-hf", body, query={"suiteId": suite_id})
+
+    def job(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Job.  [GET /api/ai/jobs/{id}]"""
+        return self._c.request("GET", "/api/ai/jobs/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def job_file(self, id_: str, *, path: Any = None, suite_id: Any = None) -> Any:
+        """Job file.  [GET /api/ai/jobs/{id}/files]"""
+        return self._c.request("GET", "/api/ai/jobs/" + self._c._seg(id_) + "/files", None, query={"path": path, "suiteId": suite_id})
+
+    def jobs(self, *, suite_id: Any = None, kind: Any = None) -> Any:
+        """Jobs.  [GET /api/ai/jobs]"""
+        return self._c.request("GET", "/api/ai/jobs", None, query={"suiteId": suite_id, "kind": kind})
+
+    def launch_app(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Launch app.  [POST /api/ai/apps]"""
+        return self._c.request("POST", "/api/ai/apps", body, query={"suiteId": suite_id})
+
+    def mcp_servers(self, *, suite_id: Any = None) -> Any:
+        """Mcp servers.  [GET /api/ai/mcp-servers]"""
+        return self._c.request("GET", "/api/ai/mcp-servers", None, query={"suiteId": suite_id})
+
+    def open_app(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Open app.  [POST /api/ai/apps/{id}/open]"""
+        return self._c.request("POST", "/api/ai/apps/" + self._c._seg(id_) + "/open", None, query={"suiteId": suite_id})
+
+    def refresh_mcp(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Refresh mcp.  [POST /api/ai/mcp-servers/{id}/refresh]"""
+        return self._c.request("POST", "/api/ai/mcp-servers/" + self._c._seg(id_) + "/refresh", None, query={"suiteId": suite_id})
+
+    def run_agent(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Run agent.  [POST /api/ai/agents/{id}/runs]"""
+        return self._c.request("POST", "/api/ai/agents/" + self._c._seg(id_) + "/runs", body, query={"suiteId": suite_id})
+
+    def run_workflow(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Run workflow.  [POST /api/ai/workflows/{id}/runs]"""
+        return self._c.request("POST", "/api/ai/workflows/" + self._c._seg(id_) + "/runs", body, query={"suiteId": suite_id})
+
+    def start_app(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Start app.  [POST /api/ai/apps/{id}/start]"""
+        return self._c.request("POST", "/api/ai/apps/" + self._c._seg(id_) + "/start", None, query={"suiteId": suite_id})
+
+    def start_deployment(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Start deployment.  [POST /api/ai/deployments/{id}/start]"""
+        return self._c.request("POST", "/api/ai/deployments/" + self._c._seg(id_) + "/start", None, query={"suiteId": suite_id})
+
+    def start_eval(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Start eval.  [POST /api/ai/evals]"""
+        return self._c.request("POST", "/api/ai/evals", body, query={"suiteId": suite_id})
+
+    def start_job(self, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Start job.  [POST /api/ai/jobs]"""
+        return self._c.request("POST", "/api/ai/jobs", body, query={"suiteId": suite_id})
+
+    def stop_app(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Stop app.  [POST /api/ai/apps/{id}/stop]"""
+        return self._c.request("POST", "/api/ai/apps/" + self._c._seg(id_) + "/stop", None, query={"suiteId": suite_id})
+
+    def stop_deployment(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Stop deployment.  [POST /api/ai/deployments/{id}/stop]"""
+        return self._c.request("POST", "/api/ai/deployments/" + self._c._seg(id_) + "/stop", None, query={"suiteId": suite_id})
+
+    def update_agent(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update agent.  [PUT /api/ai/agents/{id}]"""
+        return self._c.request("PUT", "/api/ai/agents/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def update_deployment(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update deployment.  [PUT /api/ai/deployments/{id}]"""
+        return self._c.request("PUT", "/api/ai/deployments/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def update_workflow(self, id_: str, body: Any = None, *, suite_id: Any = None) -> Any:
+        """Update workflow.  [PUT /api/ai/workflows/{id}]"""
+        return self._c.request("PUT", "/api/ai/workflows/" + self._c._seg(id_), body, query={"suiteId": suite_id})
+
+    def upload_dataset(self, form: dict[str, Any] | None = None, files: dict[str, tuple[str, bytes]] | None = None, *, suite_id: Any = None) -> Any:
+        """Upload dataset.  [POST /api/ai/datasets]"""
+        return self._c.request_multipart("POST", "/api/ai/datasets", form or {}, files or {}, query={"suiteId": suite_id})
+
+    def workflow_run(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Workflow run.  [GET /api/ai/workflow-runs/{id}]"""
+        return self._c.request("GET", "/api/ai/workflow-runs/" + self._c._seg(id_), None, query={"suiteId": suite_id})
+
+    def workflow_runs(self, id_: str, *, suite_id: Any = None) -> Any:
+        """Workflow runs.  [GET /api/ai/workflows/{id}/runs]"""
+        return self._c.request("GET", "/api/ai/workflows/" + self._c._seg(id_) + "/runs", None, query={"suiteId": suite_id})
+
+    def workflows(self, *, suite_id: Any = None) -> Any:
+        """Workflows.  [GET /api/ai/workflows]"""
+        return self._c.request("GET", "/api/ai/workflows", None, query={"suiteId": suite_id})
 
 class AnalyticsApi:
     """Analytics operations."""
@@ -443,9 +1079,17 @@ class AssistantApi:
         """Ask.  [POST /api/assistant/ask]"""
         return self._c.request("POST", "/api/assistant/ask", body, query=None)
 
+    def context(self, *, part: Any = None, focus: Any = None) -> Any:
+        """Context.  [GET /api/assistant/context]"""
+        return self._c.request("GET", "/api/assistant/context", None, query={"part": part, "focus": focus})
+
     def findings(self) -> Any:
         """Findings.  [GET /api/assistant/findings]"""
         return self._c.request("GET", "/api/assistant/findings", None, query=None)
+
+    def form(self, body: Any = None) -> Any:
+        """Form.  [POST /api/assistant/form]"""
+        return self._c.request("POST", "/api/assistant/form", body, query=None)
 
     def stream(self) -> Any:
         """Stream.  [POST /api/assistant/stream]"""
@@ -480,6 +1124,10 @@ class BastionApi:
     def list_sessions(self, id_: str, *, limit: Any = None) -> Any:
         """List sessions.  [GET /api/Bastion/{id}/sessions]"""
         return self._c.request("GET", "/api/Bastion/" + self._c._seg(id_) + "/sessions", None, query={"limit": limit})
+
+    def list_targets(self, id_: str) -> Any:
+        """List targets.  [GET /api/Bastion/{id}/targets]"""
+        return self._c.request("GET", "/api/Bastion/" + self._c._seg(id_) + "/targets", None, query=None)
 
     def refresh(self, id_: str) -> Any:
         """Refresh.  [POST /api/Bastion/{id}/refresh]"""
@@ -549,9 +1197,17 @@ class CacheApi:
         """Rotate.  [POST /api/Cache/{id}/keys/rotate]"""
         return self._c.request("POST", "/api/Cache/" + self._c._seg(id_) + "/keys/rotate", None, query=None)
 
+    def start(self, id_: str) -> Any:
+        """Start.  [POST /api/Cache/{id}/start]"""
+        return self._c.request("POST", "/api/Cache/" + self._c._seg(id_) + "/start", None, query=None)
+
     def stats(self, id_: str, *, region: Any = None) -> Any:
         """Stats.  [GET /api/Cache/{id}/stats]"""
         return self._c.request("GET", "/api/Cache/" + self._c._seg(id_) + "/stats", None, query={"region": region})
+
+    def stop(self, id_: str) -> Any:
+        """Stop.  [POST /api/Cache/{id}/stop]"""
+        return self._c.request("POST", "/api/Cache/" + self._c._seg(id_) + "/stop", None, query=None)
 
 class CardsApi:
     """Cards operations."""
@@ -615,6 +1271,10 @@ class CloudSubscriptionApi:
         """Delete.  [DELETE /api/cloudsubscription/{id}]"""
         return self._c.request("DELETE", "/api/cloudsubscription/" + self._c._seg(id_), None, query=None)
 
+    def invoices(self, id_: str) -> Any:
+        """Invoices.  [GET /api/cloudsubscription/{id}/invoices]"""
+        return self._c.request("GET", "/api/cloudsubscription/" + self._c._seg(id_) + "/invoices", None, query=None)
+
     def list(self) -> Any:
         """List.  [GET /api/cloudsubscription]"""
         return self._c.request("GET", "/api/cloudsubscription", None, query=None)
@@ -622,6 +1282,14 @@ class CloudSubscriptionApi:
     def payment_methods(self) -> Any:
         """Payment methods.  [GET /api/cloudsubscription/payment-methods]"""
         return self._c.request("GET", "/api/cloudsubscription/payment-methods", None, query=None)
+
+    def set_payment_method(self, id_: str, body: Any = None) -> Any:
+        """Set payment method.  [PUT /api/cloudsubscription/{id}/payment-method]"""
+        return self._c.request("PUT", "/api/cloudsubscription/" + self._c._seg(id_) + "/payment-method", body, query=None)
+
+    def set_spending_limit(self, id_: str, body: Any = None) -> Any:
+        """Set spending limit.  [PUT /api/cloudsubscription/{id}/spending-limit]"""
+        return self._c.request("PUT", "/api/cloudsubscription/" + self._c._seg(id_) + "/spending-limit", body, query=None)
 
 class CommonServicesApi:
     """CommonServices operations."""
@@ -651,6 +1319,10 @@ class CommunicationApi:
         """Create connector.  [POST /api/Communication/services/{id}/connectors]"""
         return self._c.request("POST", "/api/Communication/services/" + self._c._seg(id_) + "/connectors", body, query=None)
 
+    def create_push_app(self, id_: str, body: Any = None) -> Any:
+        """Create push app.  [POST /api/Communication/services/{id}/push-apps]"""
+        return self._c.request("POST", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps", body, query=None)
+
     def create_service(self, body: Any = None) -> Any:
         """Create service.  [POST /api/Communication/services]"""
         return self._c.request("POST", "/api/Communication/services", body, query=None)
@@ -666,6 +1338,14 @@ class CommunicationApi:
     def delete_message(self, id_: str, message_id: str) -> Any:
         """Delete message.  [DELETE /api/Communication/services/{id}/emails/{messageId}]"""
         return self._c.request("DELETE", "/api/Communication/services/" + self._c._seg(id_) + "/emails/" + self._c._seg(message_id), None, query=None)
+
+    def delete_push_app(self, id_: str, app_id: str) -> Any:
+        """Delete push app.  [DELETE /api/Communication/services/{id}/push-apps/{appId}]"""
+        return self._c.request("DELETE", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id), None, query=None)
+
+    def delete_push_device(self, id_: str, app_id: str, device_id: str) -> Any:
+        """Delete push device.  [DELETE /api/Communication/services/{id}/push-apps/{appId}/devices/{deviceId}]"""
+        return self._c.request("DELETE", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id) + "/devices/" + self._c._seg(device_id), None, query=None)
 
     def delete_sender(self, id_: str, domain_id: str, sender_id: str) -> Any:
         """Delete sender.  [DELETE /api/Communication/services/{id}/domains/{domainId}/senders/{senderId}]"""
@@ -695,13 +1375,33 @@ class CommunicationApi:
         """List messages.  [GET /api/Communication/services/{id}/emails]"""
         return self._c.request("GET", "/api/Communication/services/" + self._c._seg(id_) + "/emails", None, query={"limit": limit})
 
+    def list_push_apps(self, id_: str) -> Any:
+        """List push apps.  [GET /api/Communication/services/{id}/push-apps]"""
+        return self._c.request("GET", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps", None, query=None)
+
+    def list_push_devices(self, id_: str, app_id: str, *, limit: Any = None) -> Any:
+        """List push devices.  [GET /api/Communication/services/{id}/push-apps/{appId}/devices]"""
+        return self._c.request("GET", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id) + "/devices", None, query={"limit": limit})
+
+    def list_push_sends(self, id_: str, app_id: str, *, limit: Any = None) -> Any:
+        """List push sends.  [GET /api/Communication/services/{id}/push-apps/{appId}/sends]"""
+        return self._c.request("GET", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id) + "/sends", None, query={"limit": limit})
+
     def list_services(self) -> Any:
         """List services.  [GET /api/Communication/services]"""
         return self._c.request("GET", "/api/Communication/services", None, query=None)
 
+    def register_push_device(self, id_: str, app_id: str, body: Any = None) -> Any:
+        """Register push device.  [POST /api/Communication/services/{id}/push-apps/{appId}/devices]"""
+        return self._c.request("POST", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id) + "/devices", body, query=None)
+
     def send_email(self, id_: str, body: Any = None) -> Any:
         """Send email.  [POST /api/Communication/services/{id}/emails]"""
         return self._c.request("POST", "/api/Communication/services/" + self._c._seg(id_) + "/emails", body, query=None)
+
+    def send_push(self, id_: str, app_id: str, body: Any = None) -> Any:
+        """Send push.  [POST /api/Communication/services/{id}/push-apps/{appId}/send]"""
+        return self._c.request("POST", "/api/Communication/services/" + self._c._seg(id_) + "/push-apps/" + self._c._seg(app_id) + "/send", body, query=None)
 
     def verify_domain(self, id_: str, domain_id: str) -> Any:
         """Verify domain.  [POST /api/Communication/services/{id}/domains/{domainId}/verify]"""
@@ -760,6 +1460,10 @@ class ContainerAppApi:
     def list_revisions(self, id_: str) -> Any:
         """List revisions.  [GET /api/ContainerApp/{id}/revisions]"""
         return self._c.request("GET", "/api/ContainerApp/" + self._c._seg(id_) + "/revisions", None, query=None)
+
+    def logs(self, id_: str, *, replica: Any = None, tail: Any = None) -> Any:
+        """Logs.  [GET /api/ContainerApp/{id}/logs]"""
+        return self._c.request("GET", "/api/ContainerApp/" + self._c._seg(id_) + "/logs", None, query={"replica": replica, "tail": tail})
 
     def rollback(self, id_: str, revision_name: str) -> Any:
         """Rollback.  [POST /api/ContainerApp/{id}/revisions/{revisionName}/rollback]"""
@@ -1033,9 +1737,9 @@ class CostTrackingApi:
         """Get subscription cost.  [GET /api/CostTracking/subscription/{subscriptionId}]"""
         return self._c.request("GET", "/api/CostTracking/subscription/" + self._c._seg(subscription_id), None, query={"period": period})
 
-    def overview(self, *, region: Any = None, subscription_id: Any = None, from_: Any = None, to: Any = None, resource_name: Any = None) -> Any:
+    def overview(self, *, region: Any = None, subscription_id: Any = None, from_: Any = None, to: Any = None, resource_name: Any = None, resource_type: Any = None, resource_id: Any = None) -> Any:
         """Overview.  [GET /api/CostTracking/overview]"""
-        return self._c.request("GET", "/api/CostTracking/overview", None, query={"region": region, "subscriptionId": subscription_id, "from": from_, "to": to, "resourceName": resource_name})
+        return self._c.request("GET", "/api/CostTracking/overview", None, query={"region": region, "subscriptionId": subscription_id, "from": from_, "to": to, "resourceName": resource_name, "resourceType": resource_type, "resourceId": resource_id})
 
     def record_cost_event(self, body: Any = None) -> Any:
         """Record cost event.  [POST /api/CostTracking/events]"""
@@ -1170,6 +1874,92 @@ class DpsApi:
     def registrations(self, id_: str) -> Any:
         """Registrations.  [GET /api/dps/enrollments/{id}/registrations]"""
         return self._c.request("GET", "/api/dps/enrollments/" + self._c._seg(id_) + "/registrations", None, query=None)
+
+class EnquiriesApi:
+    """Enquiries operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def pricing(self) -> Any:
+        """Pricing.  [GET /api/enquiries/onprem-pricing]"""
+        return self._c.request("GET", "/api/enquiries/onprem-pricing", None, query=None)
+
+    def public_key(self) -> Any:
+        """Public key.  [GET /api/licensing/public-key]"""
+        return self._c.request("GET", "/api/licensing/public-key", None, query=None)
+
+    def submit(self, body: Any = None) -> Any:
+        """Submit.  [POST /api/enquiries]"""
+        return self._c.request("POST", "/api/enquiries", body, query=None)
+
+class ErpApi:
+    """Erp operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def list(self) -> Any:
+        """List.  [GET /api/erp]"""
+        return self._c.request("GET", "/api/erp", None, query=None)
+
+    def name_available(self, *, name: Any = None) -> Any:
+        """Name available.  [GET /api/erp/name-available]"""
+        return self._c.request("GET", "/api/erp/name-available", None, query={"name": name})
+
+class ExternalMailApi:
+    """ExternalMail operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def attempts(self, service: str, connection: str) -> Any:
+        """Attempts.  [GET /api/workplace/{service}/external-accounts/{connection}/attempts]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/attempts", None, query=None)
+
+    def capabilities(self, service: str) -> Any:
+        """Capabilities.  [GET /api/workplace/{service}/external-accounts/capabilities]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts/capabilities", None, query=None)
+
+    def complete_o_auth(self, body: Any = None) -> Any:
+        """Complete oauth.  [POST /api/workplace/external-accounts/oauth/complete]"""
+        return self._c.request("POST", "/api/workplace/external-accounts/oauth/complete", body, query=None)
+
+    def discover(self, service: str, connection: str) -> Any:
+        """Discover.  [POST /api/workplace/{service}/external-accounts/{connection}/discover]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/discover", None, query=None)
+
+    def folders(self, service: str, connection: str) -> Any:
+        """Folders.  [GET /api/workplace/{service}/external-accounts/{connection}/folders]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/folders", None, query=None)
+
+    def link(self, service: str, body: Any = None) -> Any:
+        """Link.  [POST /api/workplace/{service}/external-accounts]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(service) + "/external-accounts", body, query=None)
+
+    def list(self, service: str) -> Any:
+        """List.  [GET /api/workplace/{service}/external-accounts]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts", None, query=None)
+
+    def map(self, service: str, connection: str, body: Any = None) -> Any:
+        """Map.  [POST /api/workplace/{service}/external-accounts/{connection}/mappings]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/mappings", body, query=None)
+
+    def mappings(self, service: str, connection: str) -> Any:
+        """Mappings.  [GET /api/workplace/{service}/external-accounts/{connection}/mappings]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/mappings", None, query=None)
+
+    def revoke(self, service: str, connection: str) -> Any:
+        """Revoke.  [DELETE /api/workplace/{service}/external-accounts/{connection}]"""
+        return self._c.request("DELETE", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection), None, query=None)
+
+    def start_o_auth(self, service: str, body: Any = None) -> Any:
+        """Start oauth.  [POST /api/workplace/{service}/external-accounts/oauth/start]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(service) + "/external-accounts/oauth/start", body, query=None)
+
+    def status(self, service: str, connection: str) -> Any:
+        """Status.  [GET /api/workplace/{service}/external-accounts/{connection}/status]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(service) + "/external-accounts/" + self._c._seg(connection) + "/status", None, query=None)
 
 class FxApi:
     """Fx operations."""
@@ -1461,6 +2251,14 @@ class HiokUsersApi:
         """Reset password.  [POST /api/HiokUsers/resetpassword]"""
         return self._c.request("POST", "/api/HiokUsers/resetpassword", body, query=None)
 
+    def sign_up_document(self, document: str) -> Any:
+        """Sign up document.  [GET /api/HiokUsers/signup/{document}]"""
+        return self._c.request("GET", "/api/HiokUsers/signup/" + self._c._seg(document), None, query=None)
+
+    def sign_up_form(self) -> Any:
+        """Sign up form.  [GET /api/HiokUsers/signup]"""
+        return self._c.request("GET", "/api/HiokUsers/signup", None, query=None)
+
     def update_user_by_id(self, email_id: str, body: Any = None) -> Any:
         """Update user by id.  [PUT /api/HiokUsers/hiokuserupdate/{emailId}]"""
         return self._c.request("PUT", "/api/HiokUsers/hiokuserupdate/" + self._c._seg(email_id), body, query=None)
@@ -1486,6 +2284,10 @@ class HybridApi:
     def heartbeat(self, body: Any = None) -> Any:
         """Heartbeat.  [POST /api/hybrid/heartbeat]"""
         return self._c.request("POST", "/api/hybrid/heartbeat", body, query=None)
+
+    def install(self, id_: str) -> Any:
+        """Install.  [POST /api/hybrid/resources/{id}/install]"""
+        return self._c.request("POST", "/api/hybrid/resources/" + self._c._seg(id_) + "/install", None, query=None)
 
     def list(self) -> Any:
         """List.  [GET /api/hybrid/resources]"""
@@ -1540,6 +2342,20 @@ class IdentityApi:
     def regenerate(self, id_: str) -> Any:
         """Regenerate.  [POST /api/identity/{id}/regenerate-secret]"""
         return self._c.request("POST", "/api/identity/" + self._c._seg(id_) + "/regenerate-secret", None, query=None)
+
+class IdentityVerificationApi:
+    """IdentityVerification operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self) -> Any:
+        """Get.  [GET /api/billing/identity]"""
+        return self._c.request("GET", "/api/billing/identity", None, query=None)
+
+    def submit(self, form: dict[str, Any] | None = None, files: dict[str, tuple[str, bytes]] | None = None) -> Any:
+        """Submit.  [POST /api/billing/identity]"""
+        return self._c.request_multipart("POST", "/api/billing/identity", form or {}, files or {}, query=None)
 
 class InfrastructureApi:
     """Infrastructure operations."""
@@ -1602,6 +2418,24 @@ class InfrastructureApi:
     def set_reverse(self, region: str, body: Any = None) -> Any:
         """Set reverse.  [POST /api/Infrastructure/regions/{region}/reverse]"""
         return self._c.request("POST", "/api/Infrastructure/regions/" + self._c._seg(region) + "/reverse", body, query=None)
+
+class InstallationApi:
+    """Installation operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def activate(self, body: Any = None) -> Any:
+        """Activate.  [POST /api/installation/licence]"""
+        return self._c.request("POST", "/api/installation/licence", body, query=None)
+
+    def add_account(self, body: Any = None) -> Any:
+        """Add account.  [POST /api/installation/accounts]"""
+        return self._c.request("POST", "/api/installation/accounts", body, query=None)
+
+    def get(self) -> Any:
+        """Get.  [GET /api/installation]"""
+        return self._c.request("GET", "/api/installation", None, query=None)
 
 class IntegrationsApi:
     """Integrations operations."""
@@ -1813,13 +2647,23 @@ class IoTHubProtocolApi:
         """Pq sessions.  [GET /api/iothub/{hubId}/pq-sessions]"""
         return self._c.request("GET", "/api/iothub/" + self._c._seg(hub_id) + "/pq-sessions", None, query=None)
 
-    def protocols(self) -> Any:
+    def protocols(self, *, hub_id: Any = None) -> Any:
         """Protocols.  [GET /api/iothub/protocols]"""
-        return self._c.request("GET", "/api/iothub/protocols", None, query=None)
+        return self._c.request("GET", "/api/iothub/protocols", None, query={"hubId": hub_id})
 
     def provision(self, hub_id: str, body: Any = None) -> Any:
         """Provision.  [POST /api/iothub/{hubId}/provision]"""
         return self._c.request("POST", "/api/iothub/" + self._c._seg(hub_id) + "/provision", body, query=None)
+
+class IphoneProfileApi:
+    """IphoneProfile operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self, *, signed: Any = None) -> Any:
+        """Get.  [GET /api/mail/iphone]"""
+        return self._c.request("GET", "/api/mail/iphone", None, query={"signed": signed})
 
 class K9sConsoleApi:
     """K9sConsole operations."""
@@ -1830,6 +2674,14 @@ class K9sConsoleApi:
     def console(self, id_: str) -> Any:
         """Console.  [GET /api/kubernetes/clusters/{id}/console]"""
         return self._c.request("GET", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/console", None, query=None)
+
+    def permission_review(self, id_: str, path: str) -> Any:
+        """Permission review.  [POST /api/kubernetes/clusters/{id}/console-proxy/{path}]"""
+        return self._c.request("POST", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/console-proxy/" + self._c._seg(path, True), None, query=None)
+
+    def proxy(self, id_: str, path: str) -> Any:
+        """Proxy.  [GET /api/kubernetes/clusters/{id}/console-proxy/{path}]"""
+        return self._c.request("GET", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/console-proxy/" + self._c._seg(path, True), None, query=None)
 
     def status(self, id_: str) -> Any:
         """Status.  [GET /api/kubernetes/clusters/{id}/console/status]"""
@@ -1975,6 +2827,86 @@ class KubernetesApi:
         """Scale.  [POST /api/kubernetes/clusters/{id}/workloads/{kind}/{ns}/{name}/scale]"""
         return self._c.request("POST", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/workloads/" + self._c._seg(kind) + "/" + self._c._seg(ns) + "/" + self._c._seg(name) + "/scale", body, query=None)
 
+    def scale_pool(self, id_: str, pool_id: str, body: Any = None) -> Any:
+        """Scale pool.  [PUT /api/kubernetes/clusters/{id}/node-pools/{poolId}]"""
+        return self._c.request("PUT", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/node-pools/" + self._c._seg(pool_id), body, query=None)
+
+class KubernetesManagementApi:
+    """KubernetesManagement operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def create(self, id_: str, kind: str, body: Any = None, *, ns: Any = None) -> Any:
+        """Create.  [POST /api/kubernetes/clusters/{id}/manage/{kind}]"""
+        return self._c.request("POST", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/manage/" + self._c._seg(kind), body, query={"ns": ns})
+
+    def delete(self, id_: str, kind: str, name: str, body: Any = None, *, ns: Any = None) -> Any:
+        """Delete.  [DELETE /api/kubernetes/clusters/{id}/manage/{kind}/{name}]"""
+        return self._c.request("DELETE", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/manage/" + self._c._seg(kind) + "/" + self._c._seg(name), body, query={"ns": ns})
+
+    def get(self, id_: str, kind: str, name: str, *, ns: Any = None) -> Any:
+        """Get.  [GET /api/kubernetes/clusters/{id}/manage/{kind}/{name}]"""
+        return self._c.request("GET", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/manage/" + self._c._seg(kind) + "/" + self._c._seg(name), None, query={"ns": ns})
+
+    def update(self, id_: str, kind: str, name: str, body: Any = None, *, ns: Any = None) -> Any:
+        """Update.  [PUT /api/kubernetes/clusters/{id}/manage/{kind}/{name}]"""
+        return self._c.request("PUT", "/api/kubernetes/clusters/" + self._c._seg(id_) + "/manage/" + self._c._seg(kind) + "/" + self._c._seg(name), body, query={"ns": ns})
+
+class MachinesApi:
+    """Machines operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def attach(self, body: Any = None) -> Any:
+        """Attach.  [POST /api/machines]"""
+        return self._c.request("POST", "/api/machines", body, query=None)
+
+    def bundle(self) -> Any:
+        """Bundle.  [GET /api/machines/bundle]"""
+        return self._c.request("GET", "/api/machines/bundle", None, query=None)
+
+    def detach(self, id_: str) -> Any:
+        """Detach.  [DELETE /api/machines/{id}]"""
+        return self._c.request("DELETE", "/api/machines/" + self._c._seg(id_), None, query=None)
+
+    def enroll(self, body: Any = None) -> Any:
+        """Enroll.  [POST /api/machines/enroll]"""
+        return self._c.request("POST", "/api/machines/enroll", body, query=None)
+
+    def heartbeat(self, body: Any = None) -> Any:
+        """Heartbeat.  [POST /api/machines/agent/heartbeat]"""
+        return self._c.request("POST", "/api/machines/agent/heartbeat", body, query=None)
+
+    def installer(self) -> Any:
+        """Installer.  [GET /api/machines/installer]"""
+        return self._c.request("GET", "/api/machines/installer", None, query=None)
+
+    def jobs(self, *, wait: Any = None) -> Any:
+        """Jobs.  [GET /api/machines/agent/jobs]"""
+        return self._c.request("GET", "/api/machines/agent/jobs", None, query={"wait": wait})
+
+    def mine(self) -> Any:
+        """Mine.  [GET /api/machines]"""
+        return self._c.request("GET", "/api/machines", None, query=None)
+
+    def new_install(self, id_: str) -> Any:
+        """New install.  [POST /api/machines/{id}/install]"""
+        return self._c.request("POST", "/api/machines/" + self._c._seg(id_) + "/install", None, query=None)
+
+    def regions(self) -> Any:
+        """Regions.  [GET /api/machines/regions]"""
+        return self._c.request("GET", "/api/machines/regions", None, query=None)
+
+    def reply(self) -> Any:
+        """Reply.  [POST /api/machines/agent/replies]"""
+        return self._c.request("POST", "/api/machines/agent/replies", None, query=None)
+
+    def set_visibility(self, id_: str, body: Any = None) -> Any:
+        """Set visibility.  [PUT /api/machines/{id}/visibility]"""
+        return self._c.request("PUT", "/api/machines/" + self._c._seg(id_) + "/visibility", body, query=None)
+
 class MailAdminApi:
     """MailAdmin operations."""
 
@@ -2019,6 +2951,10 @@ class MarketplaceApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
+    def add_plan(self, id_: str, body: Any = None) -> Any:
+        """Add plan.  [POST /api/Marketplace/admin/offers/{id}/plans]"""
+        return self._c.request("POST", "/api/Marketplace/admin/offers/" + self._c._seg(id_) + "/plans", body, query=None)
+
     def categories(self) -> Any:
         """Categories.  [GET /api/Marketplace/categories]"""
         return self._c.request("GET", "/api/Marketplace/categories", None, query=None)
@@ -2031,6 +2967,10 @@ class MarketplaceApi:
         """Delete deployment.  [DELETE /api/Marketplace/deployments/{id}]"""
         return self._c.request("DELETE", "/api/Marketplace/deployments/" + self._c._seg(id_), None, query=None)
 
+    def delete_plan(self, id_: str, plan_id: str) -> Any:
+        """Delete plan.  [DELETE /api/Marketplace/admin/offers/{id}/plans/{planId}]"""
+        return self._c.request("DELETE", "/api/Marketplace/admin/offers/" + self._c._seg(id_) + "/plans/" + self._c._seg(plan_id), None, query=None)
+
     def deploy(self, body: Any = None) -> Any:
         """Deploy.  [POST /api/Marketplace/deploy]"""
         return self._c.request("POST", "/api/Marketplace/deploy", body, query=None)
@@ -2039,13 +2979,29 @@ class MarketplaceApi:
         """Deployments.  [GET /api/Marketplace/deployments]"""
         return self._c.request("GET", "/api/Marketplace/deployments", None, query=None)
 
+    def edit_offer(self, id_: str, body: Any = None) -> Any:
+        """Edit offer.  [PUT /api/Marketplace/admin/offers/{id}]"""
+        return self._c.request("PUT", "/api/Marketplace/admin/offers/" + self._c._seg(id_), body, query=None)
+
+    def edit_plan(self, id_: str, plan_id: str, body: Any = None) -> Any:
+        """Edit plan.  [PUT /api/Marketplace/admin/offers/{id}/plans/{planId}]"""
+        return self._c.request("PUT", "/api/Marketplace/admin/offers/" + self._c._seg(id_) + "/plans/" + self._c._seg(plan_id), body, query=None)
+
+    def edit_view(self, id_: str) -> Any:
+        """Edit view.  [GET /api/Marketplace/admin/offers/{id}]"""
+        return self._c.request("GET", "/api/Marketplace/admin/offers/" + self._c._seg(id_), None, query=None)
+
+    def me(self) -> Any:
+        """Me.  [GET /api/Marketplace/me]"""
+        return self._c.request("GET", "/api/Marketplace/me", None, query=None)
+
     def offer(self, slug: str) -> Any:
         """Offer.  [GET /api/Marketplace/offers/{slug}]"""
         return self._c.request("GET", "/api/Marketplace/offers/" + self._c._seg(slug), None, query=None)
 
-    def offers(self, *, search: Any = None, category: Any = None, source: Any = None, delivery: Any = None, featured: Any = None, take: Any = None) -> Any:
+    def offers(self, *, search: Any = None, category: Any = None, source: Any = None, delivery: Any = None, featured: Any = None, take: Any = None, all: Any = None) -> Any:
         """Offers.  [GET /api/Marketplace/offers]"""
-        return self._c.request("GET", "/api/Marketplace/offers", None, query={"search": search, "category": category, "source": source, "delivery": delivery, "featured": featured, "take": take})
+        return self._c.request("GET", "/api/Marketplace/offers", None, query={"search": search, "category": category, "source": source, "delivery": delivery, "featured": featured, "take": take, "all": all})
 
     def publish(self, body: Any = None) -> Any:
         """Publish.  [POST /api/Marketplace/offers]"""
@@ -2055,6 +3011,10 @@ class MarketplaceApi:
         """Save connection.  [POST /api/Marketplace/connections]"""
         return self._c.request("POST", "/api/Marketplace/connections", body, query=None)
 
+    def set_listing(self, id_: str, body: Any = None) -> Any:
+        """Set listing.  [PATCH /api/Marketplace/offers/{id}/listing]"""
+        return self._c.request("PATCH", "/api/Marketplace/offers/" + self._c._seg(id_) + "/listing", body, query=None)
+
     def sync(self, id_: str) -> Any:
         """Sync.  [POST /api/Marketplace/connections/{id}/sync]"""
         return self._c.request("POST", "/api/Marketplace/connections/" + self._c._seg(id_) + "/sync", None, query=None)
@@ -2062,6 +3022,80 @@ class MarketplaceApi:
     def unpublish(self, id_: str) -> Any:
         """Unpublish.  [DELETE /api/Marketplace/offers/{id}]"""
         return self._c.request("DELETE", "/api/Marketplace/offers/" + self._c._seg(id_), None, query=None)
+
+class MeshApi:
+    """Mesh operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def add_key(self, id_: str, body: Any = None) -> Any:
+        """Add key.  [POST /api/mesh/{id}/keys]"""
+        return self._c.request("POST", "/api/mesh/" + self._c._seg(id_) + "/keys", body, query=None)
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/mesh]"""
+        return self._c.request("POST", "/api/mesh", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/mesh/{id}]"""
+        return self._c.request("DELETE", "/api/mesh/" + self._c._seg(id_), None, query=None)
+
+    def devices(self, id_: str) -> Any:
+        """Devices.  [GET /api/mesh/{id}/devices]"""
+        return self._c.request("GET", "/api/mesh/" + self._c._seg(id_) + "/devices", None, query=None)
+
+    def get(self, id_: str) -> Any:
+        """Get.  [GET /api/mesh/{id}]"""
+        return self._c.request("GET", "/api/mesh/" + self._c._seg(id_), None, query=None)
+
+    def keys(self, id_: str) -> Any:
+        """Keys.  [GET /api/mesh/{id}/keys]"""
+        return self._c.request("GET", "/api/mesh/" + self._c._seg(id_) + "/keys", None, query=None)
+
+    def list(self) -> Any:
+        """List.  [GET /api/mesh]"""
+        return self._c.request("GET", "/api/mesh", None, query=None)
+
+    def name_available(self, *, name: Any = None) -> Any:
+        """Name available.  [GET /api/mesh/name-available]"""
+        return self._c.request("GET", "/api/mesh/name-available", None, query={"name": name})
+
+    def networks(self, id_: str, device: str, body: Any = None) -> Any:
+        """Networks.  [PUT /api/mesh/{id}/devices/{device}/networks]"""
+        return self._c.request("PUT", "/api/mesh/" + self._c._seg(id_) + "/devices/" + self._c._seg(device) + "/networks", body, query=None)
+
+    def regions(self) -> Any:
+        """Regions.  [GET /api/mesh/regions]"""
+        return self._c.request("GET", "/api/mesh/regions", None, query=None)
+
+    def remove_device(self, id_: str, device: str) -> Any:
+        """Remove device.  [DELETE /api/mesh/{id}/devices/{device}]"""
+        return self._c.request("DELETE", "/api/mesh/" + self._c._seg(id_) + "/devices/" + self._c._seg(device), None, query=None)
+
+    def remove_key(self, id_: str, key: str) -> Any:
+        """Remove key.  [DELETE /api/mesh/{id}/keys/{key}]"""
+        return self._c.request("DELETE", "/api/mesh/" + self._c._seg(id_) + "/keys/" + self._c._seg(key, True), None, query=None)
+
+    def rename(self, id_: str, device: str, body: Any = None) -> Any:
+        """Rename.  [PUT /api/mesh/{id}/devices/{device}]"""
+        return self._c.request("PUT", "/api/mesh/" + self._c._seg(id_) + "/devices/" + self._c._seg(device), body, query=None)
+
+    def save(self, id_: str, body: Any = None) -> Any:
+        """Save.  [PUT /api/mesh/{id}/settings]"""
+        return self._c.request("PUT", "/api/mesh/" + self._c._seg(id_) + "/settings", body, query=None)
+
+    def settings(self, id_: str) -> Any:
+        """Settings.  [GET /api/mesh/{id}/settings]"""
+        return self._c.request("GET", "/api/mesh/" + self._c._seg(id_) + "/settings", None, query=None)
+
+    def start(self, id_: str) -> Any:
+        """Start.  [POST /api/mesh/{id}/start]"""
+        return self._c.request("POST", "/api/mesh/" + self._c._seg(id_) + "/start", None, query=None)
+
+    def stop(self, id_: str) -> Any:
+        """Stop.  [POST /api/mesh/{id}/stop]"""
+        return self._c.request("POST", "/api/mesh/" + self._c._seg(id_) + "/stop", None, query=None)
 
 class MetricsApi:
     """Metrics operations."""
@@ -2153,6 +3187,14 @@ class MySqlDatabaseApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
+    def back_up_now(self, id_: str, body: Any = None) -> Any:
+        """Back up now.  [POST /api/MySqlDatabase/{id}/backups]"""
+        return self._c.request("POST", "/api/MySqlDatabase/" + self._c._seg(id_) + "/backups", body, query=None)
+
+    def backups(self, id_: str) -> Any:
+        """Backups.  [GET /api/MySqlDatabase/{id}/backups]"""
+        return self._c.request("GET", "/api/MySqlDatabase/" + self._c._seg(id_) + "/backups", None, query=None)
+
     def columns(self, id_: str, schema: str, table: str, *, database: Any = None) -> Any:
         """Columns.  [GET /api/MySqlDatabase/{id}/objects/{schema}/{table}/columns]"""
         return self._c.request("GET", "/api/MySqlDatabase/" + self._c._seg(id_) + "/objects/" + self._c._seg(schema) + "/" + self._c._seg(table) + "/columns", None, query={"database": database})
@@ -2173,6 +3215,18 @@ class MySqlDatabaseApi:
         """Delete.  [DELETE /api/MySqlDatabase/{id}]"""
         return self._c.request("DELETE", "/api/MySqlDatabase/" + self._c._seg(id_), None, query=None)
 
+    def delete_backup(self, id_: str, backup_id: str) -> Any:
+        """Delete backup.  [DELETE /api/MySqlDatabase/{id}/backups/{backupId}]"""
+        return self._c.request("DELETE", "/api/MySqlDatabase/" + self._c._seg(id_) + "/backups/" + self._c._seg(backup_id), None, query=None)
+
+    def deleted_servers(self) -> Any:
+        """Deleted servers.  [GET /api/MySqlDatabase/deleted]"""
+        return self._c.request("GET", "/api/MySqlDatabase/deleted", None, query=None)
+
+    def forget_deleted_server(self, id_: str) -> Any:
+        """Forget deleted server.  [DELETE /api/MySqlDatabase/deleted/{id}]"""
+        return self._c.request("DELETE", "/api/MySqlDatabase/deleted/" + self._c._seg(id_), None, query=None)
+
     def get(self, id_: str) -> Any:
         """Get.  [GET /api/MySqlDatabase/{id}]"""
         return self._c.request("GET", "/api/MySqlDatabase/" + self._c._seg(id_), None, query=None)
@@ -2192,6 +3246,18 @@ class MySqlDatabaseApi:
     def reset_password(self, id_: str, body: Any = None) -> Any:
         """Reset password.  [POST /api/MySqlDatabase/{id}/reset-password]"""
         return self._c.request("POST", "/api/MySqlDatabase/" + self._c._seg(id_) + "/reset-password", body, query=None)
+
+    def set_backup_policy(self, id_: str, body: Any = None) -> Any:
+        """Set backup policy.  [PUT /api/MySqlDatabase/{id}/backups/policy]"""
+        return self._c.request("PUT", "/api/MySqlDatabase/" + self._c._seg(id_) + "/backups/policy", body, query=None)
+
+    def start(self, id_: str) -> Any:
+        """Start.  [POST /api/MySqlDatabase/{id}/start]"""
+        return self._c.request("POST", "/api/MySqlDatabase/" + self._c._seg(id_) + "/start", None, query=None)
+
+    def stop(self, id_: str) -> Any:
+        """Stop.  [POST /api/MySqlDatabase/{id}/stop]"""
+        return self._c.request("POST", "/api/MySqlDatabase/" + self._c._seg(id_) + "/stop", None, query=None)
 
 class NetworkAccessApi:
     """NetworkAccess operations."""
@@ -2223,6 +3289,88 @@ class NetworkAccessApi:
         """Source presets.  [GET /api/network-access/source-presets]"""
         return self._c.request("GET", "/api/network-access/source-presets", None, query={"resourceType": resource_type, "resourceId": resource_id})
 
+class NetworkInterfaceApi:
+    """NetworkInterface operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def attach(self, id_: str, body: Any = None) -> Any:
+        """Attach.  [POST /api/network-interfaces/{id}/attach]"""
+        return self._c.request("POST", "/api/network-interfaces/" + self._c._seg(id_) + "/attach", body, query=None)
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/network-interfaces]"""
+        return self._c.request("POST", "/api/network-interfaces", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/network-interfaces/{id}]"""
+        return self._c.request("DELETE", "/api/network-interfaces/" + self._c._seg(id_), None, query=None)
+
+    def detach(self, id_: str) -> Any:
+        """Detach.  [POST /api/network-interfaces/{id}/detach]"""
+        return self._c.request("POST", "/api/network-interfaces/" + self._c._seg(id_) + "/detach", None, query=None)
+
+    def get(self, id_: str) -> Any:
+        """Get.  [GET /api/network-interfaces/{id}]"""
+        return self._c.request("GET", "/api/network-interfaces/" + self._c._seg(id_), None, query=None)
+
+    def list(self, *, vm: Any = None) -> Any:
+        """List.  [GET /api/network-interfaces]"""
+        return self._c.request("GET", "/api/network-interfaces", None, query={"vm": vm})
+
+    def update(self, id_: str, body: Any = None) -> Any:
+        """Update.  [PATCH /api/network-interfaces/{id}]"""
+        return self._c.request("PATCH", "/api/network-interfaces/" + self._c._seg(id_), body, query=None)
+
+class NetworkPresenceApi:
+    """NetworkPresence operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self, resource_type: str, resource_id: str) -> Any:
+        """Get.  [GET /api/network-presence/{resourceType}/{resourceId}]"""
+        return self._c.request("GET", "/api/network-presence/" + self._c._seg(resource_type) + "/" + self._c._seg(resource_id), None, query=None)
+
+    def pass_(self, body: Any = None) -> Any:
+        """Pass.  [POST /api/network-presence/passes]"""
+        return self._c.request("POST", "/api/network-presence/passes", body, query=None)
+
+    def ticket(self, body: Any = None) -> Any:
+        """Ticket.  [POST /api/network-presence/tickets]"""
+        return self._c.request("POST", "/api/network-presence/tickets", body, query=None)
+
+class NetworkSecurityGroupApi:
+    """NetworkSecurityGroup operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def associate(self, kind: str, id_: str, body: Any = None) -> Any:
+        """Associate.  [PUT /api/network-security-groups/associations/{kind}/{id}]"""
+        return self._c.request("PUT", "/api/network-security-groups/associations/" + self._c._seg(kind) + "/" + self._c._seg(id_), body, query=None)
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/network-security-groups]"""
+        return self._c.request("POST", "/api/network-security-groups", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/network-security-groups/{id}]"""
+        return self._c.request("DELETE", "/api/network-security-groups/" + self._c._seg(id_), None, query=None)
+
+    def get_association(self, kind: str, id_: str) -> Any:
+        """Get association.  [GET /api/network-security-groups/associations/{kind}/{id}]"""
+        return self._c.request("GET", "/api/network-security-groups/associations/" + self._c._seg(kind) + "/" + self._c._seg(id_), None, query=None)
+
+    def list(self) -> Any:
+        """List.  [GET /api/network-security-groups]"""
+        return self._c.request("GET", "/api/network-security-groups", None, query=None)
+
+    def rules(self, id_: str, body: Any = None) -> Any:
+        """Rules.  [PUT /api/network-security-groups/{id}/rules]"""
+        return self._c.request("PUT", "/api/network-security-groups/" + self._c._seg(id_) + "/rules", body, query=None)
+
 class NotificationApi:
     """Notification operations."""
 
@@ -2239,6 +3387,10 @@ class OAuthApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
+    def finish_sign_in(self, body: Any = None, *, handoff: Any = None) -> Any:
+        """Finish sign in.  [POST /api/OAuth/token/second]"""
+        return self._c.request("POST", "/api/OAuth/token/second", body, query={"handoff": handoff})
+
     def get_client_token(self, body: Any = None) -> Any:
         """Get client token.  [POST /api/OAuth/token/client]"""
         return self._c.request("POST", "/api/OAuth/token/client", body, query=None)
@@ -2246,6 +3398,14 @@ class OAuthApi:
     def get_token(self, body: Any = None, *, handoff: Any = None) -> Any:
         """Get token.  [POST /api/OAuth/token]"""
         return self._c.request("POST", "/api/OAuth/token", body, query={"handoff": handoff})
+
+    def issue_handoff(self, body: Any = None) -> Any:
+        """Issue handoff.  [POST /api/OAuth/handoff]"""
+        return self._c.request("POST", "/api/OAuth/handoff", body, query=None)
+
+    def mail_second_step(self, body: Any = None) -> Any:
+        """Mail second step.  [POST /api/OAuth/token/second/email]"""
+        return self._c.request("POST", "/api/OAuth/token/second/email", body, query=None)
 
     def redeem_handoff(self, body: Any = None) -> Any:
         """Redeem handoff.  [POST /api/OAuth/handoff/redeem]"""
@@ -2260,6 +3420,10 @@ class OVSApi:
     def add_port(self, bridge_id: str, body: Any = None) -> Any:
         """Add port.  [POST /api/OVS/bridges/{bridgeId}/ports]"""
         return self._c.request("POST", "/api/OVS/bridges/" + self._c._seg(bridge_id) + "/ports", body, query=None)
+
+    def bridge_flows(self, bridge_name: str) -> Any:
+        """Bridge flows.  [GET /api/OVS/bridges/{bridgeName}/flows]"""
+        return self._c.request("GET", "/api/OVS/bridges/" + self._c._seg(bridge_name) + "/flows", None, query=None)
 
     def create_bridge(self, body: Any = None) -> Any:
         """Create bridge.  [POST /api/OVS/bridges]"""
@@ -2277,9 +3441,9 @@ class OVSApi:
         """Get bridge.  [GET /api/OVS/bridges/{bridgeId}]"""
         return self._c.request("GET", "/api/OVS/bridges/" + self._c._seg(bridge_id), None, query=None)
 
-    def list_bridges(self) -> Any:
+    def list_bridges(self, *, region: Any = None) -> Any:
         """List bridges.  [GET /api/OVS/bridges]"""
-        return self._c.request("GET", "/api/OVS/bridges", None, query=None)
+        return self._c.request("GET", "/api/OVS/bridges", None, query={"region": region})
 
 class OidcApi:
     """Oidc operations."""
@@ -2341,11 +3505,199 @@ class PanelApi:
         """Update panel.  [PUT /api/Panel/updatepanel/{id}]"""
         return self._c.request("PUT", "/api/Panel/updatepanel/" + self._c._seg(id_), body, query=None)
 
+class PhotosAppApi:
+    """PhotosApp operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def add_to_album(self, id_: str, body: Any = None) -> Any:
+        """Add to album.  [POST /api/photos/albums/{id}/add]"""
+        return self._c.request("POST", "/api/photos/albums/" + self._c._seg(id_) + "/add", body, query=None)
+
+    def ask_zip(self, body: Any = None) -> Any:
+        """Ask zip.  [POST /api/photos/zip]"""
+        return self._c.request("POST", "/api/photos/zip", body, query=None)
+
+    def changes(self, *, since: Any = None) -> Any:
+        """Changes.  [GET /api/photos/changes]"""
+        return self._c.request("GET", "/api/photos/changes", None, query={"since": since})
+
+    def close(self, body: Any = None) -> Any:
+        """Close.  [POST /api/photos/close]"""
+        return self._c.request("POST", "/api/photos/close", body, query=None)
+
+    def contacts(self, *, trashed: Any = None) -> Any:
+        """Contacts.  [GET /api/photos/contacts]"""
+        return self._c.request("GET", "/api/photos/contacts", None, query={"trashed": trashed})
+
+    def create_album(self, body: Any = None) -> Any:
+        """Create album.  [POST /api/photos/albums]"""
+        return self._c.request("POST", "/api/photos/albums", body, query=None)
+
+    def create_share(self, body: Any = None) -> Any:
+        """Create share.  [POST /api/photos/shares]"""
+        return self._c.request("POST", "/api/photos/shares", body, query=None)
+
+    def delete(self, body: Any = None) -> Any:
+        """Delete.  [POST /api/photos/items/delete]"""
+        return self._c.request("POST", "/api/photos/items/delete", body, query=None)
+
+    def delete_album(self, id_: str) -> Any:
+        """Delete album.  [DELETE /api/photos/albums/{id}]"""
+        return self._c.request("DELETE", "/api/photos/albums/" + self._c._seg(id_), None, query=None)
+
+    def edit(self, body: Any = None) -> Any:
+        """Edit.  [POST /api/photos/items/edit]"""
+        return self._c.request("POST", "/api/photos/items/edit", body, query=None)
+
+    def empty_trash(self) -> Any:
+        """Empty trash.  [POST /api/photos/trash/empty]"""
+        return self._c.request("POST", "/api/photos/trash/empty", None, query=None)
+
+    def end_share(self, id_: str) -> Any:
+        """End share.  [DELETE /api/photos/shares/{id}]"""
+        return self._c.request("DELETE", "/api/photos/shares/" + self._c._seg(id_), None, query=None)
+
+    def finish(self, id_: str) -> Any:
+        """Finish.  [POST /api/photos/uploads/{id}/finish]"""
+        return self._c.request("POST", "/api/photos/uploads/" + self._c._seg(id_) + "/finish", None, query=None)
+
+    def get_file(self, id_: str, *, save: Any = None) -> Any:
+        """Get file.  [GET /api/photos/items/{id}/file]"""
+        return self._c.request("GET", "/api/photos/items/" + self._c._seg(id_) + "/file", None, query={"save": save})
+
+    def get_file_head(self, id_: str, *, save: Any = None) -> Any:
+        """Get file head.  [HEAD /api/photos/items/{id}/file]"""
+        return self._c.request("HEAD", "/api/photos/items/" + self._c._seg(id_) + "/file", None, query={"save": save})
+
+    def get_picture(self, id_: str, part: str) -> Any:
+        """Get picture.  [GET /api/photos/items/{id}/{part}]"""
+        return self._c.request("GET", "/api/photos/items/" + self._c._seg(id_) + "/" + self._c._seg(part), None, query=None)
+
+    def get_zip(self, ticket: str) -> Any:
+        """Get zip.  [GET /api/photos/zip/{ticket}]"""
+        return self._c.request("GET", "/api/photos/zip/" + self._c._seg(ticket), None, query=None)
+
+    def gone(self, body: Any = None) -> Any:
+        """Gone.  [POST /api/photos/gone]"""
+        return self._c.request("POST", "/api/photos/gone", body, query=None)
+
+    def known(self, body: Any = None) -> Any:
+        """Known.  [POST /api/photos/known]"""
+        return self._c.request("POST", "/api/photos/known", body, query=None)
+
+    def me(self) -> Any:
+        """Me.  [GET /api/photos/me]"""
+        return self._c.request("GET", "/api/photos/me", None, query=None)
+
+    def move_contacts(self, where: str, body: Any = None) -> Any:
+        """Move contacts.  [POST /api/photos/contacts/{where}]"""
+        return self._c.request("POST", "/api/photos/contacts/" + self._c._seg(where), body, query=None)
+
+    def older_contacts(self, id_: str) -> Any:
+        """Older contacts.  [GET /api/photos/contacts/{id}/older]"""
+        return self._c.request("GET", "/api/photos/contacts/" + self._c._seg(id_) + "/older", None, query=None)
+
+    def part(self, id_: str, number: str) -> Any:
+        """Part.  [PUT /api/photos/uploads/{id}/parts/{number}]"""
+        return self._c.request("PUT", "/api/photos/uploads/" + self._c._seg(id_) + "/parts/" + self._c._seg(number), None, query=None)
+
+    def remove_device(self, id_: str) -> Any:
+        """Remove device.  [DELETE /api/photos/devices/{id}]"""
+        return self._c.request("DELETE", "/api/photos/devices/" + self._c._seg(id_), None, query=None)
+
+    def restore(self, body: Any = None) -> Any:
+        """Restore.  [POST /api/photos/items/restore]"""
+        return self._c.request("POST", "/api/photos/items/restore", body, query=None)
+
+    def save_album(self, id_: str, body: Any = None) -> Any:
+        """Save album.  [PUT /api/photos/albums/{id}]"""
+        return self._c.request("PUT", "/api/photos/albums/" + self._c._seg(id_), body, query=None)
+
+    def save_contacts(self, body: Any = None) -> Any:
+        """Save contacts.  [POST /api/photos/contacts]"""
+        return self._c.request("POST", "/api/photos/contacts", body, query=None)
+
+    def save_device(self, id_: str, body: Any = None) -> Any:
+        """Save device.  [PUT /api/photos/devices/{id}]"""
+        return self._c.request("PUT", "/api/photos/devices/" + self._c._seg(id_), body, query=None)
+
+    def send_picture(self, id_: str, part: str) -> Any:
+        """Send picture.  [PUT /api/photos/uploads/{id}/{part}]"""
+        return self._c.request("PUT", "/api/photos/uploads/" + self._c._seg(id_) + "/" + self._c._seg(part), None, query=None)
+
+    def send_picture_put(self, id_: str, part: str) -> Any:
+        """Send picture put.  [PUT /api/photos/items/{id}/{part}]"""
+        return self._c.request("PUT", "/api/photos/items/" + self._c._seg(id_) + "/" + self._c._seg(part), None, query=None)
+
+    def shares(self) -> Any:
+        """Shares.  [GET /api/photos/shares]"""
+        return self._c.request("GET", "/api/photos/shares", None, query=None)
+
+    def sign_in(self, body: Any = None) -> Any:
+        """Sign in.  [POST /api/photos/sign-in]"""
+        return self._c.request("POST", "/api/photos/sign-in", body, query=None)
+
+    def sign_out_here(self) -> Any:
+        """Sign out here.  [POST /api/photos/sign-out]"""
+        return self._c.request("POST", "/api/photos/sign-out", None, query=None)
+
+    def start(self) -> Any:
+        """Start.  [GET /api/photos/start]"""
+        return self._c.request("GET", "/api/photos/start", None, query=None)
+
+    def start_upload(self, body: Any = None) -> Any:
+        """Start upload.  [POST /api/photos/uploads]"""
+        return self._c.request("POST", "/api/photos/uploads", body, query=None)
+
+    def take_from_album(self, id_: str, body: Any = None) -> Any:
+        """Take from album.  [POST /api/photos/albums/{id}/remove]"""
+        return self._c.request("POST", "/api/photos/albums/" + self._c._seg(id_) + "/remove", body, query=None)
+
+    def trash(self, body: Any = None) -> Any:
+        """Trash.  [POST /api/photos/items/trash]"""
+        return self._c.request("POST", "/api/photos/items/trash", body, query=None)
+
+class PhotosShareApi:
+    """PhotosShare operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self, token: str) -> Any:
+        """Get.  [GET /api/photos/shared/{token}]"""
+        return self._c.request("GET", "/api/photos/shared/" + self._c._seg(token), None, query=None)
+
+    def get_file(self, token: str, id_: str, *, save: Any = None) -> Any:
+        """Get file.  [GET /api/photos/shared/{token}/items/{id}/file]"""
+        return self._c.request("GET", "/api/photos/shared/" + self._c._seg(token) + "/items/" + self._c._seg(id_) + "/file", None, query={"save": save})
+
+    def get_file_head(self, token: str, id_: str, *, save: Any = None) -> Any:
+        """Get file head.  [HEAD /api/photos/shared/{token}/items/{id}/file]"""
+        return self._c.request("HEAD", "/api/photos/shared/" + self._c._seg(token) + "/items/" + self._c._seg(id_) + "/file", None, query={"save": save})
+
+    def get_picture(self, token: str, id_: str, part: str) -> Any:
+        """Get picture.  [GET /api/photos/shared/{token}/items/{id}/{part}]"""
+        return self._c.request("GET", "/api/photos/shared/" + self._c._seg(token) + "/items/" + self._c._seg(id_) + "/" + self._c._seg(part), None, query=None)
+
+    def open(self, token: str, body: Any = None) -> Any:
+        """Open.  [POST /api/photos/shared/{token}/open]"""
+        return self._c.request("POST", "/api/photos/shared/" + self._c._seg(token) + "/open", body, query=None)
+
 class PostgresDatabaseApi:
     """PostgresDatabase operations."""
 
     def __init__(self, client: "HiokClient"):
         self._c = client
+
+    def back_up_now(self, id_: str, body: Any = None) -> Any:
+        """Back up now.  [POST /api/PostgresDatabase/{id}/backups]"""
+        return self._c.request("POST", "/api/PostgresDatabase/" + self._c._seg(id_) + "/backups", body, query=None)
+
+    def backups(self, id_: str) -> Any:
+        """Backups.  [GET /api/PostgresDatabase/{id}/backups]"""
+        return self._c.request("GET", "/api/PostgresDatabase/" + self._c._seg(id_) + "/backups", None, query=None)
 
     def columns(self, id_: str, schema: str, table: str, *, database: Any = None) -> Any:
         """Columns.  [GET /api/PostgresDatabase/{id}/objects/{schema}/{table}/columns]"""
@@ -2367,6 +3719,18 @@ class PostgresDatabaseApi:
         """Delete.  [DELETE /api/PostgresDatabase/{id}]"""
         return self._c.request("DELETE", "/api/PostgresDatabase/" + self._c._seg(id_), None, query=None)
 
+    def delete_backup(self, id_: str, backup_id: str) -> Any:
+        """Delete backup.  [DELETE /api/PostgresDatabase/{id}/backups/{backupId}]"""
+        return self._c.request("DELETE", "/api/PostgresDatabase/" + self._c._seg(id_) + "/backups/" + self._c._seg(backup_id), None, query=None)
+
+    def deleted_servers(self) -> Any:
+        """Deleted servers.  [GET /api/PostgresDatabase/deleted]"""
+        return self._c.request("GET", "/api/PostgresDatabase/deleted", None, query=None)
+
+    def forget_deleted_server(self, id_: str) -> Any:
+        """Forget deleted server.  [DELETE /api/PostgresDatabase/deleted/{id}]"""
+        return self._c.request("DELETE", "/api/PostgresDatabase/deleted/" + self._c._seg(id_), None, query=None)
+
     def get(self, id_: str) -> Any:
         """Get.  [GET /api/PostgresDatabase/{id}]"""
         return self._c.request("GET", "/api/PostgresDatabase/" + self._c._seg(id_), None, query=None)
@@ -2387,6 +3751,18 @@ class PostgresDatabaseApi:
         """Reset password.  [POST /api/PostgresDatabase/{id}/reset-password]"""
         return self._c.request("POST", "/api/PostgresDatabase/" + self._c._seg(id_) + "/reset-password", body, query=None)
 
+    def set_backup_policy(self, id_: str, body: Any = None) -> Any:
+        """Set backup policy.  [PUT /api/PostgresDatabase/{id}/backups/policy]"""
+        return self._c.request("PUT", "/api/PostgresDatabase/" + self._c._seg(id_) + "/backups/policy", body, query=None)
+
+    def start(self, id_: str) -> Any:
+        """Start.  [POST /api/PostgresDatabase/{id}/start]"""
+        return self._c.request("POST", "/api/PostgresDatabase/" + self._c._seg(id_) + "/start", None, query=None)
+
+    def stop(self, id_: str) -> Any:
+        """Stop.  [POST /api/PostgresDatabase/{id}/stop]"""
+        return self._c.request("POST", "/api/PostgresDatabase/" + self._c._seg(id_) + "/stop", None, query=None)
+
 class PricingApi:
     """Pricing operations."""
 
@@ -2404,6 +3780,94 @@ class PricingApi:
     def update(self, body: Any = None) -> Any:
         """Update.  [PUT /api/Pricing]"""
         return self._c.request("PUT", "/api/Pricing", body, query=None)
+
+class PrivateDnsApi:
+    """PrivateDns operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def add_link(self, zone_id: str, body: Any = None) -> Any:
+        """Add link.  [POST /api/privatedns/zones/{zoneId}/links]"""
+        return self._c.request("POST", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/links", body, query=None)
+
+    def add_record(self, zone_id: str, body: Any = None) -> Any:
+        """Add record.  [POST /api/privatedns/zones/{zoneId}/records]"""
+        return self._c.request("POST", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/records", body, query=None)
+
+    def create_zone(self, body: Any = None) -> Any:
+        """Create zone.  [POST /api/privatedns/zones]"""
+        return self._c.request("POST", "/api/privatedns/zones", body, query=None)
+
+    def delete_link(self, zone_id: str, id_: str) -> Any:
+        """Delete link.  [DELETE /api/privatedns/zones/{zoneId}/links/{id}]"""
+        return self._c.request("DELETE", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/links/" + self._c._seg(id_), None, query=None)
+
+    def delete_record(self, zone_id: str, id_: str) -> Any:
+        """Delete record.  [DELETE /api/privatedns/zones/{zoneId}/records/{id}]"""
+        return self._c.request("DELETE", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/records/" + self._c._seg(id_), None, query=None)
+
+    def delete_zone(self, id_: str) -> Any:
+        """Delete zone.  [DELETE /api/privatedns/zones/{id}]"""
+        return self._c.request("DELETE", "/api/privatedns/zones/" + self._c._seg(id_), None, query=None)
+
+    def links(self, zone_id: str) -> Any:
+        """Links.  [GET /api/privatedns/zones/{zoneId}/links]"""
+        return self._c.request("GET", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/links", None, query=None)
+
+    def records(self, zone_id: str) -> Any:
+        """Records.  [GET /api/privatedns/zones/{zoneId}/records]"""
+        return self._c.request("GET", "/api/privatedns/zones/" + self._c._seg(zone_id) + "/records", None, query=None)
+
+    def zone(self, id_: str) -> Any:
+        """Zone.  [GET /api/privatedns/zones/{id}]"""
+        return self._c.request("GET", "/api/privatedns/zones/" + self._c._seg(id_), None, query=None)
+
+    def zones(self) -> Any:
+        """Zones.  [GET /api/privatedns/zones]"""
+        return self._c.request("GET", "/api/privatedns/zones", None, query=None)
+
+class PrivateRegionsApi:
+    """PrivateRegions operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def bundle(self, *, kind: Any = None) -> Any:
+        """Bundle.  [GET /api/private-regions/bundle]"""
+        return self._c.request("GET", "/api/private-regions/bundle", None, query={"kind": kind})
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/private-regions]"""
+        return self._c.request("POST", "/api/private-regions", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/private-regions/{id}]"""
+        return self._c.request("DELETE", "/api/private-regions/" + self._c._seg(id_), None, query=None)
+
+    def enroll(self, body: Any = None) -> Any:
+        """Enroll.  [POST /api/private-regions/enroll]"""
+        return self._c.request("POST", "/api/private-regions/enroll", body, query=None)
+
+    def heartbeat(self, body: Any = None) -> Any:
+        """Heartbeat.  [POST /api/private-regions/heartbeat]"""
+        return self._c.request("POST", "/api/private-regions/heartbeat", body, query=None)
+
+    def installer(self) -> Any:
+        """Installer.  [GET /api/private-regions/installer]"""
+        return self._c.request("GET", "/api/private-regions/installer", None, query=None)
+
+    def list(self) -> Any:
+        """List.  [GET /api/private-regions]"""
+        return self._c.request("GET", "/api/private-regions", None, query=None)
+
+    def rotate_token(self, id_: str) -> Any:
+        """Rotate token.  [POST /api/private-regions/{id}/token]"""
+        return self._c.request("POST", "/api/private-regions/" + self._c._seg(id_) + "/token", None, query=None)
+
+    def set_profile(self, id_: str, body: Any = None) -> Any:
+        """Set profile.  [PUT /api/private-regions/{id}/profile]"""
+        return self._c.request("PUT", "/api/private-regions/" + self._c._seg(id_) + "/profile", body, query=None)
 
 class ProfileApi:
     """Profile operations."""
@@ -2515,6 +3979,90 @@ class RecentResourcesApi:
         """Toggle favourite.  [POST /api/recent-resources/favourite]"""
         return self._c.request("POST", "/api/recent-resources/favourite", body, query=None)
 
+class RegionalCustomerKeysApi:
+    """RegionalCustomerKeys operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def import_(self, region: str, body: Any = None) -> Any:
+        """Import.  [POST /api/customer-keys/{region}]"""
+        return self._c.request("POST", "/api/customer-keys/" + self._c._seg(region), body, query=None)
+
+    def list(self, region: str) -> Any:
+        """List.  [GET /api/customer-keys/{region}]"""
+        return self._c.request("GET", "/api/customer-keys/" + self._c._seg(region), None, query=None)
+
+    def memory_protection(self, region: str) -> Any:
+        """Memory protection.  [GET /api/customer-keys/{region}/memory-protection]"""
+        return self._c.request("GET", "/api/customer-keys/" + self._c._seg(region) + "/memory-protection", None, query=None)
+
+    def reconcile(self, region: str, id_: str) -> Any:
+        """Reconcile.  [POST /api/customer-keys/{region}/{id}/reconcile]"""
+        return self._c.request("POST", "/api/customer-keys/" + self._c._seg(region) + "/" + self._c._seg(id_) + "/reconcile", None, query=None)
+
+class RegionalHealthApi:
+    """RegionalHealth operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self) -> Any:
+        """Get.  [GET /healthz]"""
+        return self._c.request("GET", "/healthz", None, query=None)
+
+    def get_get(self) -> Any:
+        """Get get.  [GET /api/healthz]"""
+        return self._c.request("GET", "/api/healthz", None, query=None)
+
+class RegionalPlatformKeysApi:
+    """RegionalPlatformKeys operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def activate(self, region: str, body: Any = None) -> Any:
+        """Activate.  [POST /api/admin/platform-keys/{region}/activate]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/activate", body, query=None)
+
+    def create(self, region: str, body: Any = None) -> Any:
+        """Create.  [POST /api/admin/platform-keys/{region}]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region), body, query=None)
+
+    def inventory(self, region: str) -> Any:
+        """Inventory.  [GET /api/admin/platform-keys/{region}]"""
+        return self._c.request("GET", "/api/admin/platform-keys/" + self._c._seg(region), None, query=None)
+
+    def reconcile(self, region: str, id_: str) -> Any:
+        """Reconcile.  [POST /api/admin/platform-keys/{region}/{id}/reconcile]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/" + self._c._seg(id_) + "/reconcile", None, query=None)
+
+    def renew(self, region: str) -> Any:
+        """Renew.  [POST /api/admin/platform-keys/{region}/renew]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/renew", None, query=None)
+
+    def rotate(self, region: str, id_: str, body: Any = None) -> Any:
+        """Rotate.  [POST /api/admin/platform-keys/{region}/{id}/rotate]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/" + self._c._seg(id_) + "/rotate", body, query=None)
+
+    def setup(self, region: str, body: Any = None) -> Any:
+        """Setup.  [POST /api/admin/platform-keys/{region}/setup]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/setup", body, query=None)
+
+    def unseal(self, region: str, body: Any = None) -> Any:
+        """Unseal.  [POST /api/admin/platform-keys/{region}/unseal]"""
+        return self._c.request("POST", "/api/admin/platform-keys/" + self._c._seg(region) + "/unseal", body, query=None)
+
+class RegionsApi:
+    """Regions operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def get(self) -> Any:
+        """Get.  [GET /api/regions]"""
+        return self._c.request("GET", "/api/regions", None, query=None)
+
 class ResourceGovernanceApi:
     """ResourceGovernance operations."""
 
@@ -2574,6 +4122,10 @@ class ResourceGroupsApi:
     def list_resource_groups(self) -> Any:
         """List resource groups.  [GET /api/resourcegroups]"""
         return self._c.request("GET", "/api/resourcegroups", None, query=None)
+
+    def move_into_resource_group(self, id_: str, body: Any = None) -> Any:
+        """Move into resource group.  [POST /api/resourcegroups/{id}/resources]"""
+        return self._c.request("POST", "/api/resourcegroups/" + self._c._seg(id_) + "/resources", body, query=None)
 
 class ResourceMetricsApi:
     """ResourceMetrics operations."""
@@ -2715,9 +4267,59 @@ class SearchApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
-    def search(self, *, q: Any = None, type_: Any = None, region: Any = None, status: Any = None, limit: Any = None) -> Any:
+    def search(self, *, q: Any = None, type_: Any = None, region: Any = None, status: Any = None, limit: Any = None, offers: Any = None) -> Any:
         """Search.  [GET /api/search]"""
-        return self._c.request("GET", "/api/search", None, query={"q": q, "type": type_, "region": region, "status": status, "limit": limit})
+        return self._c.request("GET", "/api/search", None, query={"q": q, "type": type_, "region": region, "status": status, "limit": limit, "offers": offers})
+
+class SecondStepApi:
+    """SecondStep operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def confirm(self, id_: str, body: Any = None) -> Any:
+        """Confirm.  [POST /api/account/second-step/apps/{id}/confirm]"""
+        return self._c.request("POST", "/api/account/second-step/apps/" + self._c._seg(id_) + "/confirm", body, query=None)
+
+    def distrust(self, *, id_: Any = None) -> Any:
+        """Distrust.  [DELETE /api/account/second-step/devices]"""
+        return self._c.request("DELETE", "/api/account/second-step/devices", None, query={"id": id_})
+
+    def email_codes(self, body: Any = None) -> Any:
+        """Email codes.  [POST /api/account/second-step/email-codes]"""
+        return self._c.request("POST", "/api/account/second-step/email-codes", body, query=None)
+
+    def mail(self) -> Any:
+        """Mail.  [POST /api/account/second-step/email]"""
+        return self._c.request("POST", "/api/account/second-step/email", None, query=None)
+
+    def off(self, body: Any = None) -> Any:
+        """Off.  [POST /api/account/second-step/off]"""
+        return self._c.request("POST", "/api/account/second-step/off", body, query=None)
+
+    def offered(self) -> Any:
+        """Offered.  [POST /api/account/second-step/offered]"""
+        return self._c.request("POST", "/api/account/second-step/offered", None, query=None)
+
+    def recovery(self, body: Any = None) -> Any:
+        """Recovery.  [POST /api/account/second-step/recovery]"""
+        return self._c.request("POST", "/api/account/second-step/recovery", body, query=None)
+
+    def remove(self, id_: str, body: Any = None) -> Any:
+        """Remove.  [POST /api/account/second-step/apps/{id}/remove]"""
+        return self._c.request("POST", "/api/account/second-step/apps/" + self._c._seg(id_) + "/remove", body, query=None)
+
+    def rename(self, id_: str, body: Any = None) -> Any:
+        """Rename.  [PUT /api/account/second-step/apps/{id}]"""
+        return self._c.request("PUT", "/api/account/second-step/apps/" + self._c._seg(id_), body, query=None)
+
+    def show(self) -> Any:
+        """Show.  [GET /api/account/second-step]"""
+        return self._c.request("GET", "/api/account/second-step", None, query=None)
+
+    def start(self, body: Any = None) -> Any:
+        """Start.  [POST /api/account/second-step/apps]"""
+        return self._c.request("POST", "/api/account/second-step/apps", body, query=None)
 
 class ServiceBusApi:
     """ServiceBus operations."""
@@ -2854,52 +4456,6 @@ class SlackApi:
     def o_auth(self, *, code: Any = None, state: Any = None, error: Any = None) -> Any:
         """OAuth.  [GET /api/integrations/slack/oauth]"""
         return self._c.request("GET", "/api/integrations/slack/oauth", None, query={"code": code, "state": state, "error": error})
-
-class SqlServerDatabaseApi:
-    """SqlServerDatabase operations."""
-
-    def __init__(self, client: "HiokClient"):
-        self._c = client
-
-    def columns(self, id_: str, schema: str, table: str, *, database: Any = None) -> Any:
-        """Columns.  [GET /api/SqlServerDatabase/{id}/objects/{schema}/{table}/columns]"""
-        return self._c.request("GET", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/objects/" + self._c._seg(schema) + "/" + self._c._seg(table) + "/columns", None, query={"database": database})
-
-    def connection(self, id_: str) -> Any:
-        """Connection.  [GET /api/SqlServerDatabase/{id}/connection]"""
-        return self._c.request("GET", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/connection", None, query=None)
-
-    def create(self, body: Any = None) -> Any:
-        """Create.  [POST /api/SqlServerDatabase]"""
-        return self._c.request("POST", "/api/SqlServerDatabase", body, query=None)
-
-    def databases(self, id_: str) -> Any:
-        """Databases.  [GET /api/SqlServerDatabase/{id}/databases]"""
-        return self._c.request("GET", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/databases", None, query=None)
-
-    def delete(self, id_: str) -> Any:
-        """Delete.  [DELETE /api/SqlServerDatabase/{id}]"""
-        return self._c.request("DELETE", "/api/SqlServerDatabase/" + self._c._seg(id_), None, query=None)
-
-    def get(self, id_: str) -> Any:
-        """Get.  [GET /api/SqlServerDatabase/{id}]"""
-        return self._c.request("GET", "/api/SqlServerDatabase/" + self._c._seg(id_), None, query=None)
-
-    def list(self) -> Any:
-        """List.  [GET /api/SqlServerDatabase]"""
-        return self._c.request("GET", "/api/SqlServerDatabase", None, query=None)
-
-    def objects(self, id_: str, *, database: Any = None) -> Any:
-        """Objects.  [GET /api/SqlServerDatabase/{id}/objects]"""
-        return self._c.request("GET", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/objects", None, query={"database": database})
-
-    def query(self, id_: str, body: Any = None) -> Any:
-        """Query.  [POST /api/SqlServerDatabase/{id}/query]"""
-        return self._c.request("POST", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/query", body, query=None)
-
-    def reset_password(self, id_: str, body: Any = None) -> Any:
-        """Reset password.  [POST /api/SqlServerDatabase/{id}/reset-password]"""
-        return self._c.request("POST", "/api/SqlServerDatabase/" + self._c._seg(id_) + "/reset-password", body, query=None)
 
 class StorageApi:
     """Storage operations."""
@@ -3121,10 +4677,6 @@ class StorageAccountApi:
         """Get lifecycle rules.  [GET /api/StorageAccount/{id}/lifecycle]"""
         return self._c.request("GET", "/api/StorageAccount/" + self._c._seg(id_) + "/lifecycle", None, query=None)
 
-    def get_networking(self, id_: str) -> Any:
-        """Get networking.  [GET /api/StorageAccount/{id}/networking]"""
-        return self._c.request("GET", "/api/StorageAccount/" + self._c._seg(id_) + "/networking", None, query=None)
-
     def get_operation_status(self, operation_id: str) -> Any:
         """Get operation status.  [GET /api/StorageAccount/operations/{operationId}]"""
         return self._c.request("GET", "/api/StorageAccount/operations/" + self._c._seg(operation_id), None, query=None)
@@ -3140,6 +4692,10 @@ class StorageAccountApi:
     def get_role_definitions(self) -> Any:
         """Get role definitions.  [GET /api/StorageAccount/role-definitions]"""
         return self._c.request("GET", "/api/StorageAccount/role-definitions", None, query=None)
+
+    def get_share_link(self, item_id: str) -> Any:
+        """Get share link.  [GET /api/StorageAccount/items/{itemId}/sharelink]"""
+        return self._c.request("GET", "/api/StorageAccount/items/" + self._c._seg(item_id) + "/sharelink", None, query=None)
 
     def get_storage_account(self, id_: str) -> Any:
         """Get storage account.  [GET /api/StorageAccount/{id}]"""
@@ -3181,6 +4737,14 @@ class StorageAccountApi:
         """Move item.  [PUT /api/StorageAccount/items/move]"""
         return self._c.request("PUT", "/api/StorageAccount/items/move", body, query=None)
 
+    def open_shared_file(self, token: str) -> Any:
+        """Open shared file.  [GET /api/StorageAccount/shared/{token}]"""
+        return self._c.request("GET", "/api/StorageAccount/shared/" + self._c._seg(token), None, query=None)
+
+    def quota_requests(self, id_: str) -> Any:
+        """Quota requests.  [GET /api/StorageAccount/{id}/quota-requests]"""
+        return self._c.request("GET", "/api/StorageAccount/" + self._c._seg(id_) + "/quota-requests", None, query=None)
+
     def regenerate_access_key(self, id_: str, key_number: str, body: Any = None) -> Any:
         """Regenerate access key.  [POST /api/StorageAccount/{id}/keys/{keyNumber}/regenerate]"""
         return self._c.request("POST", "/api/StorageAccount/" + self._c._seg(id_) + "/keys/" + self._c._seg(key_number) + "/regenerate", body, query=None)
@@ -3197,9 +4761,17 @@ class StorageAccountApi:
         """Remove share.  [DELETE /api/StorageAccount/shares/{shareId}]"""
         return self._c.request("DELETE", "/api/StorageAccount/shares/" + self._c._seg(share_id), None, query=None)
 
+    def remove_share_link(self, item_id: str) -> Any:
+        """Remove share link.  [DELETE /api/StorageAccount/items/{itemId}/sharelink]"""
+        return self._c.request("DELETE", "/api/StorageAccount/items/" + self._c._seg(item_id) + "/sharelink", None, query=None)
+
     def rename_item(self, body: Any = None) -> Any:
         """Rename item.  [PUT /api/StorageAccount/items/rename]"""
         return self._c.request("PUT", "/api/StorageAccount/items/rename", body, query=None)
+
+    def request_quota_increase(self, id_: str, body: Any = None) -> Any:
+        """Request quota increase.  [POST /api/StorageAccount/{id}/quota-requests]"""
+        return self._c.request("POST", "/api/StorageAccount/" + self._c._seg(id_) + "/quota-requests", body, query=None)
 
     def restore_backup(self, id_: str, backup_id: str) -> Any:
         """Restore backup.  [POST /api/StorageAccount/{id}/backups/{backupId}/restore]"""
@@ -3228,10 +4800,6 @@ class StorageAccountApi:
     def share_item(self, body: Any = None) -> Any:
         """Share item.  [POST /api/StorageAccount/items/share]"""
         return self._c.request("POST", "/api/StorageAccount/items/share", body, query=None)
-
-    def update_networking(self, id_: str, body: Any = None) -> Any:
-        """Update networking.  [PUT /api/StorageAccount/{id}/networking]"""
-        return self._c.request("PUT", "/api/StorageAccount/" + self._c._seg(id_) + "/networking", body, query=None)
 
     def update_storage_account(self, id_: str, body: Any = None) -> Any:
         """Update storage account.  [PUT /api/StorageAccount/{id}]"""
@@ -3294,6 +4862,24 @@ class StorageDataApi:
     def upsert_entity(self, account_id: str, table_name: str, body: Any = None) -> Any:
         """Upsert entity.  [PUT /api/storageaccount/{accountId}/tables/{tableName}/entities]"""
         return self._c.request("PUT", "/api/storageaccount/" + self._c._seg(account_id) + "/tables/" + self._c._seg(table_name) + "/entities", body, query=None)
+
+class StorageImportApi:
+    """StorageImport operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def cancel(self, account_id: str, job_id: str) -> Any:
+        """Cancel.  [DELETE /api/storageaccount/{accountId}/imports/{jobId}]"""
+        return self._c.request("DELETE", "/api/storageaccount/" + self._c._seg(account_id) + "/imports/" + self._c._seg(job_id), None, query=None)
+
+    def list(self, account_id: str) -> Any:
+        """List.  [GET /api/storageaccount/{accountId}/imports]"""
+        return self._c.request("GET", "/api/storageaccount/" + self._c._seg(account_id) + "/imports", None, query=None)
+
+    def start(self, account_id: str, body: Any = None) -> Any:
+        """Start.  [POST /api/storageaccount/{accountId}/imports]"""
+        return self._c.request("POST", "/api/storageaccount/" + self._c._seg(account_id) + "/imports", body, query=None)
 
 class StorageObjectApi:
     """StorageObject operations."""
@@ -3368,6 +4954,10 @@ class StorageObjectApi:
     def reconcile(self, account_id: str) -> Any:
         """Reconcile.  [POST /api/storageaccount/{accountId}/replication-status/reconcile]"""
         return self._c.request("POST", "/api/storageaccount/" + self._c._seg(account_id) + "/replication-status/reconcile", None, query=None)
+
+    def reconcile_status(self, account_id: str, operation_id: str) -> Any:
+        """Reconcile status.  [GET /api/storageaccount/{accountId}/replication-status/reconcile/{operationId}]"""
+        return self._c.request("GET", "/api/storageaccount/" + self._c._seg(account_id) + "/replication-status/reconcile/" + self._c._seg(operation_id), None, query=None)
 
     def rename_path(self, account_id: str, container: str, body: Any = None) -> Any:
         """Rename path.  [POST /api/storageaccount/{accountId}/containers/{container}/rename]"""
@@ -3611,6 +5201,10 @@ class SupportApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
+    def add_files(self, id_: str, body: Any = None) -> Any:
+        """Add files.  [POST /api/support/tickets/{id}/files]"""
+        return self._c.request("POST", "/api/support/tickets/" + self._c._seg(id_) + "/files", body, query=None)
+
     def close(self, id_: str, body: Any = None) -> Any:
         """Close.  [POST /api/support/tickets/{id}/close]"""
         return self._c.request("POST", "/api/support/tickets/" + self._c._seg(id_) + "/close", body, query=None)
@@ -3619,15 +5213,35 @@ class SupportApi:
         """Mine.  [GET /api/support/tickets]"""
         return self._c.request("GET", "/api/support/tickets", None, query=None)
 
+    def open_file(self, id_: str) -> Any:
+        """Open file.  [GET /api/support/files/{id}]"""
+        return self._c.request("GET", "/api/support/files/" + self._c._seg(id_), None, query=None)
+
     def raise_(self, body: Any = None) -> Any:
         """Raise.  [POST /api/support/tickets]"""
         return self._c.request("POST", "/api/support/tickets", body, query=None)
+
+    def remove_file(self, id_: str) -> Any:
+        """Remove file.  [DELETE /api/support/files/{id}]"""
+        return self._c.request("DELETE", "/api/support/files/" + self._c._seg(id_), None, query=None)
+
+    def upload(self, form: dict[str, Any] | None = None, files: dict[str, tuple[str, bytes]] | None = None) -> Any:
+        """Upload.  [POST /api/support/files]"""
+        return self._c.request_multipart("POST", "/api/support/files", form or {}, files or {}, query=None)
 
 class SupportQueueApi:
     """SupportQueue operations."""
 
     def __init__(self, client: "HiokClient"):
         self._c = client
+
+    def decide_quota(self, id_: str, body: Any = None) -> Any:
+        """Decide quota.  [POST /api/admin/support/{id}/quota-decision]"""
+        return self._c.request("POST", "/api/admin/support/" + self._c._seg(id_) + "/quota-decision", body, query=None)
+
+    def open_file(self, id_: str) -> Any:
+        """Open file.  [GET /api/admin/support/files/{id}]"""
+        return self._c.request("GET", "/api/admin/support/files/" + self._c._seg(id_), None, query=None)
 
     def queue(self, *, status: Any = None) -> Any:
         """Queue.  [GET /api/admin/support]"""
@@ -3636,6 +5250,78 @@ class SupportQueueApi:
     def update(self, id_: str, body: Any = None) -> Any:
         """Update.  [PUT /api/admin/support/{id}]"""
         return self._c.request("PUT", "/api/admin/support/" + self._c._seg(id_), body, query=None)
+
+class TelemetryApi:
+    """Telemetry operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def events(self, body: Any = None) -> Any:
+        """Events.  [POST /api/telemetry/events]"""
+        return self._c.request("POST", "/api/telemetry/events", body, query=None)
+
+    def forget_me(self) -> Any:
+        """Forget me.  [DELETE /api/telemetry/mine]"""
+        return self._c.request("DELETE", "/api/telemetry/mine", None, query=None)
+
+    def get_consent(self) -> Any:
+        """Get consent.  [GET /api/telemetry/consent]"""
+        return self._c.request("GET", "/api/telemetry/consent", None, query=None)
+
+    def mine(self) -> Any:
+        """Mine.  [GET /api/telemetry/mine]"""
+        return self._c.request("GET", "/api/telemetry/mine", None, query=None)
+
+    def replay(self, *, session: Any = None, seq: Any = None, path: Any = None) -> Any:
+        """Replay.  [POST /api/telemetry/replay]"""
+        return self._c.request("POST", "/api/telemetry/replay", None, query={"session": session, "seq": seq, "path": path})
+
+    def save_consent(self, body: Any = None) -> Any:
+        """Save consent.  [PUT /api/telemetry/consent]"""
+        return self._c.request("PUT", "/api/telemetry/consent", body, query=None)
+
+class TopUpApi:
+    """TopUp operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def cancel(self, id_: str) -> Any:
+        """Cancel.  [POST /api/billing/topup/{id}/cancel]"""
+        return self._c.request("POST", "/api/billing/topup/" + self._c._seg(id_) + "/cancel", None, query=None)
+
+    def capture(self, id_: str) -> Any:
+        """Capture.  [POST /api/billing/topup/{id}/capture]"""
+        return self._c.request("POST", "/api/billing/topup/" + self._c._seg(id_) + "/capture", None, query=None)
+
+    def history(self, *, subscription_id: Any = None) -> Any:
+        """History.  [GET /api/billing/topup/history]"""
+        return self._c.request("GET", "/api/billing/topup/history", None, query={"subscriptionId": subscription_id})
+
+    def ledger(self, *, subscription_id: Any = None) -> Any:
+        """Ledger.  [GET /api/billing/topup/ledger]"""
+        return self._c.request("GET", "/api/billing/topup/ledger", None, query={"subscriptionId": subscription_id})
+
+    def options(self) -> Any:
+        """Options.  [GET /api/billing/topup/options]"""
+        return self._c.request("GET", "/api/billing/topup/options", None, query=None)
+
+    def pay_pal_webhook(self) -> Any:
+        """Pay pal webhook.  [POST /api/billing/paypal/webhook]"""
+        return self._c.request("POST", "/api/billing/paypal/webhook", None, query=None)
+
+    def start(self, body: Any = None) -> Any:
+        """Start.  [POST /api/billing/topup/order]"""
+        return self._c.request("POST", "/api/billing/topup/order", body, query=None)
+
+    def status(self, id_: str) -> Any:
+        """Status.  [GET /api/billing/topup/{id}]"""
+        return self._c.request("GET", "/api/billing/topup/" + self._c._seg(id_), None, query=None)
+
+    def submit_utr(self, id_: str, body: Any = None) -> Any:
+        """Submit utr.  [POST /api/billing/topup/{id}/utr]"""
+        return self._c.request("POST", "/api/billing/topup/" + self._c._seg(id_) + "/utr", body, query=None)
 
 class UploadApi:
     """Upload operations."""
@@ -3654,6 +5340,158 @@ class UploadApi:
     def upload_chunk(self, form: dict[str, Any] | None = None, files: dict[str, tuple[str, bytes]] | None = None, *, directory_name: Any = None, chunkindex: Any = None, upload_dir_path: Any = None, folder_dir_path: Any = None) -> Any:
         """Upload chunk.  [POST /api/Upload/uploadchunk]"""
         return self._c.request_multipart("POST", "/api/Upload/uploadchunk", form or {}, files or {}, query={"directoryName": directory_name, "chunkindex": chunkindex, "uploadDirPath": upload_dir_path, "folderDirPath": folder_dir_path})
+
+class UrlAdminApi:
+    """UrlAdmin operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def do(self, body: Any = None) -> Any:
+        """Do.  [POST /api/admin/url/act]"""
+        return self._c.request("POST", "/api/admin/url/act", body, query=None)
+
+    def link(self, id_: str, *, at: Any = None) -> Any:
+        """Link.  [GET /api/admin/url/links/{id}]"""
+        return self._c.request("GET", "/api/admin/url/links/" + self._c._seg(id_), None, query={"at": at})
+
+    def overview(self) -> Any:
+        """Overview.  [GET /api/admin/url]"""
+        return self._c.request("GET", "/api/admin/url", None, query=None)
+
+    def settled(self, id_: str, body: Any = None) -> Any:
+        """Settled.  [POST /api/admin/url/reports/{id}]"""
+        return self._c.request("POST", "/api/admin/url/reports/" + self._c._seg(id_), body, query=None)
+
+class UrlAppApi:
+    """UrlApp operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def bulk(self, body: Any = None) -> Any:
+        """Bulk.  [POST /api/url/links/bulk]"""
+        return self._c.request("POST", "/api/url/links/bulk", body, query=None)
+
+    def change(self, id_: str, body: Any = None) -> Any:
+        """Change.  [PUT /api/url/links/{id}]"""
+        return self._c.request("PUT", "/api/url/links/" + self._c._seg(id_), body, query=None)
+
+    def check_domain(self, code: str) -> Any:
+        """Check domain.  [POST /api/url/domains/{code}/check]"""
+        return self._c.request("POST", "/api/url/domains/" + self._c._seg(code) + "/check", None, query=None)
+
+    def choose(self, body: Any = None) -> Any:
+        """Choose.  [POST /api/url/plan]"""
+        return self._c.request("POST", "/api/url/plan", body, query=None)
+
+    def close(self, body: Any = None) -> Any:
+        """Close.  [POST /api/url/close]"""
+        return self._c.request("POST", "/api/url/close", body, query=None)
+
+    def delete_key(self, id_: str) -> Any:
+        """Delete key.  [DELETE /api/url/keys/{id}]"""
+        return self._c.request("DELETE", "/api/url/keys/" + self._c._seg(id_), None, query=None)
+
+    def domain_home(self, code: str, body: Any = None) -> Any:
+        """Domain home.  [PUT /api/url/domains/{code}]"""
+        return self._c.request("PUT", "/api/url/domains/" + self._c._seg(code), body, query=None)
+
+    def domains(self) -> Any:
+        """Domains.  [GET /api/url/domains]"""
+        return self._c.request("GET", "/api/url/domains", None, query=None)
+
+    def export(self, *, link: Any = None, from_: Any = None, to: Any = None, zone: Any = None) -> Any:
+        """Export.  [GET /api/url/stats/clicks.csv]"""
+        return self._c.request("GET", "/api/url/stats/clicks.csv", None, query={"link": link, "from": from_, "to": to, "zone": zone})
+
+    def identity(self) -> Any:
+        """Identity.  [GET /api/url/identity]"""
+        return self._c.request("GET", "/api/url/identity", None, query=None)
+
+    def keys(self) -> Any:
+        """Keys.  [GET /api/url/keys]"""
+        return self._c.request("GET", "/api/url/keys", None, query=None)
+
+    def link(self, id_: str) -> Any:
+        """Link.  [GET /api/url/links/{id}]"""
+        return self._c.request("GET", "/api/url/links/" + self._c._seg(id_), None, query=None)
+
+    def links(self, *, search: Any = None, tag: Any = None, archived: Any = None, before: Any = None, take: Any = None) -> Any:
+        """Links.  [GET /api/url/links]"""
+        return self._c.request("GET", "/api/url/links", None, query={"search": search, "tag": tag, "archived": archived, "before": before, "take": take})
+
+    def me(self) -> Any:
+        """Me.  [GET /api/url/me]"""
+        return self._c.request("GET", "/api/url/me", None, query=None)
+
+    def name(self, name: str, *, domain: Any = None) -> Any:
+        """Name.  [GET /api/url/names/{name}]"""
+        return self._c.request("GET", "/api/url/names/" + self._c._seg(name), None, query={"domain": domain})
+
+    def new(self, body: Any = None) -> Any:
+        """New.  [POST /api/url/links]"""
+        return self._c.request("POST", "/api/url/links", body, query=None)
+
+    def new_domain(self, body: Any = None) -> Any:
+        """New domain.  [POST /api/url/domains]"""
+        return self._c.request("POST", "/api/url/domains", body, query=None)
+
+    def new_key(self, body: Any = None) -> Any:
+        """New key.  [POST /api/url/keys]"""
+        return self._c.request("POST", "/api/url/keys", body, query=None)
+
+    def offer(self, *, plan: Any = None, yearly: Any = None) -> Any:
+        """Offer.  [GET /api/url/plan/offer]"""
+        return self._c.request("GET", "/api/url/plan/offer", None, query={"plan": plan, "yearly": yearly})
+
+    def qr(self, body: Any = None) -> Any:
+        """Qr.  [POST /api/url/qr]"""
+        return self._c.request("POST", "/api/url/qr", body, query=None)
+
+    def qr_of(self, id_: str) -> Any:
+        """Qr of.  [GET /api/url/links/{id}/qr.svg]"""
+        return self._c.request("GET", "/api/url/links/" + self._c._seg(id_) + "/qr.svg", None, query=None)
+
+    def remove(self, id_: str) -> Any:
+        """Remove.  [DELETE /api/url/links/{id}]"""
+        return self._c.request("DELETE", "/api/url/links/" + self._c._seg(id_), None, query=None)
+
+    def remove_domain(self, code: str) -> Any:
+        """Remove domain.  [DELETE /api/url/domains/{code}]"""
+        return self._c.request("DELETE", "/api/url/domains/" + self._c._seg(code), None, query=None)
+
+    def report(self, body: Any = None) -> Any:
+        """Report.  [POST /api/url/report]"""
+        return self._c.request("POST", "/api/url/report", body, query=None)
+
+    def show_identity(self) -> Any:
+        """Show identity.  [POST /api/url/identity]"""
+        return self._c.request("POST", "/api/url/identity", None, query=None)
+
+    def sign_in(self, body: Any = None) -> Any:
+        """Sign in.  [POST /api/url/sign-in]"""
+        return self._c.request("POST", "/api/url/sign-in", body, query=None)
+
+    def sign_out_here(self) -> Any:
+        """Sign out here.  [POST /api/url/sign-out]"""
+        return self._c.request("POST", "/api/url/sign-out", None, query=None)
+
+    def start(self) -> Any:
+        """Start.  [GET /api/url/start]"""
+        return self._c.request("GET", "/api/url/start", None, query=None)
+
+    def stats(self, *, link: Any = None, from_: Any = None, to: Any = None, zone: Any = None) -> Any:
+        """Stats.  [GET /api/url/stats]"""
+        return self._c.request("GET", "/api/url/stats", None, query={"link": link, "from": from_, "to": to, "zone": zone})
+
+    def tags(self) -> Any:
+        """Tags.  [GET /api/url/tags]"""
+        return self._c.request("GET", "/api/url/tags", None, query=None)
+
+    def track(self, body: Any = None) -> Any:
+        """Track.  [PUT /api/url/tracking]"""
+        return self._c.request("PUT", "/api/url/tracking", body, query=None)
 
 class VPNGatewayApi:
     """VPNGateway operations."""
@@ -3723,10 +5561,6 @@ class VXLANApi:
     def __init__(self, client: "HiokClient"):
         self._c = client
 
-    def add_vtep(self, tunnel_id: str, body: Any = None) -> Any:
-        """Add vtep.  [POST /api/VXLAN/tunnels/{tunnelId}/vteps]"""
-        return self._c.request("POST", "/api/VXLAN/tunnels/" + self._c._seg(tunnel_id) + "/vteps", body, query=None)
-
     def create_tunnel(self, body: Any = None) -> Any:
         """Create tunnel.  [POST /api/VXLAN/tunnels]"""
         return self._c.request("POST", "/api/VXLAN/tunnels", body, query=None)
@@ -3739,13 +5573,9 @@ class VXLANApi:
         """Get tunnel.  [GET /api/VXLAN/tunnels/{tunnelId}]"""
         return self._c.request("GET", "/api/VXLAN/tunnels/" + self._c._seg(tunnel_id), None, query=None)
 
-    def list_tunnels(self) -> Any:
+    def list_tunnels(self, *, region: Any = None) -> Any:
         """List tunnels.  [GET /api/VXLAN/tunnels]"""
-        return self._c.request("GET", "/api/VXLAN/tunnels", None, query=None)
-
-    def remove_vtep(self, tunnel_id: str, vtep_ip: str) -> Any:
-        """Remove vtep.  [DELETE /api/VXLAN/tunnels/{tunnelId}/vteps/{vtepIp}]"""
-        return self._c.request("DELETE", "/api/VXLAN/tunnels/" + self._c._seg(tunnel_id) + "/vteps/" + self._c._seg(vtep_ip), None, query=None)
+        return self._c.request("GET", "/api/VXLAN/tunnels", None, query={"region": region})
 
 class VirtualMachineApi:
     """VirtualMachine operations."""
@@ -3788,6 +5618,10 @@ class VirtualMachineApi:
     def reset_password(self, body: Any = None) -> Any:
         """Reset password.  [POST /api/VirtualMachine/reset-password]"""
         return self._c.request("POST", "/api/VirtualMachine/reset-password", body, query=None)
+
+    def restart_vm(self, body: Any = None) -> Any:
+        """Restart vm.  [POST /api/VirtualMachine/restart-vm]"""
+        return self._c.request("POST", "/api/VirtualMachine/restart-vm", body, query=None)
 
     def start_vm(self, body: Any = None) -> Any:
         """Start vm.  [POST /api/VirtualMachine/start-vm]"""
@@ -3868,6 +5702,112 @@ class VmConsoleApi:
     def console_ticket(self, id_: str) -> Any:
         """Console ticket.  [GET /api/VirtualMachine/{id}/console-ticket]"""
         return self._c.request("GET", "/api/VirtualMachine/" + self._c._seg(id_) + "/console-ticket", None, query=None)
+
+class VmDataDiskApi:
+    """VmDataDisk operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def attach(self, id_: str, body: Any = None) -> Any:
+        """Attach.  [POST /api/vm-disks/{id}/attach]"""
+        return self._c.request("POST", "/api/vm-disks/" + self._c._seg(id_) + "/attach", body, query=None)
+
+    def boot_config(self, vm: str) -> Any:
+        """Boot config.  [GET /api/vm-boot/{vm}]"""
+        return self._c.request("GET", "/api/vm-boot/" + self._c._seg(vm), None, query=None)
+
+    def boot_order(self, vm: str, body: Any = None) -> Any:
+        """Boot order.  [PUT /api/vm-boot/{vm}/order]"""
+        return self._c.request("PUT", "/api/vm-boot/" + self._c._seg(vm) + "/order", body, query=None)
+
+    def browse(self, id_: str, *, path: Any = None, fs: Any = None) -> Any:
+        """Browse.  [GET /api/vm-disks/{id}/browse]"""
+        return self._c.request("GET", "/api/vm-disks/" + self._c._seg(id_) + "/browse", None, query={"path": path, "fs": fs})
+
+    def create(self, body: Any = None) -> Any:
+        """Create.  [POST /api/vm-disks]"""
+        return self._c.request("POST", "/api/vm-disks", body, query=None)
+
+    def delete(self, id_: str) -> Any:
+        """Delete.  [DELETE /api/vm-disks/{id}]"""
+        return self._c.request("DELETE", "/api/vm-disks/" + self._c._seg(id_), None, query=None)
+
+    def detach(self, id_: str) -> Any:
+        """Detach.  [POST /api/vm-disks/{id}/detach]"""
+        return self._c.request("POST", "/api/vm-disks/" + self._c._seg(id_) + "/detach", None, query=None)
+
+    def download_file(self, id_: str, *, path: Any = None, fs: Any = None) -> Any:
+        """Download file.  [GET /api/vm-disks/{id}/file]"""
+        return self._c.request("GET", "/api/vm-disks/" + self._c._seg(id_) + "/file", None, query={"path": path, "fs": fs})
+
+    def list(self, *, vm: Any = None) -> Any:
+        """List.  [GET /api/vm-disks]"""
+        return self._c.request("GET", "/api/vm-disks", None, query={"vm": vm})
+
+    def media(self, vm: str, body: Any = None) -> Any:
+        """Media.  [POST /api/vm-boot/{vm}/media]"""
+        return self._c.request("POST", "/api/vm-boot/" + self._c._seg(vm) + "/media", body, query=None)
+
+    def mount_share(self, vm: str, body: Any = None) -> Any:
+        """Mount share.  [POST /api/vm-disks/mount-share/{vm}]"""
+        return self._c.request("POST", "/api/vm-disks/mount-share/" + self._c._seg(vm), body, query=None)
+
+    def resize(self, id_: str, body: Any = None) -> Any:
+        """Resize.  [PUT /api/vm-disks/{id}/size]"""
+        return self._c.request("PUT", "/api/vm-disks/" + self._c._seg(id_) + "/size", body, query=None)
+
+    def snapshots(self, id_: str) -> Any:
+        """Snapshots.  [GET /api/vm-disks/{id}/snapshots]"""
+        return self._c.request("GET", "/api/vm-disks/" + self._c._seg(id_) + "/snapshots", None, query=None)
+
+class VmDnsNameApi:
+    """VmDnsName operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def availability(self, *, label: Any = None, region: Any = None, vm_id: Any = None) -> Any:
+        """Availability.  [GET /api/vm-dns/availability]"""
+        return self._c.request("GET", "/api/vm-dns/availability", None, query={"label": label, "region": region, "vmId": vm_id})
+
+    def set(self, vm_id: str, body: Any = None) -> Any:
+        """Set.  [PUT /api/vm-dns/{vmId}]"""
+        return self._c.request("PUT", "/api/vm-dns/" + self._c._seg(vm_id), body, query=None)
+
+class VmIsoApi:
+    """VmIso operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def abort_upload(self, upload_id: str, *, region: Any = None) -> Any:
+        """Abort upload.  [DELETE /api/VirtualMachine/iso/uploads/{uploadId}]"""
+        return self._c.request("DELETE", "/api/VirtualMachine/iso/uploads/" + self._c._seg(upload_id), None, query={"region": region})
+
+    def complete(self, upload_id: str, body: Any = None) -> Any:
+        """Complete.  [POST /api/VirtualMachine/iso/uploads/{uploadId}/complete]"""
+        return self._c.request("POST", "/api/VirtualMachine/iso/uploads/" + self._c._seg(upload_id) + "/complete", body, query=None)
+
+    def delete(self, name: str, *, region: Any = None) -> Any:
+        """Delete.  [DELETE /api/VirtualMachine/iso/{name}]"""
+        return self._c.request("DELETE", "/api/VirtualMachine/iso/" + self._c._seg(name), None, query={"region": region})
+
+    def import_(self, body: Any = None) -> Any:
+        """Import.  [POST /api/VirtualMachine/iso/import]"""
+        return self._c.request("POST", "/api/VirtualMachine/iso/import", body, query=None)
+
+    def list(self, *, region: Any = None) -> Any:
+        """List.  [GET /api/VirtualMachine/iso]"""
+        return self._c.request("GET", "/api/VirtualMachine/iso", None, query={"region": region})
+
+    def start_upload(self, body: Any = None) -> Any:
+        """Start upload.  [POST /api/VirtualMachine/iso/uploads]"""
+        return self._c.request("POST", "/api/VirtualMachine/iso/uploads", body, query=None)
+
+    def write_slice(self, upload_id: str, *, offset: Any = None, region: Any = None) -> Any:
+        """Write slice.  [PUT /api/VirtualMachine/iso/uploads/{uploadId}]"""
+        return self._c.request("PUT", "/api/VirtualMachine/iso/uploads/" + self._c._seg(upload_id), None, query={"offset": offset, "region": region})
 
 class VmNetworkApi:
     """VmNetwork operations."""
@@ -3957,6 +5897,88 @@ class VmOperationsApi:
         """Ssh key.  [GET /api/VirtualMachine/{vmName}/ssh-key]"""
         return self._c.request("GET", "/api/VirtualMachine/" + self._c._seg(vm_name) + "/ssh-key", None, query=None)
 
+class VpnApi:
+    """Vpn operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def overview(self, *, days: Any = None) -> Any:
+        """Overview.  [GET /api/vpn]"""
+        return self._c.request("GET", "/api/vpn", None, query={"days": days})
+
+    def remove(self, id_: str) -> Any:
+        """Remove.  [DELETE /api/vpn/phones/{id}]"""
+        return self._c.request("DELETE", "/api/vpn/phones/" + self._c._seg(id_), None, query=None)
+
+class VpnAppApi:
+    """VpnApp operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def address(self) -> Any:
+        """Address.  [GET /api/vpn/app/address]"""
+        return self._c.request("GET", "/api/vpn/app/address", None, query=None)
+
+    def close(self) -> Any:
+        """Close.  [DELETE /api/vpn/app/account]"""
+        return self._c.request("DELETE", "/api/vpn/app/account", None, query=None)
+
+    def history(self) -> Any:
+        """History.  [GET /api/vpn/app/history]"""
+        return self._c.request("GET", "/api/vpn/app/history", None, query=None)
+
+    def me(self) -> Any:
+        """Me.  [GET /api/vpn/app/me]"""
+        return self._c.request("GET", "/api/vpn/app/me", None, query=None)
+
+    def purchase(self, body: Any = None) -> Any:
+        """Purchase.  [POST /api/vpn/app/purchase]"""
+        return self._c.request("POST", "/api/vpn/app/purchase", body, query=None)
+
+    def regions(self) -> Any:
+        """Regions.  [GET /api/vpn/app/regions]"""
+        return self._c.request("GET", "/api/vpn/app/regions", None, query=None)
+
+    def remove(self, id_: str) -> Any:
+        """Remove.  [DELETE /api/vpn/app/phones/{id}]"""
+        return self._c.request("DELETE", "/api/vpn/app/phones/" + self._c._seg(id_), None, query=None)
+
+    def rename(self, id_: str, body: Any = None) -> Any:
+        """Rename.  [PUT /api/vpn/app/phones/{id}]"""
+        return self._c.request("PUT", "/api/vpn/app/phones/" + self._c._seg(id_), body, query=None)
+
+    def save_details(self, body: Any = None) -> Any:
+        """Save details.  [POST /api/vpn/app/details]"""
+        return self._c.request("POST", "/api/vpn/app/details", body, query=None)
+
+    def sign_in(self, body: Any = None) -> Any:
+        """Sign in.  [POST /api/vpn/app/sign-in]"""
+        return self._c.request("POST", "/api/vpn/app/sign-in", body, query=None)
+
+    def start(self) -> Any:
+        """Start.  [GET /api/vpn/app/start]"""
+        return self._c.request("GET", "/api/vpn/app/start", None, query=None)
+
+    def trial(self, body: Any = None) -> Any:
+        """Trial.  [POST /api/vpn/app/trial]"""
+        return self._c.request("POST", "/api/vpn/app/trial", body, query=None)
+
+class VpnRegionApi:
+    """VpnRegion operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def phones(self, body: Any = None) -> Any:
+        """Phones.  [POST /api/vpn/region/phones]"""
+        return self._c.request("POST", "/api/vpn/region/phones", body, query=None)
+
+    def sessions(self, body: Any = None) -> Any:
+        """Sessions.  [POST /api/vpn/region/sessions]"""
+        return self._c.request("POST", "/api/vpn/region/sessions", body, query=None)
+
 class WebmailApi:
     """Webmail operations."""
 
@@ -3967,13 +5989,17 @@ class WebmailApi:
         """Assist.  [POST /api/mail/assist]"""
         return self._c.request("POST", "/api/mail/assist", body, query={"accountId": account_id})
 
+    def assist_stream(self, body: Any = None, *, account_id: Any = None) -> Any:
+        """Assist stream.  [POST /api/mail/assist/stream]"""
+        return self._c.request("POST", "/api/mail/assist/stream", body, query={"accountId": account_id})
+
     def attachment(self, id_: str, attachment_id: str, *, account_id: Any = None) -> Any:
         """Attachment.  [GET /api/mail/messages/{id}/attachments/{attachmentId}]"""
         return self._c.request("GET", "/api/mail/messages/" + self._c._seg(id_) + "/attachments/" + self._c._seg(attachment_id), None, query={"accountId": account_id})
 
-    def change_password(self, body: Any = None) -> Any:
+    def change_password(self, body: Any = None, *, account_id: Any = None) -> Any:
         """Change password.  [POST /api/mail/password]"""
-        return self._c.request("POST", "/api/mail/password", body, query=None)
+        return self._c.request("POST", "/api/mail/password", body, query={"accountId": account_id})
 
     def contacts(self, *, account_id: Any = None, q: Any = None) -> Any:
         """Contacts.  [GET /api/mail/contacts]"""
@@ -3999,6 +6025,14 @@ class WebmailApi:
         """Delete filter.  [DELETE /api/mail/filters/{id}]"""
         return self._c.request("DELETE", "/api/mail/filters/" + self._c._seg(id_), None, query={"accountId": account_id})
 
+    def delete_folder(self, id_: str, *, account_id: Any = None) -> Any:
+        """Delete folder.  [DELETE /api/mail/folders/{id}]"""
+        return self._c.request("DELETE", "/api/mail/folders/" + self._c._seg(id_), None, query={"accountId": account_id})
+
+    def delete_label(self, id_: str, *, account_id: Any = None) -> Any:
+        """Delete label.  [DELETE /api/mail/labels/{id}]"""
+        return self._c.request("DELETE", "/api/mail/labels/" + self._c._seg(id_), None, query={"accountId": account_id})
+
     def drop_upload(self, id_: str, *, account_id: Any = None) -> Any:
         """Drop upload.  [DELETE /api/mail/attachments/{id}]"""
         return self._c.request("DELETE", "/api/mail/attachments/" + self._c._seg(id_), None, query={"accountId": account_id})
@@ -4011,9 +6045,17 @@ class WebmailApi:
         """Flag.  [POST /api/mail/messages/flag]"""
         return self._c.request("POST", "/api/mail/messages/flag", body, query={"accountId": account_id})
 
-    def folders(self, *, account_id: Any = None) -> Any:
+    def folders(self, *, account_id: Any = None, outbox: Any = None) -> Any:
         """Folders.  [GET /api/mail/folders]"""
-        return self._c.request("GET", "/api/mail/folders", None, query={"accountId": account_id})
+        return self._c.request("GET", "/api/mail/folders", None, query={"accountId": account_id, "outbox": outbox})
+
+    def hiok_id_code(self, body: Any = None) -> Any:
+        """Hiok id code.  [POST /api/mail/hiokid/code]"""
+        return self._c.request("POST", "/api/mail/hiokid/code", body, query=None)
+
+    def label_messages(self, body: Any = None, *, account_id: Any = None) -> Any:
+        """Label messages.  [POST /api/mail/messages/labels]"""
+        return self._c.request("POST", "/api/mail/messages/labels", body, query={"accountId": account_id})
 
     def me(self) -> Any:
         """Me.  [GET /api/mail/me]"""
@@ -4023,9 +6065,9 @@ class WebmailApi:
         """Message.  [GET /api/mail/messages/{id}]"""
         return self._c.request("GET", "/api/mail/messages/" + self._c._seg(id_), None, query={"accountId": account_id, "markRead": mark_read})
 
-    def messages(self, *, account_id: Any = None, folder_id: Any = None, q: Any = None, unread: Any = None, starred: Any = None, page: Any = None, page_size: Any = None) -> Any:
+    def messages(self, *, account_id: Any = None, folder_id: Any = None, q: Any = None, unread: Any = None, starred: Any = None, page: Any = None, page_size: Any = None, label_id: Any = None) -> Any:
         """Messages.  [GET /api/mail/messages]"""
-        return self._c.request("GET", "/api/mail/messages", None, query={"accountId": account_id, "folderId": folder_id, "q": q, "unread": unread, "starred": starred, "page": page, "pageSize": page_size})
+        return self._c.request("GET", "/api/mail/messages", None, query={"accountId": account_id, "folderId": folder_id, "q": q, "unread": unread, "starred": starred, "page": page, "pageSize": page_size, "labelId": label_id})
 
     def mine(self) -> Any:
         """Mine.  [GET /api/mail/mine]"""
@@ -4035,9 +6077,33 @@ class WebmailApi:
         """Move.  [POST /api/mail/messages/move]"""
         return self._c.request("POST", "/api/mail/messages/move", body, query={"accountId": account_id})
 
+    def mute(self, body: Any = None, *, account_id: Any = None) -> Any:
+        """Mute.  [POST /api/mail/messages/mute]"""
+        return self._c.request("POST", "/api/mail/messages/mute", body, query={"accountId": account_id})
+
+    def push(self) -> Any:
+        """Push.  [GET /api/mail/push]"""
+        return self._c.request("GET", "/api/mail/push", None, query=None)
+
+    def push_off(self) -> Any:
+        """Push off.  [DELETE /api/mail/push]"""
+        return self._c.request("DELETE", "/api/mail/push", None, query=None)
+
+    def push_on(self, body: Any = None) -> Any:
+        """Push on.  [PUT /api/mail/push]"""
+        return self._c.request("PUT", "/api/mail/push", body, query=None)
+
+    def push_test(self) -> Any:
+        """Push test.  [POST /api/mail/push/test]"""
+        return self._c.request("POST", "/api/mail/push/test", None, query=None)
+
     def quote(self, id_: str, *, account_id: Any = None, forward: Any = None) -> Any:
         """Quote.  [GET /api/mail/messages/{id}/quote]"""
         return self._c.request("GET", "/api/mail/messages/" + self._c._seg(id_) + "/quote", None, query={"accountId": account_id, "forward": forward})
+
+    def recall(self, id_: str, *, account_id: Any = None) -> Any:
+        """Recall.  [POST /api/mail/messages/{id}/recall]"""
+        return self._c.request("POST", "/api/mail/messages/" + self._c._seg(id_) + "/recall", None, query={"accountId": account_id})
 
     def save_draft(self, body: Any = None, *, account_id: Any = None) -> Any:
         """Save draft.  [POST /api/mail/draft]"""
@@ -4051,6 +6117,14 @@ class WebmailApi:
         """Send.  [POST /api/mail/send]"""
         return self._c.request("POST", "/api/mail/send", body, query={"accountId": account_id})
 
+    def send_again(self, id_: str, *, account_id: Any = None) -> Any:
+        """Send again.  [POST /api/mail/outbox/{id}/again]"""
+        return self._c.request("POST", "/api/mail/outbox/" + self._c._seg(id_) + "/again", None, query={"accountId": account_id})
+
+    def session_accounts(self) -> Any:
+        """Session accounts.  [GET /api/mail/accounts]"""
+        return self._c.request("GET", "/api/mail/accounts", None, query=None)
+
     def settings(self, body: Any = None, *, account_id: Any = None) -> Any:
         """Settings.  [PATCH /api/mail/settings]"""
         return self._c.request("PATCH", "/api/mail/settings", body, query={"accountId": account_id})
@@ -4059,13 +6133,29 @@ class WebmailApi:
         """Sign in.  [POST /api/mail/signin]"""
         return self._c.request("POST", "/api/mail/signin", body, query=None)
 
+    def sign_in_with_hiok_id(self, body: Any = None) -> Any:
+        """Sign in with hiok id.  [POST /api/mail/signin/hiokid]"""
+        return self._c.request("POST", "/api/mail/signin/hiokid", body, query=None)
+
     def sign_out(self) -> Any:
         """Sign out.  [POST /api/mail/signout]"""
         return self._c.request("POST", "/api/mail/signout", None, query=None)
 
+    def stop_sending(self, id_: str, *, account_id: Any = None) -> Any:
+        """Stop sending.  [POST /api/mail/outbox/{id}/stop]"""
+        return self._c.request("POST", "/api/mail/outbox/" + self._c._seg(id_) + "/stop", None, query={"accountId": account_id})
+
     def unschedule(self, id_: str, *, account_id: Any = None) -> Any:
         """Unschedule.  [POST /api/mail/schedule/{id}/cancel]"""
         return self._c.request("POST", "/api/mail/schedule/" + self._c._seg(id_) + "/cancel", None, query={"accountId": account_id})
+
+    def update_folder(self, id_: str, body: Any = None, *, account_id: Any = None) -> Any:
+        """Update folder.  [PATCH /api/mail/folders/{id}]"""
+        return self._c.request("PATCH", "/api/mail/folders/" + self._c._seg(id_), body, query={"accountId": account_id})
+
+    def update_label(self, id_: str, body: Any = None, *, account_id: Any = None) -> Any:
+        """Update label.  [PATCH /api/mail/labels/{id}]"""
+        return self._c.request("PATCH", "/api/mail/labels/" + self._c._seg(id_), body, query={"accountId": account_id})
 
     def upload(self, form: dict[str, Any] | None = None, files: dict[str, tuple[str, bytes]] | None = None, *, account_id: Any = None) -> Any:
         """Upload.  [POST /api/mail/attachments]"""
@@ -4141,6 +6231,44 @@ class WidgetApi:
         """Widgets.  [POST /api/Widget/widgets]"""
         return self._c.request("POST", "/api/Widget/widgets", body, query=None)
 
+class WorkplaceApi:
+    """Workplace operations."""
+
+    def __init__(self, client: "HiokClient"):
+        self._c = client
+
+    def accept(self, invitation_id: str) -> Any:
+        """Accept.  [POST /api/workplace/invitations/{invitationId}/accept]"""
+        return self._c.request("POST", "/api/workplace/invitations/" + self._c._seg(invitation_id) + "/accept", None, query=None)
+
+    def create(self, id_: str, body: Any = None) -> Any:
+        """Create.  [POST /api/workplace/{id}/mailboxes]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(id_) + "/mailboxes", body, query=None)
+
+    def invitations(self) -> Any:
+        """Invitations.  [GET /api/workplace/invitations]"""
+        return self._c.request("GET", "/api/workplace/invitations", None, query=None)
+
+    def invite_member(self, id_: str, account_id: str, body: Any = None) -> Any:
+        """Invite member.  [POST /api/workplace/{id}/mailboxes/{accountId}/invitations]"""
+        return self._c.request("POST", "/api/workplace/" + self._c._seg(id_) + "/mailboxes/" + self._c._seg(account_id) + "/invitations", body, query=None)
+
+    def mailboxes(self, id_: str) -> Any:
+        """Mailboxes.  [GET /api/workplace/{id}/mailboxes]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(id_) + "/mailboxes", None, query=None)
+
+    def members(self, id_: str, account_id: str) -> Any:
+        """Members.  [GET /api/workplace/{id}/mailboxes/{accountId}/members]"""
+        return self._c.request("GET", "/api/workplace/" + self._c._seg(id_) + "/mailboxes/" + self._c._seg(account_id) + "/members", None, query=None)
+
+    def plan(self) -> Any:
+        """Plan.  [GET /api/workplace/plan]"""
+        return self._c.request("GET", "/api/workplace/plan", None, query=None)
+
+    def revoke(self, id_: str, account_id: str, member_id: str) -> Any:
+        """Revoke.  [DELETE /api/workplace/{id}/mailboxes/{accountId}/members/{memberId}]"""
+        return self._c.request("DELETE", "/api/workplace/" + self._c._seg(id_) + "/mailboxes/" + self._c._seg(account_id) + "/members/" + self._c._seg(member_id), None, query=None)
+
 class YugabyteApi:
     """Yugabyte operations."""
 
@@ -4203,10 +6331,22 @@ class Api:
         self.access_control = AccessControlApi(client)
         self.account = AccountApi(client)
         self.admin = AdminApi(client)
+        self.admin_analytics = AdminAnalyticsApi(client)
         self.admin_data = AdminDataApi(client)
         self.admin_dns = AdminDnsApi(client)
         self.admin_infrastructure = AdminInfrastructureApi(client)
+        self.admin_licensing = AdminLicensingApi(client)
+        self.admin_machines = AdminMachinesApi(client)
+        self.admin_mail = AdminMailApi(client)
+        self.admin_payments = AdminPaymentsApi(client)
+        self.admin_verification = AdminVerificationApi(client)
+        self.admin_vpn = AdminVpnApi(client)
         self.advisor = AdvisorApi(client)
+        self.ai_console = AiConsoleApi(client)
+        self.ai_open_ai = AiOpenAiApi(client)
+        self.ai_public = AiPublicApi(client)
+        self.ai_suites = AiSuitesApi(client)
+        self.ai_workspace = AiWorkspaceApi(client)
         self.analytics = AnalyticsApi(client)
         self.api_management = ApiManagementApi(client)
         self.assistant = AssistantApi(client)
@@ -4228,6 +6368,9 @@ class Api:
         self.docker_images = DockerImagesApi(client)
         self.downloads = DownloadsApi(client)
         self.dps = DpsApi(client)
+        self.enquiries = EnquiriesApi(client)
+        self.erp = ErpApi(client)
+        self.external_mail = ExternalMailApi(client)
         self.fx = FxApi(client)
         self.groups = GroupsApi(client)
         self.hierarchy_view = HierarchyViewApi(client)
@@ -4237,7 +6380,9 @@ class Api:
         self.hiok_users = HiokUsersApi(client)
         self.hybrid = HybridApi(client)
         self.identity = IdentityApi(client)
+        self.identity_verification = IdentityVerificationApi(client)
         self.infrastructure = InfrastructureApi(client)
+        self.installation = InstallationApi(client)
         self.integrations = IntegrationsApi(client)
         self.io_t_device_gateway = IoTDeviceGatewayApi(client)
         self.io_t_hub = IoTHubApi(client)
@@ -4245,37 +6390,53 @@ class Api:
         self.io_t_hub_diagnostics = IoTHubDiagnosticsApi(client)
         self.io_t_hub_management = IoTHubManagementApi(client)
         self.io_t_hub_protocol = IoTHubProtocolApi(client)
+        self.iphone_profile = IphoneProfileApi(client)
         self.k9s_console = K9sConsoleApi(client)
         self.key_vault = KeyVaultApi(client)
         self.kubernetes = KubernetesApi(client)
+        self.kubernetes_management = KubernetesManagementApi(client)
+        self.machines = MachinesApi(client)
         self.mail_admin = MailAdminApi(client)
         self.marketplace = MarketplaceApi(client)
+        self.mesh = MeshApi(client)
         self.metrics = MetricsApi(client)
         self.mongo = MongoApi(client)
         self.my_sql_database = MySqlDatabaseApi(client)
         self.network_access = NetworkAccessApi(client)
+        self.network_interface = NetworkInterfaceApi(client)
+        self.network_presence = NetworkPresenceApi(client)
+        self.network_security_group = NetworkSecurityGroupApi(client)
         self.notification = NotificationApi(client)
         self.o_auth = OAuthApi(client)
         self.ovs = OVSApi(client)
         self.oidc = OidcApi(client)
         self.panel = PanelApi(client)
+        self.photos_app = PhotosAppApi(client)
+        self.photos_share = PhotosShareApi(client)
         self.postgres_database = PostgresDatabaseApi(client)
         self.pricing = PricingApi(client)
+        self.private_dns = PrivateDnsApi(client)
+        self.private_regions = PrivateRegionsApi(client)
         self.profile = ProfileApi(client)
         self.pulse = PulseApi(client)
         self.recent_resources = RecentResourcesApi(client)
+        self.regional_customer_keys = RegionalCustomerKeysApi(client)
+        self.regional_health = RegionalHealthApi(client)
+        self.regional_platform_keys = RegionalPlatformKeysApi(client)
+        self.regions = RegionsApi(client)
         self.resource_governance = ResourceGovernanceApi(client)
         self.resource_groups = ResourceGroupsApi(client)
         self.resource_metrics = ResourceMetricsApi(client)
         self.resource_operations = ResourceOperationsApi(client)
         self.sandbox = SandboxApi(client)
         self.search = SearchApi(client)
+        self.second_step = SecondStepApi(client)
         self.service_bus = ServiceBusApi(client)
         self.slack = SlackApi(client)
-        self.sql_server_database = SqlServerDatabaseApi(client)
         self.storage = StorageApi(client)
         self.storage_account = StorageAccountApi(client)
         self.storage_data = StorageDataApi(client)
+        self.storage_import = StorageImportApi(client)
         self.storage_object = StorageObjectApi(client)
         self.stream_analytics = StreamAnalyticsApi(client)
         self.stream_pipeline = StreamPipelineApi(client)
@@ -4283,14 +6444,25 @@ class Api:
         self.subscription = SubscriptionApi(client)
         self.support = SupportApi(client)
         self.support_queue = SupportQueueApi(client)
+        self.telemetry = TelemetryApi(client)
+        self.top_up = TopUpApi(client)
         self.upload = UploadApi(client)
+        self.url_admin = UrlAdminApi(client)
+        self.url_app = UrlAppApi(client)
         self.vpn_gateway = VPNGatewayApi(client)
         self.vxlan = VXLANApi(client)
         self.virtual_machine = VirtualMachineApi(client)
         self.virtual_network = VirtualNetworkApi(client)
         self.vm_console = VmConsoleApi(client)
+        self.vm_data_disk = VmDataDiskApi(client)
+        self.vm_dns_name = VmDnsNameApi(client)
+        self.vm_iso = VmIsoApi(client)
         self.vm_network = VmNetworkApi(client)
         self.vm_operations = VmOperationsApi(client)
+        self.vpn = VpnApi(client)
+        self.vpn_app = VpnAppApi(client)
+        self.vpn_region = VpnRegionApi(client)
         self.webmail = WebmailApi(client)
         self.widget = WidgetApi(client)
+        self.workplace = WorkplaceApi(client)
         self.yugabyte = YugabyteApi(client)

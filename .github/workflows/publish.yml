@@ -69,7 +69,7 @@ jobs:
         if: env.NUGET_API_KEY != ''
       - uses: actions/setup-dotnet@v4
         if: env.NUGET_API_KEY != ''
-        with: {dotnet-version: '10.0.x'}
+        with: {dotnet-version: '11.0.x'}
       - if: env.NUGET_API_KEY != ''
         working-directory: dotnet/Hiok.Cloud
         run: |

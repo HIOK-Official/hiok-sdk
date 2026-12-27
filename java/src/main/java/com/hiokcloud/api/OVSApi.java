@@ -16,6 +16,11 @@ public final class OVSApi {
         return c.send("POST", "/api/OVS/bridges/" + HiokClient.segment(bridgeId) + "/ports", body, null);
     }
 
+    /** Bridge flows. [GET /api/OVS/bridges/{bridgeName}/flows] */
+    public JsonNode bridgeFlows(String bridgeName) {
+        return c.send("GET", "/api/OVS/bridges/" + HiokClient.segment(bridgeName) + "/flows", null, null);
+    }
+
     /** Create bridge. [POST /api/OVS/bridges] */
     public JsonNode createBridge(Object body) {
         return c.send("POST", "/api/OVS/bridges", body, null);
@@ -37,7 +42,12 @@ public final class OVSApi {
     }
 
     /** List bridges. [GET /api/OVS/bridges] */
+    public JsonNode listBridges(Object region) {
+        Map<String, Object> query_ = new LinkedHashMap<>();
+        query_.put("region", region);
+        return c.send("GET", "/api/OVS/bridges", null, query_);
+    }
     public JsonNode listBridges() {
-        return c.send("GET", "/api/OVS/bridges", null, null);
+        return listBridges(null);
     }
 }

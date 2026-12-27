@@ -82,6 +82,11 @@ public final class VirtualMachineApi {
         return c.send("POST", "/api/VirtualMachine/reset-password", body, null);
     }
 
+    /** Restart vm. [POST /api/VirtualMachine/restart-vm] */
+    public JsonNode restartVM(Object body) {
+        return c.send("POST", "/api/VirtualMachine/restart-vm", body, null);
+    }
+
     /** Start vm. [POST /api/VirtualMachine/start-vm] */
     public JsonNode startVM(Object body) {
         return c.send("POST", "/api/VirtualMachine/start-vm", body, null);

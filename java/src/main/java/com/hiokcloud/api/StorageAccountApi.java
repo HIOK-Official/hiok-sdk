@@ -211,11 +211,6 @@ public final class StorageAccountApi {
         return c.send("GET", "/api/StorageAccount/" + HiokClient.segment(id) + "/lifecycle", null, null);
     }
 
-    /** Get networking. [GET /api/StorageAccount/{id}/networking] */
-    public JsonNode getNetworking(String id) {
-        return c.send("GET", "/api/StorageAccount/" + HiokClient.segment(id) + "/networking", null, null);
-    }
-
     /** Get operation status. [GET /api/StorageAccount/operations/{operationId}] */
     public JsonNode getOperationStatus(String operationId) {
         return c.send("GET", "/api/StorageAccount/operations/" + HiokClient.segment(operationId), null, null);
@@ -234,6 +229,11 @@ public final class StorageAccountApi {
     /** Get role definitions. [GET /api/StorageAccount/role-definitions] */
     public JsonNode getRoleDefinitions() {
         return c.send("GET", "/api/StorageAccount/role-definitions", null, null);
+    }
+
+    /** Get share link. [GET /api/StorageAccount/items/{itemId}/sharelink] */
+    public JsonNode getShareLink(String itemId) {
+        return c.send("GET", "/api/StorageAccount/items/" + HiokClient.segment(itemId) + "/sharelink", null, null);
     }
 
     /** Get storage account. [GET /api/StorageAccount/{id}] */
@@ -293,6 +293,16 @@ public final class StorageAccountApi {
         return c.send("PUT", "/api/StorageAccount/items/move", body, null);
     }
 
+    /** Open shared file. [GET /api/StorageAccount/shared/{token}] */
+    public JsonNode openSharedFile(String token) {
+        return c.send("GET", "/api/StorageAccount/shared/" + HiokClient.segment(token), null, null);
+    }
+
+    /** Quota requests. [GET /api/StorageAccount/{id}/quota-requests] */
+    public JsonNode quotaRequests(String id) {
+        return c.send("GET", "/api/StorageAccount/" + HiokClient.segment(id) + "/quota-requests", null, null);
+    }
+
     /** Regenerate access key. [POST /api/StorageAccount/{id}/keys/{keyNumber}/regenerate] */
     public JsonNode regenerateAccessKey(String id, String keyNumber, Object body) {
         return c.send("POST", "/api/StorageAccount/" + HiokClient.segment(id) + "/keys/" + HiokClient.segment(keyNumber) + "/regenerate", body, null);
@@ -319,9 +329,19 @@ public final class StorageAccountApi {
         return c.send("DELETE", "/api/StorageAccount/shares/" + HiokClient.segment(shareId), null, null);
     }
 
+    /** Remove share link. [DELETE /api/StorageAccount/items/{itemId}/sharelink] */
+    public JsonNode removeShareLink(String itemId) {
+        return c.send("DELETE", "/api/StorageAccount/items/" + HiokClient.segment(itemId) + "/sharelink", null, null);
+    }
+
     /** Rename item. [PUT /api/StorageAccount/items/rename] */
     public JsonNode renameItem(Object body) {
         return c.send("PUT", "/api/StorageAccount/items/rename", body, null);
+    }
+
+    /** Request quota increase. [POST /api/StorageAccount/{id}/quota-requests] */
+    public JsonNode requestQuotaIncrease(String id, Object body) {
+        return c.send("POST", "/api/StorageAccount/" + HiokClient.segment(id) + "/quota-requests", body, null);
     }
 
     /** Restore backup. [POST /api/StorageAccount/{id}/backups/{backupId}/restore] */
@@ -362,11 +382,6 @@ public final class StorageAccountApi {
     /** Share item. [POST /api/StorageAccount/items/share] */
     public JsonNode shareItem(Object body) {
         return c.send("POST", "/api/StorageAccount/items/share", body, null);
-    }
-
-    /** Update networking. [PUT /api/StorageAccount/{id}/networking] */
-    public JsonNode updateNetworking(String id, Object body) {
-        return c.send("PUT", "/api/StorageAccount/" + HiokClient.segment(id) + "/networking", body, null);
     }
 
     /** Update storage account. [PUT /api/StorageAccount/{id}] */

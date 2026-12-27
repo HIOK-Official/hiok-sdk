@@ -25,4 +25,9 @@ public final class ResourceGroupsApi {
     public JsonNode listResourceGroups() {
         return c.send("GET", "/api/resourcegroups", null, null);
     }
+
+    /** Move into resource group. [POST /api/resourcegroups/{id}/resources] */
+    public JsonNode moveIntoResourceGroup(String id, Object body) {
+        return c.send("POST", "/api/resourcegroups/" + HiokClient.segment(id) + "/resources", body, null);
+    }
 }

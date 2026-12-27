@@ -130,6 +130,11 @@ export class AccountApi {
 export class AdminApi {
   constructor(private readonly c: HiokTransport) {}
 
+  /** End sign in wait. `[POST /api/Admin/sign-in-wait/end]` */
+  endSignInWait(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Admin/sign-in-wait/end`, body, undefined);
+  }
+
   /** Grant. `[POST /api/Admin/access]` */
   grant(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/Admin/access`, body, undefined);
@@ -148,6 +153,61 @@ export class AdminApi {
   /** Revoke. `[DELETE /api/Admin/access/{id}]` */
   revoke(id: string): Promise<any> {
     return this.c.call('DELETE', `/api/Admin/access/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Second step off. `[POST /api/Admin/second-step/off]` */
+  secondStepOff(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Admin/second-step/off`, body, undefined);
+  }
+
+  /** Sign in wait. `[GET /api/Admin/sign-in-wait]` */
+  signInWait(query: { "email"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/Admin/sign-in-wait`, undefined, query);
+  }
+}
+
+/** AdminAnalytics operations. */
+export class AdminAnalyticsApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Audience. `[GET /api/admin/analytics/audience]` */
+  audience(query: { "days"?: unknown; "region"?: unknown; "country"?: unknown; "product"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/audience`, undefined, query);
+  }
+
+  /** Consent. `[GET /api/admin/analytics/consent]` */
+  consent(query: { "days"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/consent`, undefined, query);
+  }
+
+  /** Heatmap. `[GET /api/admin/analytics/heatmap]` */
+  heatmap(query: { "path"?: unknown; "days"?: unknown; "device"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/heatmap`, undefined, query);
+  }
+
+  /** Overview. `[GET /api/admin/analytics/overview]` */
+  overview(query: { "days"?: unknown; "region"?: unknown; "country"?: unknown; "product"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/overview`, undefined, query);
+  }
+
+  /** People. `[GET /api/admin/analytics/people]` */
+  people(query: { "days"?: unknown; "q"?: unknown; "region"?: unknown; "country"?: unknown; "product"?: unknown; "anonymous"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/people`, undefined, query);
+  }
+
+  /** Replay. `[GET /api/admin/analytics/sessions/{sessionId}/replay]` */
+  replay(sessionId: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/sessions/${this.c.segment(sessionId)}/replay`, undefined, undefined);
+  }
+
+  /** Searches. `[GET /api/admin/analytics/searches]` */
+  searches(query: { "days"?: unknown; "region"?: unknown; "country"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/searches`, undefined, query);
+  }
+
+  /** Timeline. `[GET /api/admin/analytics/timeline]` */
+  timeline(query: { "email"?: unknown; "visitor"?: unknown; "days"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/analytics/timeline`, undefined, query);
   }
 }
 
@@ -204,6 +264,11 @@ export class AdminDnsApi {
 /** AdminInfrastructure operations. */
 export class AdminInfrastructureApi {
   constructor(private readonly c: HiokTransport) {}
+
+  /** Backups. `[GET /api/admin/infrastructure/backups]` */
+  backups(query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/infrastructure/backups`, undefined, query);
+  }
 
   /** Bridges. `[GET /api/admin/infrastructure/bridges]` */
   bridges(query: { "region"?: unknown } = {}): Promise<any> {
@@ -275,6 +340,16 @@ export class AdminInfrastructureApi {
     return this.c.call('GET', `/api/admin/infrastructure/networks`, undefined, query);
   }
 
+  /** Start backup. `[POST /api/admin/infrastructure/backups]` */
+  startBackup(body?: unknown, query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/admin/infrastructure/backups`, body, query);
+  }
+
+  /** Storage. `[GET /api/admin/infrastructure/storage]` */
+  storage(query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/infrastructure/storage`, undefined, query);
+  }
+
   /** Virtual machines. `[GET /api/admin/infrastructure/vms]` */
   virtualMachines(query: { "region"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/admin/infrastructure/vms`, undefined, query);
@@ -283,6 +358,176 @@ export class AdminInfrastructureApi {
   /** Volumes. `[GET /api/admin/infrastructure/volumes]` */
   volumes(query: { "region"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/admin/infrastructure/volumes`, undefined, query);
+  }
+}
+
+/** AdminLicensing operations. */
+export class AdminLicensingApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Enquiries. `[GET /api/admin/licensing/enquiries]` */
+  enquiries(query: { "status"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/licensing/enquiries`, undefined, query);
+  }
+
+  /** Issue. `[POST /api/admin/licensing/licences]` */
+  issue(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/licensing/licences`, body, undefined);
+  }
+
+  /** Key. `[GET /api/admin/licensing/licences/{id}/key]` */
+  key(id: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/licensing/licences/${this.c.segment(id)}/key`, undefined, undefined);
+  }
+
+  /** Licences. `[GET /api/admin/licensing/licences]` */
+  licences(): Promise<any> {
+    return this.c.call('GET', `/api/admin/licensing/licences`, undefined, undefined);
+  }
+
+  /** Revoke. `[POST /api/admin/licensing/licences/{id}/revoke]` */
+  revoke(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/licensing/licences/${this.c.segment(id)}/revoke`, body, undefined);
+  }
+
+  /** Update enquiry. `[PUT /api/admin/licensing/enquiries/{id}]` */
+  updateEnquiry(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/admin/licensing/enquiries/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Verify. `[POST /api/admin/licensing/verify]` */
+  verify(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/licensing/verify`, body, undefined);
+  }
+}
+
+/** AdminMachines operations. */
+export class AdminMachinesApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Close month. `[POST /api/admin/machines/payouts/close-month]` */
+  closeMonth(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/machines/payouts/close-month`, body, undefined);
+  }
+
+  /** List. `[GET /api/admin/machines]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/admin/machines`, undefined, undefined);
+  }
+
+  /** Paid. `[POST /api/admin/machines/payouts/{id}/paid]` */
+  paid(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/machines/payouts/${this.c.segment(id)}/paid`, body, undefined);
+  }
+
+  /** Review. `[POST /api/admin/machines/{id}/review]` */
+  review(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/machines/${this.c.segment(id)}/review`, body, undefined);
+  }
+
+  /** Terms. `[PUT /api/admin/machines/{id}/terms]` */
+  terms(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/admin/machines/${this.c.segment(id)}/terms`, body, undefined);
+  }
+}
+
+/** AdminMail operations. */
+export class AdminMailApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Accounts. `[GET /api/admin/mail/accounts]` */
+  accounts(): Promise<any> {
+    return this.c.call('GET', `/api/admin/mail/accounts`, undefined, undefined);
+  }
+
+  /** Attachment. `[GET /api/admin/mail/accounts/{accountId}/messages/{id}/attachments/{attachmentId}]` */
+  attachment(accountId: string, id: string, attachmentId: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/mail/accounts/${this.c.segment(accountId)}/messages/${this.c.segment(id)}/attachments/${this.c.segment(attachmentId)}`, undefined, undefined);
+  }
+
+  /** Message. `[GET /api/admin/mail/accounts/{accountId}/messages/{id}]` */
+  message(accountId: string, id: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/mail/accounts/${this.c.segment(accountId)}/messages/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Messages. `[GET /api/admin/mail/accounts/{accountId}/messages]` */
+  messages(accountId: string, query: { "folderId"?: unknown; "q"?: unknown; "page"?: unknown; "pageSize"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/mail/accounts/${this.c.segment(accountId)}/messages`, undefined, query);
+  }
+}
+
+/** AdminPayments operations. */
+export class AdminPaymentsApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Approve. `[POST /api/admin/payments/upi/{id}/approve]` */
+  approve(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/payments/upi/${this.c.segment(id)}/approve`, body, undefined);
+  }
+
+  /** List. `[GET /api/admin/payments/upi]` */
+  list(query: { "status"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/payments/upi`, undefined, query);
+  }
+
+  /** Reject. `[POST /api/admin/payments/upi/{id}/reject]` */
+  reject(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/payments/upi/${this.c.segment(id)}/reject`, body, undefined);
+  }
+
+  /** Unmatched alerts. `[GET /api/admin/payments/upi/alerts]` */
+  unmatchedAlerts(): Promise<any> {
+    return this.c.call('GET', `/api/admin/payments/upi/alerts`, undefined, undefined);
+  }
+}
+
+/** AdminVerification operations. */
+export class AdminVerificationApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Approve. `[POST /api/admin/verification/{id}/approve]` */
+  approve(id: string): Promise<any> {
+    return this.c.call('POST', `/api/admin/verification/${this.c.segment(id)}/approve`, undefined, undefined);
+  }
+
+  /** Document. `[GET /api/admin/verification/{id}/documents/{documentId}]` */
+  document(id: string, documentId: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/verification/${this.c.segment(id)}/documents/${this.c.segment(documentId)}`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/admin/verification]` */
+  list(query: { "status"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/verification`, undefined, query);
+  }
+
+  /** Reject. `[POST /api/admin/verification/{id}/reject]` */
+  reject(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/verification/${this.c.segment(id)}/reject`, body, undefined);
+  }
+}
+
+/** AdminVpn operations. */
+export class AdminVpnApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Block. `[POST /api/admin/vpn/block]` */
+  block(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/vpn/block`, body, undefined);
+  }
+
+  /** Grant. `[POST /api/admin/vpn/grant]` */
+  grant(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/vpn/grant`, body, undefined);
+  }
+
+  /** Look up. `[POST /api/admin/vpn/look-up]` */
+  lookUp(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/vpn/look-up`, body, undefined);
+  }
+
+  /** Overview. `[GET /api/admin/vpn]` */
+  overview(): Promise<any> {
+    return this.c.call('GET', `/api/admin/vpn`, undefined, undefined);
   }
 }
 
@@ -323,6 +568,526 @@ export class AdvisorApi {
   /** Update task. `[PATCH /api/advisor/tasks/{id}]` */
   updateTask(id: string, body?: unknown): Promise<any> {
     return this.c.call('PATCH', `/api/advisor/tasks/${this.c.segment(id)}`, body, undefined);
+  }
+}
+
+/** AiConsole operations. */
+export class AiConsoleApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Add connection. `[POST /api/ai/connections]` */
+  addConnection(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/connections`, body, query);
+  }
+
+  /** Add guardrail. `[POST /api/ai/guardrails]` */
+  addGuardrail(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/guardrails`, body, query);
+  }
+
+  /** Catalog. `[GET /api/ai/catalog]` */
+  catalog(): Promise<any> {
+    return this.c.call('GET', `/api/ai/catalog`, undefined, undefined);
+  }
+
+  /** Connections. `[GET /api/ai/connections]` */
+  connections(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/connections`, undefined, query);
+  }
+
+  /** Create key. `[POST /api/ai/keys]` */
+  createKey(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/keys`, body, query);
+  }
+
+  /** Delete connection. `[DELETE /api/ai/connections/{id}]` */
+  deleteConnection(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/connections/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete guardrail. `[DELETE /api/ai/guardrails/{id}]` */
+  deleteGuardrail(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/guardrails/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Get settings. `[GET /api/ai/settings]` */
+  getSettings(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/settings`, undefined, query);
+  }
+
+  /** Guardrails. `[GET /api/ai/guardrails]` */
+  guardrails(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/guardrails`, undefined, query);
+  }
+
+  /** Hf files. `[GET /api/ai/hf/files]` */
+  hfFiles(query: { "repo"?: unknown; "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/hf/files`, undefined, query);
+  }
+
+  /** Hf search. `[GET /api/ai/hf/search]` */
+  hfSearch(query: { "q"?: unknown; "kind"?: unknown; "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/hf/search`, undefined, query);
+  }
+
+  /** Keys. `[GET /api/ai/keys]` */
+  keys(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/keys`, undefined, query);
+  }
+
+  /** Models. `[GET /api/ai/models]` */
+  models(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/models`, undefined, query);
+  }
+
+  /** Overview. `[GET /api/ai/overview]` */
+  overview(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/overview`, undefined, query);
+  }
+
+  /** Playground. `[POST /api/ai/playground/chat]` */
+  playground(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/playground/chat`, undefined, query);
+  }
+
+  /** Playground embeddings. `[POST /api/ai/playground/embeddings]` */
+  playgroundEmbeddings(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/playground/embeddings`, body, query);
+  }
+
+  /** Providers. `[GET /api/ai/providers]` */
+  providers(): Promise<any> {
+    return this.c.call('GET', `/api/ai/providers`, undefined, undefined);
+  }
+
+  /** Put settings. `[PUT /api/ai/settings]` */
+  putSettings(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/settings`, body, query);
+  }
+
+  /** Requests. `[GET /api/ai/requests]` */
+  requests(query: { "suiteId"?: unknown; "page"?: unknown; "status"?: unknown; "model"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/requests`, undefined, query);
+  }
+
+  /** Revoke key. `[DELETE /api/ai/keys/{id}]` */
+  revokeKey(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/keys/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Score. `[POST /api/ai/traces/{id}/scores]` */
+  score(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/traces/${this.c.segment(id)}/scores`, body, query);
+  }
+
+  /** Subscriptions. `[GET /api/ai/subscriptions]` */
+  subscriptions(): Promise<any> {
+    return this.c.call('GET', `/api/ai/subscriptions`, undefined, undefined);
+  }
+
+  /** Test connection. `[POST /api/ai/connections/{id}/test]` */
+  testConnection(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/connections/${this.c.segment(id)}/test`, undefined, query);
+  }
+
+  /** Test guardrail. `[POST /api/ai/guardrails/test]` */
+  testGuardrail(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/guardrails/test`, body, query);
+  }
+
+  /** Trace. `[GET /api/ai/traces/{id}]` */
+  trace(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/traces/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Traces. `[GET /api/ai/traces]` */
+  traces(query: { "suiteId"?: unknown; "q"?: unknown; "source"?: unknown; "status"?: unknown; "session"?: unknown; "page"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/traces`, undefined, query);
+  }
+
+  /** Update connection. `[PUT /api/ai/connections/{id}]` */
+  updateConnection(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/connections/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Update guardrail. `[PUT /api/ai/guardrails/{id}]` */
+  updateGuardrail(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/guardrails/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Update key. `[PUT /api/ai/keys/{id}]` */
+  updateKey(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/keys/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Usage. `[GET /api/ai/usage]` */
+  usage(query: { "suiteId"?: unknown; "days"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/usage`, undefined, query);
+  }
+}
+
+/** AiOpenAi operations. */
+export class AiOpenAiApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Agent run. `[GET /api/ai/v1/agents/runs/{id}]` */
+  agentRun(id: string): Promise<any> {
+    return this.c.call('GET', `/api/ai/v1/agents/runs/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Chat. `[POST /api/ai/v1/chat/completions]` */
+  chat(): Promise<any> {
+    return this.c.call('POST', `/api/ai/v1/chat/completions`, undefined, undefined);
+  }
+
+  /** Embeddings. `[POST /api/ai/v1/embeddings]` */
+  embeddings(): Promise<any> {
+    return this.c.call('POST', `/api/ai/v1/embeddings`, undefined, undefined);
+  }
+
+  /** Models. `[GET /api/ai/v1/models]` */
+  models(): Promise<any> {
+    return this.c.call('GET', `/api/ai/v1/models`, undefined, undefined);
+  }
+
+  /** Run agent. `[POST /api/ai/v1/agents/{name}/runs]` */
+  runAgent(name: string): Promise<any> {
+    return this.c.call('POST', `/api/ai/v1/agents/${this.c.segment(name)}/runs`, undefined, undefined);
+  }
+
+  /** Run workflow. `[POST /api/ai/v1/workflows/{name}/runs]` */
+  runWorkflow(name: string): Promise<any> {
+    return this.c.call('POST', `/api/ai/v1/workflows/${this.c.segment(name)}/runs`, undefined, undefined);
+  }
+}
+
+/** AiPublic operations. */
+export class AiPublicApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** App auth. `[GET /api/ai/apps/auth]` */
+  appAuth(): Promise<any> {
+    return this.c.call('GET', `/api/ai/apps/auth`, undefined, undefined);
+  }
+
+  /** App launch. `[GET /api/ai/apps/launch]` */
+  appLaunch(query: { "t"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/apps/launch`, undefined, query);
+  }
+
+  /** Job report. `[POST /api/ai/jobs/{id}/report]` */
+  jobReport(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/ai/jobs/${this.c.segment(id)}/report`, body, undefined);
+  }
+
+  /** Langfuse health. `[GET /api/ai/langfuse/api/public/health]` */
+  langfuseHealth(): Promise<any> {
+    return this.c.call('GET', `/api/ai/langfuse/api/public/health`, undefined, undefined);
+  }
+
+  /** Langfuse ingest. `[POST /api/ai/langfuse/api/public/ingestion]` */
+  langfuseIngest(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/ai/langfuse/api/public/ingestion`, body, undefined);
+  }
+
+  /** Langfuse projects. `[GET /api/ai/langfuse/api/public/projects]` */
+  langfuseProjects(): Promise<any> {
+    return this.c.call('GET', `/api/ai/langfuse/api/public/projects`, undefined, undefined);
+  }
+
+  /** Mcp. `[POST /api/ai/mcp]` */
+  mcp(): Promise<any> {
+    return this.c.call('POST', `/api/ai/mcp`, undefined, undefined);
+  }
+
+  /** Mcp get. `[GET /api/ai/mcp]` */
+  mcpGet(): Promise<any> {
+    return this.c.call('GET', `/api/ai/mcp`, undefined, undefined);
+  }
+
+  /** Otlp. `[POST /api/ai/otel/v1/traces]` */
+  otlp(): Promise<any> {
+    return this.c.call('POST', `/api/ai/otel/v1/traces`, undefined, undefined);
+  }
+
+  /** Otlp post. `[POST /api/ai/langfuse/api/public/otel/v1/traces]` */
+  otlpPost(): Promise<any> {
+    return this.c.call('POST', `/api/ai/langfuse/api/public/otel/v1/traces`, undefined, undefined);
+  }
+}
+
+/** AiSuites operations. */
+export class AiSuitesApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** By app. `[GET /api/ai/suites/by-app]` */
+  byApp(query: { "host"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/suites/by-app`, undefined, query);
+  }
+
+  /** Create. `[POST /api/ai/suites]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/ai/suites`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/ai/suites/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/suites/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Get. `[GET /api/ai/suites/{id}]` */
+  get(id: string): Promise<any> {
+    return this.c.call('GET', `/api/ai/suites/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/ai/suites]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/ai/suites`, undefined, undefined);
+  }
+
+  /** Update. `[PUT /api/ai/suites/{id}]` */
+  update(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/ai/suites/${this.c.segment(id)}`, body, undefined);
+  }
+}
+
+/** AiWorkspace operations. */
+export class AiWorkspaceApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Add mcp. `[POST /api/ai/mcp-servers]` */
+  addMcp(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/mcp-servers`, body, query);
+  }
+
+  /** Agent run. `[GET /api/ai/agent-runs/{id}]` */
+  agentRun(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/agent-runs/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Agent runs. `[GET /api/ai/agents/{id}/runs]` */
+  agentRuns(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/agents/${this.c.segment(id)}/runs`, undefined, query);
+  }
+
+  /** Agents. `[GET /api/ai/agents]` */
+  agents(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/agents`, undefined, query);
+  }
+
+  /** App logs. `[GET /api/ai/apps/{id}/logs]` */
+  appLogs(id: string, query: { "suiteId"?: unknown; "tail"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/apps/${this.c.segment(id)}/logs`, undefined, query);
+  }
+
+  /** Apps. `[GET /api/ai/apps]` */
+  apps(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/apps`, undefined, query);
+  }
+
+  /** Cancel agent run. `[POST /api/ai/agent-runs/{id}/cancel]` */
+  cancelAgentRun(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/agent-runs/${this.c.segment(id)}/cancel`, undefined, query);
+  }
+
+  /** Cancel job. `[POST /api/ai/jobs/{id}/cancel]` */
+  cancelJob(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/jobs/${this.c.segment(id)}/cancel`, undefined, query);
+  }
+
+  /** Create agent. `[POST /api/ai/agents]` */
+  createAgent(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/agents`, body, query);
+  }
+
+  /** Create deployment. `[POST /api/ai/deployments]` */
+  createDeployment(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/deployments`, body, query);
+  }
+
+  /** Create workflow. `[POST /api/ai/workflows]` */
+  createWorkflow(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/workflows`, body, query);
+  }
+
+  /** Dataset. `[GET /api/ai/datasets/{id}]` */
+  dataset(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/datasets/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Datasets. `[GET /api/ai/datasets]` */
+  datasets(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/datasets`, undefined, query);
+  }
+
+  /** Delete agent. `[DELETE /api/ai/agents/{id}]` */
+  deleteAgent(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/agents/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete app. `[DELETE /api/ai/apps/{id}]` */
+  deleteApp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/apps/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete dataset. `[DELETE /api/ai/datasets/{id}]` */
+  deleteDataset(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/datasets/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete deployment. `[DELETE /api/ai/deployments/{id}]` */
+  deleteDeployment(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/deployments/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete eval. `[DELETE /api/ai/evals/{id}]` */
+  deleteEval(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/evals/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete mcp. `[DELETE /api/ai/mcp-servers/{id}]` */
+  deleteMcp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/mcp-servers/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete workflow. `[DELETE /api/ai/workflows/{id}]` */
+  deleteWorkflow(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/ai/workflows/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Deployment logs. `[GET /api/ai/deployments/{id}/logs]` */
+  deploymentLogs(id: string, query: { "suiteId"?: unknown; "replica"?: unknown; "tail"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/deployments/${this.c.segment(id)}/logs`, undefined, query);
+  }
+
+  /** Deployments. `[GET /api/ai/deployments]` */
+  deployments(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/deployments`, undefined, query);
+  }
+
+  /** Eval. `[GET /api/ai/evals/{id}]` */
+  eval(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/evals/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Evals. `[GET /api/ai/evals]` */
+  evals(query: { "suiteId"?: unknown; "kind"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/evals`, undefined, query);
+  }
+
+  /** Import hf. `[POST /api/ai/datasets/import-hf]` */
+  importHf(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/datasets/import-hf`, body, query);
+  }
+
+  /** Job. `[GET /api/ai/jobs/{id}]` */
+  job(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/jobs/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Job file. `[GET /api/ai/jobs/{id}/files]` */
+  jobFile(id: string, query: { "path"?: unknown; "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/jobs/${this.c.segment(id)}/files`, undefined, query);
+  }
+
+  /** Jobs. `[GET /api/ai/jobs]` */
+  jobs(query: { "suiteId"?: unknown; "kind"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/jobs`, undefined, query);
+  }
+
+  /** Launch app. `[POST /api/ai/apps]` */
+  launchApp(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/apps`, body, query);
+  }
+
+  /** Mcp servers. `[GET /api/ai/mcp-servers]` */
+  mcpServers(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/mcp-servers`, undefined, query);
+  }
+
+  /** Open app. `[POST /api/ai/apps/{id}/open]` */
+  openApp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/apps/${this.c.segment(id)}/open`, undefined, query);
+  }
+
+  /** Refresh mcp. `[POST /api/ai/mcp-servers/{id}/refresh]` */
+  refreshMcp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/mcp-servers/${this.c.segment(id)}/refresh`, undefined, query);
+  }
+
+  /** Run agent. `[POST /api/ai/agents/{id}/runs]` */
+  runAgent(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/agents/${this.c.segment(id)}/runs`, body, query);
+  }
+
+  /** Run workflow. `[POST /api/ai/workflows/{id}/runs]` */
+  runWorkflow(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/workflows/${this.c.segment(id)}/runs`, body, query);
+  }
+
+  /** Start app. `[POST /api/ai/apps/{id}/start]` */
+  startApp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/apps/${this.c.segment(id)}/start`, undefined, query);
+  }
+
+  /** Start deployment. `[POST /api/ai/deployments/{id}/start]` */
+  startDeployment(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/deployments/${this.c.segment(id)}/start`, undefined, query);
+  }
+
+  /** Start eval. `[POST /api/ai/evals]` */
+  startEval(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/evals`, body, query);
+  }
+
+  /** Start job. `[POST /api/ai/jobs]` */
+  startJob(body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/jobs`, body, query);
+  }
+
+  /** Stop app. `[POST /api/ai/apps/{id}/stop]` */
+  stopApp(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/apps/${this.c.segment(id)}/stop`, undefined, query);
+  }
+
+  /** Stop deployment. `[POST /api/ai/deployments/{id}/stop]` */
+  stopDeployment(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/ai/deployments/${this.c.segment(id)}/stop`, undefined, query);
+  }
+
+  /** Update agent. `[PUT /api/ai/agents/{id}]` */
+  updateAgent(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/agents/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Update deployment. `[PUT /api/ai/deployments/{id}]` */
+  updateDeployment(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/deployments/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Update workflow. `[PUT /api/ai/workflows/{id}]` */
+  updateWorkflow(id: string, body?: unknown, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/ai/workflows/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Upload dataset. `[POST /api/ai/datasets]` */
+  uploadDataset(form: Record<string, string> = {}, files: Record<string, FilePart> = {}, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.callMultipart('POST', `/api/ai/datasets`, form, files, query);
+  }
+
+  /** Workflow run. `[GET /api/ai/workflow-runs/{id}]` */
+  workflowRun(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/workflow-runs/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Workflow runs. `[GET /api/ai/workflows/{id}/runs]` */
+  workflowRuns(id: string, query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/workflows/${this.c.segment(id)}/runs`, undefined, query);
+  }
+
+  /** Workflows. `[GET /api/ai/workflows]` */
+  workflows(query: { "suiteId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ai/workflows`, undefined, query);
   }
 }
 
@@ -520,9 +1285,19 @@ export class AssistantApi {
     return this.c.call('POST', `/api/assistant/ask`, body, undefined);
   }
 
+  /** Context. `[GET /api/assistant/context]` */
+  context(query: { "part"?: unknown; "focus"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/assistant/context`, undefined, query);
+  }
+
   /** Findings. `[GET /api/assistant/findings]` */
   findings(): Promise<any> {
     return this.c.call('GET', `/api/assistant/findings`, undefined, undefined);
+  }
+
+  /** Form. `[POST /api/assistant/form]` */
+  form(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/assistant/form`, body, undefined);
   }
 
   /** Stream. `[POST /api/assistant/stream]` */
@@ -563,6 +1338,11 @@ export class BastionApi {
   /** List sessions. `[GET /api/Bastion/{id}/sessions]` */
   listSessions(id: string, query: { "limit"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/Bastion/${this.c.segment(id)}/sessions`, undefined, query);
+  }
+
+  /** List targets. `[GET /api/Bastion/{id}/targets]` */
+  listTargets(id: string): Promise<any> {
+    return this.c.call('GET', `/api/Bastion/${this.c.segment(id)}/targets`, undefined, undefined);
   }
 
   /** Refresh. `[POST /api/Bastion/{id}/refresh]` */
@@ -645,9 +1425,19 @@ export class CacheApi {
     return this.c.call('POST', `/api/Cache/${this.c.segment(id)}/keys/rotate`, undefined, undefined);
   }
 
+  /** Start. `[POST /api/Cache/{id}/start]` */
+  start(id: string): Promise<any> {
+    return this.c.call('POST', `/api/Cache/${this.c.segment(id)}/start`, undefined, undefined);
+  }
+
   /** Stats. `[GET /api/Cache/{id}/stats]` */
   stats(id: string, query: { "region"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/Cache/${this.c.segment(id)}/stats`, undefined, query);
+  }
+
+  /** Stop. `[POST /api/Cache/{id}/stop]` */
+  stop(id: string): Promise<any> {
+    return this.c.call('POST', `/api/Cache/${this.c.segment(id)}/stop`, undefined, undefined);
   }
 }
 
@@ -720,6 +1510,11 @@ export class CloudSubscriptionApi {
     return this.c.call('DELETE', `/api/cloudsubscription/${this.c.segment(id)}`, undefined, undefined);
   }
 
+  /** Invoices. `[GET /api/cloudsubscription/{id}/invoices]` */
+  invoices(id: string): Promise<any> {
+    return this.c.call('GET', `/api/cloudsubscription/${this.c.segment(id)}/invoices`, undefined, undefined);
+  }
+
   /** List. `[GET /api/cloudsubscription]` */
   list(): Promise<any> {
     return this.c.call('GET', `/api/cloudsubscription`, undefined, undefined);
@@ -728,6 +1523,16 @@ export class CloudSubscriptionApi {
   /** Payment methods. `[GET /api/cloudsubscription/payment-methods]` */
   paymentMethods(): Promise<any> {
     return this.c.call('GET', `/api/cloudsubscription/payment-methods`, undefined, undefined);
+  }
+
+  /** Set payment method. `[PUT /api/cloudsubscription/{id}/payment-method]` */
+  setPaymentMethod(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/cloudsubscription/${this.c.segment(id)}/payment-method`, body, undefined);
+  }
+
+  /** Set spending limit. `[PUT /api/cloudsubscription/{id}/spending-limit]` */
+  setSpendingLimit(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/cloudsubscription/${this.c.segment(id)}/spending-limit`, body, undefined);
   }
 }
 
@@ -760,6 +1565,11 @@ export class CommunicationApi {
     return this.c.call('POST', `/api/Communication/services/${this.c.segment(id)}/connectors`, body, undefined);
   }
 
+  /** Create push app. `[POST /api/Communication/services/{id}/push-apps]` */
+  createPushApp(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Communication/services/${this.c.segment(id)}/push-apps`, body, undefined);
+  }
+
   /** Create service. `[POST /api/Communication/services]` */
   createService(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/Communication/services`, body, undefined);
@@ -778,6 +1588,16 @@ export class CommunicationApi {
   /** Delete message. `[DELETE /api/Communication/services/{id}/emails/{messageId}]` */
   deleteMessage(id: string, messageId: string): Promise<any> {
     return this.c.call('DELETE', `/api/Communication/services/${this.c.segment(id)}/emails/${this.c.segment(messageId)}`, undefined, undefined);
+  }
+
+  /** Delete push app. `[DELETE /api/Communication/services/{id}/push-apps/{appId}]` */
+  deletePushApp(id: string, appId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}`, undefined, undefined);
+  }
+
+  /** Delete push device. `[DELETE /api/Communication/services/{id}/push-apps/{appId}/devices/{deviceId}]` */
+  deletePushDevice(id: string, appId: string, deviceId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}/devices/${this.c.segment(deviceId)}`, undefined, undefined);
   }
 
   /** Delete sender. `[DELETE /api/Communication/services/{id}/domains/{domainId}/senders/{senderId}]` */
@@ -815,14 +1635,39 @@ export class CommunicationApi {
     return this.c.call('GET', `/api/Communication/services/${this.c.segment(id)}/emails`, undefined, query);
   }
 
+  /** List push apps. `[GET /api/Communication/services/{id}/push-apps]` */
+  listPushApps(id: string): Promise<any> {
+    return this.c.call('GET', `/api/Communication/services/${this.c.segment(id)}/push-apps`, undefined, undefined);
+  }
+
+  /** List push devices. `[GET /api/Communication/services/{id}/push-apps/{appId}/devices]` */
+  listPushDevices(id: string, appId: string, query: { "limit"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}/devices`, undefined, query);
+  }
+
+  /** List push sends. `[GET /api/Communication/services/{id}/push-apps/{appId}/sends]` */
+  listPushSends(id: string, appId: string, query: { "limit"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}/sends`, undefined, query);
+  }
+
   /** List services. `[GET /api/Communication/services]` */
   listServices(): Promise<any> {
     return this.c.call('GET', `/api/Communication/services`, undefined, undefined);
   }
 
+  /** Register push device. `[POST /api/Communication/services/{id}/push-apps/{appId}/devices]` */
+  registerPushDevice(id: string, appId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}/devices`, body, undefined);
+  }
+
   /** Send email. `[POST /api/Communication/services/{id}/emails]` */
   sendEmail(id: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/Communication/services/${this.c.segment(id)}/emails`, body, undefined);
+  }
+
+  /** Send push. `[POST /api/Communication/services/{id}/push-apps/{appId}/send]` */
+  sendPush(id: string, appId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Communication/services/${this.c.segment(id)}/push-apps/${this.c.segment(appId)}/send`, body, undefined);
   }
 
   /** Verify domain. `[POST /api/Communication/services/{id}/domains/{domainId}/verify]` */
@@ -893,6 +1738,11 @@ export class ContainerAppApi {
   /** List revisions. `[GET /api/ContainerApp/{id}/revisions]` */
   listRevisions(id: string): Promise<any> {
     return this.c.call('GET', `/api/ContainerApp/${this.c.segment(id)}/revisions`, undefined, undefined);
+  }
+
+  /** Logs. `[GET /api/ContainerApp/{id}/logs]` */
+  logs(id: string, query: { "replica"?: unknown; "tail"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/ContainerApp/${this.c.segment(id)}/logs`, undefined, query);
   }
 
   /** Rollback. `[POST /api/ContainerApp/{id}/revisions/{revisionName}/rollback]` */
@@ -1226,7 +2076,7 @@ export class CostTrackingApi {
   }
 
   /** Overview. `[GET /api/CostTracking/overview]` */
-  overview(query: { "region"?: unknown; "subscriptionId"?: unknown; "from"?: unknown; "to"?: unknown; "resourceName"?: unknown } = {}): Promise<any> {
+  overview(query: { "region"?: unknown; "subscriptionId"?: unknown; "from"?: unknown; "to"?: unknown; "resourceName"?: unknown; "resourceType"?: unknown; "resourceId"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/CostTracking/overview`, undefined, query);
   }
 
@@ -1383,6 +2233,106 @@ export class DpsApi {
   /** Registrations. `[GET /api/dps/enrollments/{id}/registrations]` */
   registrations(id: string): Promise<any> {
     return this.c.call('GET', `/api/dps/enrollments/${this.c.segment(id)}/registrations`, undefined, undefined);
+  }
+}
+
+/** Enquiries operations. */
+export class EnquiriesApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Pricing. `[GET /api/enquiries/onprem-pricing]` */
+  pricing(): Promise<any> {
+    return this.c.call('GET', `/api/enquiries/onprem-pricing`, undefined, undefined);
+  }
+
+  /** Public key. `[GET /api/licensing/public-key]` */
+  publicKey(): Promise<any> {
+    return this.c.call('GET', `/api/licensing/public-key`, undefined, undefined);
+  }
+
+  /** Submit. `[POST /api/enquiries]` */
+  submit(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/enquiries`, body, undefined);
+  }
+}
+
+/** Erp operations. */
+export class ErpApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** List. `[GET /api/erp]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/erp`, undefined, undefined);
+  }
+
+  /** Name available. `[GET /api/erp/name-available]` */
+  nameAvailable(query: { "name"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/erp/name-available`, undefined, query);
+  }
+}
+
+/** ExternalMail operations. */
+export class ExternalMailApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Attempts. `[GET /api/workplace/{service}/external-accounts/{connection}/attempts]` */
+  attempts(service: string, connection: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/attempts`, undefined, undefined);
+  }
+
+  /** Capabilities. `[GET /api/workplace/{service}/external-accounts/capabilities]` */
+  capabilities(service: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts/capabilities`, undefined, undefined);
+  }
+
+  /** Complete oauth. `[POST /api/workplace/external-accounts/oauth/complete]` */
+  completeOAuth(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/external-accounts/oauth/complete`, body, undefined);
+  }
+
+  /** Discover. `[POST /api/workplace/{service}/external-accounts/{connection}/discover]` */
+  discover(service: string, connection: string): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/discover`, undefined, undefined);
+  }
+
+  /** Folders. `[GET /api/workplace/{service}/external-accounts/{connection}/folders]` */
+  folders(service: string, connection: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/folders`, undefined, undefined);
+  }
+
+  /** Link. `[POST /api/workplace/{service}/external-accounts]` */
+  link(service: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(service)}/external-accounts`, body, undefined);
+  }
+
+  /** List. `[GET /api/workplace/{service}/external-accounts]` */
+  list(service: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts`, undefined, undefined);
+  }
+
+  /** Map. `[POST /api/workplace/{service}/external-accounts/{connection}/mappings]` */
+  map(service: string, connection: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/mappings`, body, undefined);
+  }
+
+  /** Mappings. `[GET /api/workplace/{service}/external-accounts/{connection}/mappings]` */
+  mappings(service: string, connection: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/mappings`, undefined, undefined);
+  }
+
+  /** Revoke. `[DELETE /api/workplace/{service}/external-accounts/{connection}]` */
+  revoke(service: string, connection: string): Promise<any> {
+    return this.c.call('DELETE', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}`, undefined, undefined);
+  }
+
+  /** Start oauth. `[POST /api/workplace/{service}/external-accounts/oauth/start]` */
+  startOAuth(service: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(service)}/external-accounts/oauth/start`, body, undefined);
+  }
+
+  /** Status. `[GET /api/workplace/{service}/external-accounts/{connection}/status]` */
+  status(service: string, connection: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(service)}/external-accounts/${this.c.segment(connection)}/status`, undefined, undefined);
   }
 }
 
@@ -1730,6 +2680,16 @@ export class HiokUsersApi {
     return this.c.call('POST', `/api/HiokUsers/resetpassword`, body, undefined);
   }
 
+  /** Sign up document. `[GET /api/HiokUsers/signup/{document}]` */
+  signUpDocument(document: string): Promise<any> {
+    return this.c.call('GET', `/api/HiokUsers/signup/${this.c.segment(document)}`, undefined, undefined);
+  }
+
+  /** Sign up form. `[GET /api/HiokUsers/signup]` */
+  signUpForm(): Promise<any> {
+    return this.c.call('GET', `/api/HiokUsers/signup`, undefined, undefined);
+  }
+
   /** Update user by id. `[PUT /api/HiokUsers/hiokuserupdate/{emailId}]` */
   updateUserById(emailId: string, body?: unknown): Promise<any> {
     return this.c.call('PUT', `/api/HiokUsers/hiokuserupdate/${this.c.segment(emailId)}`, body, undefined);
@@ -1758,6 +2718,11 @@ export class HybridApi {
   /** Heartbeat. `[POST /api/hybrid/heartbeat]` */
   heartbeat(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/hybrid/heartbeat`, body, undefined);
+  }
+
+  /** Install. `[POST /api/hybrid/resources/{id}/install]` */
+  install(id: string): Promise<any> {
+    return this.c.call('POST', `/api/hybrid/resources/${this.c.segment(id)}/install`, undefined, undefined);
   }
 
   /** List. `[GET /api/hybrid/resources]` */
@@ -1823,6 +2788,21 @@ export class IdentityApi {
   /** Regenerate. `[POST /api/identity/{id}/regenerate-secret]` */
   regenerate(id: string): Promise<any> {
     return this.c.call('POST', `/api/identity/${this.c.segment(id)}/regenerate-secret`, undefined, undefined);
+  }
+}
+
+/** IdentityVerification operations. */
+export class IdentityVerificationApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /api/billing/identity]` */
+  get(): Promise<any> {
+    return this.c.call('GET', `/api/billing/identity`, undefined, undefined);
+  }
+
+  /** Submit. `[POST /api/billing/identity]` */
+  submit(form: Record<string, string> = {}, files: Record<string, FilePart> = {}): Promise<any> {
+    return this.c.callMultipart('POST', `/api/billing/identity`, form, files, undefined);
   }
 }
 
@@ -1898,6 +2878,26 @@ export class InfrastructureApi {
   /** Set reverse. `[POST /api/Infrastructure/regions/{region}/reverse]` */
   setReverse(region: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/Infrastructure/regions/${this.c.segment(region)}/reverse`, body, undefined);
+  }
+}
+
+/** Installation operations. */
+export class InstallationApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Activate. `[POST /api/installation/licence]` */
+  activate(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/installation/licence`, body, undefined);
+  }
+
+  /** Add account. `[POST /api/installation/accounts]` */
+  addAccount(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/installation/accounts`, body, undefined);
+  }
+
+  /** Get. `[GET /api/installation]` */
+  get(): Promise<any> {
+    return this.c.call('GET', `/api/installation`, undefined, undefined);
   }
 }
 
@@ -2146,13 +3146,23 @@ export class IoTHubProtocolApi {
   }
 
   /** Protocols. `[GET /api/iothub/protocols]` */
-  protocols(): Promise<any> {
-    return this.c.call('GET', `/api/iothub/protocols`, undefined, undefined);
+  protocols(query: { "hubId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/iothub/protocols`, undefined, query);
   }
 
   /** Provision. `[POST /api/iothub/{hubId}/provision]` */
   provision(hubId: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/iothub/${this.c.segment(hubId)}/provision`, body, undefined);
+  }
+}
+
+/** IphoneProfile operations. */
+export class IphoneProfileApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /api/mail/iphone]` */
+  get(query: { "signed"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/mail/iphone`, undefined, query);
   }
 }
 
@@ -2163,6 +3173,16 @@ export class K9sConsoleApi {
   /** Console. `[GET /api/kubernetes/clusters/{id}/console]` */
   console(id: string): Promise<any> {
     return this.c.call('GET', `/api/kubernetes/clusters/${this.c.segment(id)}/console`, undefined, undefined);
+  }
+
+  /** Permission review. `[POST /api/kubernetes/clusters/{id}/console-proxy/{path}]` */
+  permissionReview(id: string, path: string): Promise<any> {
+    return this.c.call('POST', `/api/kubernetes/clusters/${this.c.segment(id)}/console-proxy/${this.c.segment(path, true)}`, undefined, undefined);
+  }
+
+  /** Proxy. `[GET /api/kubernetes/clusters/{id}/console-proxy/{path}]` */
+  proxy(id: string, path: string): Promise<any> {
+    return this.c.call('GET', `/api/kubernetes/clusters/${this.c.segment(id)}/console-proxy/${this.c.segment(path, true)}`, undefined, undefined);
   }
 
   /** Status. `[GET /api/kubernetes/clusters/{id}/console/status]` */
@@ -2339,6 +3359,101 @@ export class KubernetesApi {
   scale(id: string, kind: string, ns: string, name: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/kubernetes/clusters/${this.c.segment(id)}/workloads/${this.c.segment(kind)}/${this.c.segment(ns)}/${this.c.segment(name)}/scale`, body, undefined);
   }
+
+  /** Scale pool. `[PUT /api/kubernetes/clusters/{id}/node-pools/{poolId}]` */
+  scalePool(id: string, poolId: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/kubernetes/clusters/${this.c.segment(id)}/node-pools/${this.c.segment(poolId)}`, body, undefined);
+  }
+}
+
+/** KubernetesManagement operations. */
+export class KubernetesManagementApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Create. `[POST /api/kubernetes/clusters/{id}/manage/{kind}]` */
+  create(id: string, kind: string, body?: unknown, query: { "ns"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/kubernetes/clusters/${this.c.segment(id)}/manage/${this.c.segment(kind)}`, body, query);
+  }
+
+  /** Delete. `[DELETE /api/kubernetes/clusters/{id}/manage/{kind}/{name}]` */
+  delete_(id: string, kind: string, name: string, body?: unknown, query: { "ns"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/kubernetes/clusters/${this.c.segment(id)}/manage/${this.c.segment(kind)}/${this.c.segment(name)}`, body, query);
+  }
+
+  /** Get. `[GET /api/kubernetes/clusters/{id}/manage/{kind}/{name}]` */
+  get(id: string, kind: string, name: string, query: { "ns"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/kubernetes/clusters/${this.c.segment(id)}/manage/${this.c.segment(kind)}/${this.c.segment(name)}`, undefined, query);
+  }
+
+  /** Update. `[PUT /api/kubernetes/clusters/{id}/manage/{kind}/{name}]` */
+  update(id: string, kind: string, name: string, body?: unknown, query: { "ns"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/kubernetes/clusters/${this.c.segment(id)}/manage/${this.c.segment(kind)}/${this.c.segment(name)}`, body, query);
+  }
+}
+
+/** Machines operations. */
+export class MachinesApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Attach. `[POST /api/machines]` */
+  attach(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/machines`, body, undefined);
+  }
+
+  /** Bundle. `[GET /api/machines/bundle]` */
+  bundle(): Promise<any> {
+    return this.c.call('GET', `/api/machines/bundle`, undefined, undefined);
+  }
+
+  /** Detach. `[DELETE /api/machines/{id}]` */
+  detach(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/machines/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Enroll. `[POST /api/machines/enroll]` */
+  enroll(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/machines/enroll`, body, undefined);
+  }
+
+  /** Heartbeat. `[POST /api/machines/agent/heartbeat]` */
+  heartbeat(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/machines/agent/heartbeat`, body, undefined);
+  }
+
+  /** Installer. `[GET /api/machines/installer]` */
+  installer(): Promise<any> {
+    return this.c.call('GET', `/api/machines/installer`, undefined, undefined);
+  }
+
+  /** Jobs. `[GET /api/machines/agent/jobs]` */
+  jobs(query: { "wait"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/machines/agent/jobs`, undefined, query);
+  }
+
+  /** Mine. `[GET /api/machines]` */
+  mine(): Promise<any> {
+    return this.c.call('GET', `/api/machines`, undefined, undefined);
+  }
+
+  /** New install. `[POST /api/machines/{id}/install]` */
+  newInstall(id: string): Promise<any> {
+    return this.c.call('POST', `/api/machines/${this.c.segment(id)}/install`, undefined, undefined);
+  }
+
+  /** Regions. `[GET /api/machines/regions]` */
+  regions(): Promise<any> {
+    return this.c.call('GET', `/api/machines/regions`, undefined, undefined);
+  }
+
+  /** Reply. `[POST /api/machines/agent/replies]` */
+  reply(): Promise<any> {
+    return this.c.call('POST', `/api/machines/agent/replies`, undefined, undefined);
+  }
+
+  /** Set visibility. `[PUT /api/machines/{id}/visibility]` */
+  setVisibility(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/machines/${this.c.segment(id)}/visibility`, body, undefined);
+  }
 }
 
 /** MailAdmin operations. */
@@ -2390,6 +3505,11 @@ export class MailAdminApi {
 export class MarketplaceApi {
   constructor(private readonly c: HiokTransport) {}
 
+  /** Add plan. `[POST /api/Marketplace/admin/offers/{id}/plans]` */
+  addPlan(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/Marketplace/admin/offers/${this.c.segment(id)}/plans`, body, undefined);
+  }
+
   /** Categories. `[GET /api/Marketplace/categories]` */
   categories(): Promise<any> {
     return this.c.call('GET', `/api/Marketplace/categories`, undefined, undefined);
@@ -2405,6 +3525,11 @@ export class MarketplaceApi {
     return this.c.call('DELETE', `/api/Marketplace/deployments/${this.c.segment(id)}`, undefined, undefined);
   }
 
+  /** Delete plan. `[DELETE /api/Marketplace/admin/offers/{id}/plans/{planId}]` */
+  deletePlan(id: string, planId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/Marketplace/admin/offers/${this.c.segment(id)}/plans/${this.c.segment(planId)}`, undefined, undefined);
+  }
+
   /** Deploy. `[POST /api/Marketplace/deploy]` */
   deploy(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/Marketplace/deploy`, body, undefined);
@@ -2415,13 +3540,33 @@ export class MarketplaceApi {
     return this.c.call('GET', `/api/Marketplace/deployments`, undefined, undefined);
   }
 
+  /** Edit offer. `[PUT /api/Marketplace/admin/offers/{id}]` */
+  editOffer(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/Marketplace/admin/offers/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Edit plan. `[PUT /api/Marketplace/admin/offers/{id}/plans/{planId}]` */
+  editPlan(id: string, planId: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/Marketplace/admin/offers/${this.c.segment(id)}/plans/${this.c.segment(planId)}`, body, undefined);
+  }
+
+  /** Edit view. `[GET /api/Marketplace/admin/offers/{id}]` */
+  editView(id: string): Promise<any> {
+    return this.c.call('GET', `/api/Marketplace/admin/offers/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Me. `[GET /api/Marketplace/me]` */
+  me(): Promise<any> {
+    return this.c.call('GET', `/api/Marketplace/me`, undefined, undefined);
+  }
+
   /** Offer. `[GET /api/Marketplace/offers/{slug}]` */
   offer(slug: string): Promise<any> {
     return this.c.call('GET', `/api/Marketplace/offers/${this.c.segment(slug)}`, undefined, undefined);
   }
 
   /** Offers. `[GET /api/Marketplace/offers]` */
-  offers(query: { "search"?: unknown; "category"?: unknown; "source"?: unknown; "delivery"?: unknown; "featured"?: unknown; "take"?: unknown } = {}): Promise<any> {
+  offers(query: { "search"?: unknown; "category"?: unknown; "source"?: unknown; "delivery"?: unknown; "featured"?: unknown; "take"?: unknown; "all"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/Marketplace/offers`, undefined, query);
   }
 
@@ -2435,6 +3580,11 @@ export class MarketplaceApi {
     return this.c.call('POST', `/api/Marketplace/connections`, body, undefined);
   }
 
+  /** Set listing. `[PATCH /api/Marketplace/offers/{id}/listing]` */
+  setListing(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PATCH', `/api/Marketplace/offers/${this.c.segment(id)}/listing`, body, undefined);
+  }
+
   /** Sync. `[POST /api/Marketplace/connections/{id}/sync]` */
   sync(id: string): Promise<any> {
     return this.c.call('POST', `/api/Marketplace/connections/${this.c.segment(id)}/sync`, undefined, undefined);
@@ -2443,6 +3593,96 @@ export class MarketplaceApi {
   /** Unpublish. `[DELETE /api/Marketplace/offers/{id}]` */
   unpublish(id: string): Promise<any> {
     return this.c.call('DELETE', `/api/Marketplace/offers/${this.c.segment(id)}`, undefined, undefined);
+  }
+}
+
+/** Mesh operations. */
+export class MeshApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Add key. `[POST /api/mesh/{id}/keys]` */
+  addKey(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/mesh/${this.c.segment(id)}/keys`, body, undefined);
+  }
+
+  /** Create. `[POST /api/mesh]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/mesh`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/mesh/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/mesh/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Devices. `[GET /api/mesh/{id}/devices]` */
+  devices(id: string): Promise<any> {
+    return this.c.call('GET', `/api/mesh/${this.c.segment(id)}/devices`, undefined, undefined);
+  }
+
+  /** Get. `[GET /api/mesh/{id}]` */
+  get(id: string): Promise<any> {
+    return this.c.call('GET', `/api/mesh/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Keys. `[GET /api/mesh/{id}/keys]` */
+  keys(id: string): Promise<any> {
+    return this.c.call('GET', `/api/mesh/${this.c.segment(id)}/keys`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/mesh]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/mesh`, undefined, undefined);
+  }
+
+  /** Name available. `[GET /api/mesh/name-available]` */
+  nameAvailable(query: { "name"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/mesh/name-available`, undefined, query);
+  }
+
+  /** Networks. `[PUT /api/mesh/{id}/devices/{device}/networks]` */
+  networks(id: string, device: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/mesh/${this.c.segment(id)}/devices/${this.c.segment(device)}/networks`, body, undefined);
+  }
+
+  /** Regions. `[GET /api/mesh/regions]` */
+  regions(): Promise<any> {
+    return this.c.call('GET', `/api/mesh/regions`, undefined, undefined);
+  }
+
+  /** Remove device. `[DELETE /api/mesh/{id}/devices/{device}]` */
+  removeDevice(id: string, device: string): Promise<any> {
+    return this.c.call('DELETE', `/api/mesh/${this.c.segment(id)}/devices/${this.c.segment(device)}`, undefined, undefined);
+  }
+
+  /** Remove key. `[DELETE /api/mesh/{id}/keys/{key}]` */
+  removeKey(id: string, key: string): Promise<any> {
+    return this.c.call('DELETE', `/api/mesh/${this.c.segment(id)}/keys/${this.c.segment(key, true)}`, undefined, undefined);
+  }
+
+  /** Rename. `[PUT /api/mesh/{id}/devices/{device}]` */
+  rename(id: string, device: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/mesh/${this.c.segment(id)}/devices/${this.c.segment(device)}`, body, undefined);
+  }
+
+  /** Save. `[PUT /api/mesh/{id}/settings]` */
+  save(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/mesh/${this.c.segment(id)}/settings`, body, undefined);
+  }
+
+  /** Settings. `[GET /api/mesh/{id}/settings]` */
+  settings(id: string): Promise<any> {
+    return this.c.call('GET', `/api/mesh/${this.c.segment(id)}/settings`, undefined, undefined);
+  }
+
+  /** Start. `[POST /api/mesh/{id}/start]` */
+  start(id: string): Promise<any> {
+    return this.c.call('POST', `/api/mesh/${this.c.segment(id)}/start`, undefined, undefined);
+  }
+
+  /** Stop. `[POST /api/mesh/{id}/stop]` */
+  stop(id: string): Promise<any> {
+    return this.c.call('POST', `/api/mesh/${this.c.segment(id)}/stop`, undefined, undefined);
   }
 }
 
@@ -2550,6 +3790,16 @@ export class MongoApi {
 export class MySqlDatabaseApi {
   constructor(private readonly c: HiokTransport) {}
 
+  /** Back up now. `[POST /api/MySqlDatabase/{id}/backups]` */
+  backUpNow(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/MySqlDatabase/${this.c.segment(id)}/backups`, body, undefined);
+  }
+
+  /** Backups. `[GET /api/MySqlDatabase/{id}/backups]` */
+  backups(id: string): Promise<any> {
+    return this.c.call('GET', `/api/MySqlDatabase/${this.c.segment(id)}/backups`, undefined, undefined);
+  }
+
   /** Columns. `[GET /api/MySqlDatabase/{id}/objects/{schema}/{table}/columns]` */
   columns(id: string, schema: string, table: string, query: { "database"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/MySqlDatabase/${this.c.segment(id)}/objects/${this.c.segment(schema)}/${this.c.segment(table)}/columns`, undefined, query);
@@ -2575,6 +3825,21 @@ export class MySqlDatabaseApi {
     return this.c.call('DELETE', `/api/MySqlDatabase/${this.c.segment(id)}`, undefined, undefined);
   }
 
+  /** Delete backup. `[DELETE /api/MySqlDatabase/{id}/backups/{backupId}]` */
+  deleteBackup(id: string, backupId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/MySqlDatabase/${this.c.segment(id)}/backups/${this.c.segment(backupId)}`, undefined, undefined);
+  }
+
+  /** Deleted servers. `[GET /api/MySqlDatabase/deleted]` */
+  deletedServers(): Promise<any> {
+    return this.c.call('GET', `/api/MySqlDatabase/deleted`, undefined, undefined);
+  }
+
+  /** Forget deleted server. `[DELETE /api/MySqlDatabase/deleted/{id}]` */
+  forgetDeletedServer(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/MySqlDatabase/deleted/${this.c.segment(id)}`, undefined, undefined);
+  }
+
   /** Get. `[GET /api/MySqlDatabase/{id}]` */
   get(id: string): Promise<any> {
     return this.c.call('GET', `/api/MySqlDatabase/${this.c.segment(id)}`, undefined, undefined);
@@ -2598,6 +3863,21 @@ export class MySqlDatabaseApi {
   /** Reset password. `[POST /api/MySqlDatabase/{id}/reset-password]` */
   resetPassword(id: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/MySqlDatabase/${this.c.segment(id)}/reset-password`, body, undefined);
+  }
+
+  /** Set backup policy. `[PUT /api/MySqlDatabase/{id}/backups/policy]` */
+  setBackupPolicy(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/MySqlDatabase/${this.c.segment(id)}/backups/policy`, body, undefined);
+  }
+
+  /** Start. `[POST /api/MySqlDatabase/{id}/start]` */
+  start(id: string): Promise<any> {
+    return this.c.call('POST', `/api/MySqlDatabase/${this.c.segment(id)}/start`, undefined, undefined);
+  }
+
+  /** Stop. `[POST /api/MySqlDatabase/{id}/stop]` */
+  stop(id: string): Promise<any> {
+    return this.c.call('POST', `/api/MySqlDatabase/${this.c.segment(id)}/stop`, undefined, undefined);
   }
 }
 
@@ -2636,6 +3916,101 @@ export class NetworkAccessApi {
   }
 }
 
+/** NetworkInterface operations. */
+export class NetworkInterfaceApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Attach. `[POST /api/network-interfaces/{id}/attach]` */
+  attach(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/network-interfaces/${this.c.segment(id)}/attach`, body, undefined);
+  }
+
+  /** Create. `[POST /api/network-interfaces]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/network-interfaces`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/network-interfaces/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/network-interfaces/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Detach. `[POST /api/network-interfaces/{id}/detach]` */
+  detach(id: string): Promise<any> {
+    return this.c.call('POST', `/api/network-interfaces/${this.c.segment(id)}/detach`, undefined, undefined);
+  }
+
+  /** Get. `[GET /api/network-interfaces/{id}]` */
+  get(id: string): Promise<any> {
+    return this.c.call('GET', `/api/network-interfaces/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/network-interfaces]` */
+  list(query: { "vm"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/network-interfaces`, undefined, query);
+  }
+
+  /** Update. `[PATCH /api/network-interfaces/{id}]` */
+  update(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PATCH', `/api/network-interfaces/${this.c.segment(id)}`, body, undefined);
+  }
+}
+
+/** NetworkPresence operations. */
+export class NetworkPresenceApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /api/network-presence/{resourceType}/{resourceId}]` */
+  get(resourceType: string, resourceId: string): Promise<any> {
+    return this.c.call('GET', `/api/network-presence/${this.c.segment(resourceType)}/${this.c.segment(resourceId)}`, undefined, undefined);
+  }
+
+  /** Pass. `[POST /api/network-presence/passes]` */
+  pass(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/network-presence/passes`, body, undefined);
+  }
+
+  /** Ticket. `[POST /api/network-presence/tickets]` */
+  ticket(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/network-presence/tickets`, body, undefined);
+  }
+}
+
+/** NetworkSecurityGroup operations. */
+export class NetworkSecurityGroupApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Associate. `[PUT /api/network-security-groups/associations/{kind}/{id}]` */
+  associate(kind: string, id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/network-security-groups/associations/${this.c.segment(kind)}/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Create. `[POST /api/network-security-groups]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/network-security-groups`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/network-security-groups/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/network-security-groups/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Get association. `[GET /api/network-security-groups/associations/{kind}/{id}]` */
+  getAssociation(kind: string, id: string): Promise<any> {
+    return this.c.call('GET', `/api/network-security-groups/associations/${this.c.segment(kind)}/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/network-security-groups]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/network-security-groups`, undefined, undefined);
+  }
+
+  /** Rules. `[PUT /api/network-security-groups/{id}/rules]` */
+  rules(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/network-security-groups/${this.c.segment(id)}/rules`, body, undefined);
+  }
+}
+
 /** Notification operations. */
 export class NotificationApi {
   constructor(private readonly c: HiokTransport) {}
@@ -2650,6 +4025,11 @@ export class NotificationApi {
 export class OAuthApi {
   constructor(private readonly c: HiokTransport) {}
 
+  /** Finish sign in. `[POST /api/OAuth/token/second]` */
+  finishSignIn(body?: unknown, query: { "handoff"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/OAuth/token/second`, body, query);
+  }
+
   /** Get client token. `[POST /api/OAuth/token/client]` */
   getClientToken(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/OAuth/token/client`, body, undefined);
@@ -2658,6 +4038,16 @@ export class OAuthApi {
   /** Get token. `[POST /api/OAuth/token]` */
   getToken(body?: unknown, query: { "handoff"?: unknown } = {}): Promise<any> {
     return this.c.call('POST', `/api/OAuth/token`, body, query);
+  }
+
+  /** Issue handoff. `[POST /api/OAuth/handoff]` */
+  issueHandoff(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/OAuth/handoff`, body, undefined);
+  }
+
+  /** Mail second step. `[POST /api/OAuth/token/second/email]` */
+  mailSecondStep(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/OAuth/token/second/email`, body, undefined);
   }
 
   /** Redeem handoff. `[POST /api/OAuth/handoff/redeem]` */
@@ -2673,6 +4063,11 @@ export class OVSApi {
   /** Add port. `[POST /api/OVS/bridges/{bridgeId}/ports]` */
   addPort(bridgeId: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/OVS/bridges/${this.c.segment(bridgeId)}/ports`, body, undefined);
+  }
+
+  /** Bridge flows. `[GET /api/OVS/bridges/{bridgeName}/flows]` */
+  bridgeFlows(bridgeName: string): Promise<any> {
+    return this.c.call('GET', `/api/OVS/bridges/${this.c.segment(bridgeName)}/flows`, undefined, undefined);
   }
 
   /** Create bridge. `[POST /api/OVS/bridges]` */
@@ -2696,8 +4091,8 @@ export class OVSApi {
   }
 
   /** List bridges. `[GET /api/OVS/bridges]` */
-  listBridges(): Promise<any> {
-    return this.c.call('GET', `/api/OVS/bridges`, undefined, undefined);
+  listBridges(query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/OVS/bridges`, undefined, query);
   }
 }
 
@@ -2771,9 +4166,239 @@ export class PanelApi {
   }
 }
 
+/** PhotosApp operations. */
+export class PhotosAppApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Add to album. `[POST /api/photos/albums/{id}/add]` */
+  addToAlbum(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/albums/${this.c.segment(id)}/add`, body, undefined);
+  }
+
+  /** Ask zip. `[POST /api/photos/zip]` */
+  askZip(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/zip`, body, undefined);
+  }
+
+  /** Changes. `[GET /api/photos/changes]` */
+  changes(query: { "since"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/photos/changes`, undefined, query);
+  }
+
+  /** Close. `[POST /api/photos/close]` */
+  close(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/close`, body, undefined);
+  }
+
+  /** Contacts. `[GET /api/photos/contacts]` */
+  contacts(query: { "trashed"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/photos/contacts`, undefined, query);
+  }
+
+  /** Create album. `[POST /api/photos/albums]` */
+  createAlbum(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/albums`, body, undefined);
+  }
+
+  /** Create share. `[POST /api/photos/shares]` */
+  createShare(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/shares`, body, undefined);
+  }
+
+  /** Delete. `[POST /api/photos/items/delete]` */
+  delete_(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/items/delete`, body, undefined);
+  }
+
+  /** Delete album. `[DELETE /api/photos/albums/{id}]` */
+  deleteAlbum(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/photos/albums/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Edit. `[POST /api/photos/items/edit]` */
+  edit(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/items/edit`, body, undefined);
+  }
+
+  /** Empty trash. `[POST /api/photos/trash/empty]` */
+  emptyTrash(): Promise<any> {
+    return this.c.call('POST', `/api/photos/trash/empty`, undefined, undefined);
+  }
+
+  /** End share. `[DELETE /api/photos/shares/{id}]` */
+  endShare(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/photos/shares/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Finish. `[POST /api/photos/uploads/{id}/finish]` */
+  finish(id: string): Promise<any> {
+    return this.c.call('POST', `/api/photos/uploads/${this.c.segment(id)}/finish`, undefined, undefined);
+  }
+
+  /** Get file. `[GET /api/photos/items/{id}/file]` */
+  getFile(id: string, query: { "save"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/photos/items/${this.c.segment(id)}/file`, undefined, query);
+  }
+
+  /** Get file head. `[HEAD /api/photos/items/{id}/file]` */
+  getFileHead(id: string, query: { "save"?: unknown } = {}): Promise<any> {
+    return this.c.call('HEAD', `/api/photos/items/${this.c.segment(id)}/file`, undefined, query);
+  }
+
+  /** Get picture. `[GET /api/photos/items/{id}/{part}]` */
+  getPicture(id: string, part: string): Promise<any> {
+    return this.c.call('GET', `/api/photos/items/${this.c.segment(id)}/${this.c.segment(part)}`, undefined, undefined);
+  }
+
+  /** Get zip. `[GET /api/photos/zip/{ticket}]` */
+  getZip(ticket: string): Promise<any> {
+    return this.c.call('GET', `/api/photos/zip/${this.c.segment(ticket)}`, undefined, undefined);
+  }
+
+  /** Gone. `[POST /api/photos/gone]` */
+  gone(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/gone`, body, undefined);
+  }
+
+  /** Known. `[POST /api/photos/known]` */
+  known(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/known`, body, undefined);
+  }
+
+  /** Me. `[GET /api/photos/me]` */
+  me(): Promise<any> {
+    return this.c.call('GET', `/api/photos/me`, undefined, undefined);
+  }
+
+  /** Move contacts. `[POST /api/photos/contacts/{where}]` */
+  moveContacts(where: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/contacts/${this.c.segment(where)}`, body, undefined);
+  }
+
+  /** Older contacts. `[GET /api/photos/contacts/{id}/older]` */
+  olderContacts(id: string): Promise<any> {
+    return this.c.call('GET', `/api/photos/contacts/${this.c.segment(id)}/older`, undefined, undefined);
+  }
+
+  /** Part. `[PUT /api/photos/uploads/{id}/parts/{number}]` */
+  part(id: string, number: string): Promise<any> {
+    return this.c.call('PUT', `/api/photos/uploads/${this.c.segment(id)}/parts/${this.c.segment(number)}`, undefined, undefined);
+  }
+
+  /** Remove device. `[DELETE /api/photos/devices/{id}]` */
+  removeDevice(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/photos/devices/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Restore. `[POST /api/photos/items/restore]` */
+  restore(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/items/restore`, body, undefined);
+  }
+
+  /** Save album. `[PUT /api/photos/albums/{id}]` */
+  saveAlbum(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/photos/albums/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Save contacts. `[POST /api/photos/contacts]` */
+  saveContacts(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/contacts`, body, undefined);
+  }
+
+  /** Save device. `[PUT /api/photos/devices/{id}]` */
+  saveDevice(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/photos/devices/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Send picture. `[PUT /api/photos/uploads/{id}/{part}]` */
+  sendPicture(id: string, part: string): Promise<any> {
+    return this.c.call('PUT', `/api/photos/uploads/${this.c.segment(id)}/${this.c.segment(part)}`, undefined, undefined);
+  }
+
+  /** Send picture put. `[PUT /api/photos/items/{id}/{part}]` */
+  sendPicturePut(id: string, part: string): Promise<any> {
+    return this.c.call('PUT', `/api/photos/items/${this.c.segment(id)}/${this.c.segment(part)}`, undefined, undefined);
+  }
+
+  /** Shares. `[GET /api/photos/shares]` */
+  shares(): Promise<any> {
+    return this.c.call('GET', `/api/photos/shares`, undefined, undefined);
+  }
+
+  /** Sign in. `[POST /api/photos/sign-in]` */
+  signIn(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/sign-in`, body, undefined);
+  }
+
+  /** Sign out here. `[POST /api/photos/sign-out]` */
+  signOutHere(): Promise<any> {
+    return this.c.call('POST', `/api/photos/sign-out`, undefined, undefined);
+  }
+
+  /** Start. `[GET /api/photos/start]` */
+  start(): Promise<any> {
+    return this.c.call('GET', `/api/photos/start`, undefined, undefined);
+  }
+
+  /** Start upload. `[POST /api/photos/uploads]` */
+  startUpload(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/uploads`, body, undefined);
+  }
+
+  /** Take from album. `[POST /api/photos/albums/{id}/remove]` */
+  takeFromAlbum(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/albums/${this.c.segment(id)}/remove`, body, undefined);
+  }
+
+  /** Trash. `[POST /api/photos/items/trash]` */
+  trash(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/items/trash`, body, undefined);
+  }
+}
+
+/** PhotosShare operations. */
+export class PhotosShareApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /api/photos/shared/{token}]` */
+  get(token: string): Promise<any> {
+    return this.c.call('GET', `/api/photos/shared/${this.c.segment(token)}`, undefined, undefined);
+  }
+
+  /** Get file. `[GET /api/photos/shared/{token}/items/{id}/file]` */
+  getFile(token: string, id: string, query: { "save"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/photos/shared/${this.c.segment(token)}/items/${this.c.segment(id)}/file`, undefined, query);
+  }
+
+  /** Get file head. `[HEAD /api/photos/shared/{token}/items/{id}/file]` */
+  getFileHead(token: string, id: string, query: { "save"?: unknown } = {}): Promise<any> {
+    return this.c.call('HEAD', `/api/photos/shared/${this.c.segment(token)}/items/${this.c.segment(id)}/file`, undefined, query);
+  }
+
+  /** Get picture. `[GET /api/photos/shared/{token}/items/{id}/{part}]` */
+  getPicture(token: string, id: string, part: string): Promise<any> {
+    return this.c.call('GET', `/api/photos/shared/${this.c.segment(token)}/items/${this.c.segment(id)}/${this.c.segment(part)}`, undefined, undefined);
+  }
+
+  /** Open. `[POST /api/photos/shared/{token}/open]` */
+  open(token: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/photos/shared/${this.c.segment(token)}/open`, body, undefined);
+  }
+}
+
 /** PostgresDatabase operations. */
 export class PostgresDatabaseApi {
   constructor(private readonly c: HiokTransport) {}
+
+  /** Back up now. `[POST /api/PostgresDatabase/{id}/backups]` */
+  backUpNow(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/PostgresDatabase/${this.c.segment(id)}/backups`, body, undefined);
+  }
+
+  /** Backups. `[GET /api/PostgresDatabase/{id}/backups]` */
+  backups(id: string): Promise<any> {
+    return this.c.call('GET', `/api/PostgresDatabase/${this.c.segment(id)}/backups`, undefined, undefined);
+  }
 
   /** Columns. `[GET /api/PostgresDatabase/{id}/objects/{schema}/{table}/columns]` */
   columns(id: string, schema: string, table: string, query: { "database"?: unknown } = {}): Promise<any> {
@@ -2800,6 +4425,21 @@ export class PostgresDatabaseApi {
     return this.c.call('DELETE', `/api/PostgresDatabase/${this.c.segment(id)}`, undefined, undefined);
   }
 
+  /** Delete backup. `[DELETE /api/PostgresDatabase/{id}/backups/{backupId}]` */
+  deleteBackup(id: string, backupId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/PostgresDatabase/${this.c.segment(id)}/backups/${this.c.segment(backupId)}`, undefined, undefined);
+  }
+
+  /** Deleted servers. `[GET /api/PostgresDatabase/deleted]` */
+  deletedServers(): Promise<any> {
+    return this.c.call('GET', `/api/PostgresDatabase/deleted`, undefined, undefined);
+  }
+
+  /** Forget deleted server. `[DELETE /api/PostgresDatabase/deleted/{id}]` */
+  forgetDeletedServer(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/PostgresDatabase/deleted/${this.c.segment(id)}`, undefined, undefined);
+  }
+
   /** Get. `[GET /api/PostgresDatabase/{id}]` */
   get(id: string): Promise<any> {
     return this.c.call('GET', `/api/PostgresDatabase/${this.c.segment(id)}`, undefined, undefined);
@@ -2824,6 +4464,21 @@ export class PostgresDatabaseApi {
   resetPassword(id: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/PostgresDatabase/${this.c.segment(id)}/reset-password`, body, undefined);
   }
+
+  /** Set backup policy. `[PUT /api/PostgresDatabase/{id}/backups/policy]` */
+  setBackupPolicy(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/PostgresDatabase/${this.c.segment(id)}/backups/policy`, body, undefined);
+  }
+
+  /** Start. `[POST /api/PostgresDatabase/{id}/start]` */
+  start(id: string): Promise<any> {
+    return this.c.call('POST', `/api/PostgresDatabase/${this.c.segment(id)}/start`, undefined, undefined);
+  }
+
+  /** Stop. `[POST /api/PostgresDatabase/{id}/stop]` */
+  stop(id: string): Promise<any> {
+    return this.c.call('POST', `/api/PostgresDatabase/${this.c.segment(id)}/stop`, undefined, undefined);
+  }
 }
 
 /** Pricing operations. */
@@ -2843,6 +4498,111 @@ export class PricingApi {
   /** Update. `[PUT /api/Pricing]` */
   update(body?: unknown): Promise<any> {
     return this.c.call('PUT', `/api/Pricing`, body, undefined);
+  }
+}
+
+/** PrivateDns operations. */
+export class PrivateDnsApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Add link. `[POST /api/privatedns/zones/{zoneId}/links]` */
+  addLink(zoneId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/privatedns/zones/${this.c.segment(zoneId)}/links`, body, undefined);
+  }
+
+  /** Add record. `[POST /api/privatedns/zones/{zoneId}/records]` */
+  addRecord(zoneId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/privatedns/zones/${this.c.segment(zoneId)}/records`, body, undefined);
+  }
+
+  /** Create zone. `[POST /api/privatedns/zones]` */
+  createZone(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/privatedns/zones`, body, undefined);
+  }
+
+  /** Delete link. `[DELETE /api/privatedns/zones/{zoneId}/links/{id}]` */
+  deleteLink(zoneId: string, id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/privatedns/zones/${this.c.segment(zoneId)}/links/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Delete record. `[DELETE /api/privatedns/zones/{zoneId}/records/{id}]` */
+  deleteRecord(zoneId: string, id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/privatedns/zones/${this.c.segment(zoneId)}/records/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Delete zone. `[DELETE /api/privatedns/zones/{id}]` */
+  deleteZone(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/privatedns/zones/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Links. `[GET /api/privatedns/zones/{zoneId}/links]` */
+  links(zoneId: string): Promise<any> {
+    return this.c.call('GET', `/api/privatedns/zones/${this.c.segment(zoneId)}/links`, undefined, undefined);
+  }
+
+  /** Records. `[GET /api/privatedns/zones/{zoneId}/records]` */
+  records(zoneId: string): Promise<any> {
+    return this.c.call('GET', `/api/privatedns/zones/${this.c.segment(zoneId)}/records`, undefined, undefined);
+  }
+
+  /** Zone. `[GET /api/privatedns/zones/{id}]` */
+  zone(id: string): Promise<any> {
+    return this.c.call('GET', `/api/privatedns/zones/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Zones. `[GET /api/privatedns/zones]` */
+  zones(): Promise<any> {
+    return this.c.call('GET', `/api/privatedns/zones`, undefined, undefined);
+  }
+}
+
+/** PrivateRegions operations. */
+export class PrivateRegionsApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Bundle. `[GET /api/private-regions/bundle]` */
+  bundle(query: { "kind"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/private-regions/bundle`, undefined, query);
+  }
+
+  /** Create. `[POST /api/private-regions]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/private-regions`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/private-regions/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/private-regions/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Enroll. `[POST /api/private-regions/enroll]` */
+  enroll(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/private-regions/enroll`, body, undefined);
+  }
+
+  /** Heartbeat. `[POST /api/private-regions/heartbeat]` */
+  heartbeat(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/private-regions/heartbeat`, body, undefined);
+  }
+
+  /** Installer. `[GET /api/private-regions/installer]` */
+  installer(): Promise<any> {
+    return this.c.call('GET', `/api/private-regions/installer`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/private-regions]` */
+  list(): Promise<any> {
+    return this.c.call('GET', `/api/private-regions`, undefined, undefined);
+  }
+
+  /** Rotate token. `[POST /api/private-regions/{id}/token]` */
+  rotateToken(id: string): Promise<any> {
+    return this.c.call('POST', `/api/private-regions/${this.c.segment(id)}/token`, undefined, undefined);
+  }
+
+  /** Set profile. `[PUT /api/private-regions/{id}/profile]` */
+  setProfile(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/private-regions/${this.c.segment(id)}/profile`, body, undefined);
   }
 }
 
@@ -2976,6 +4736,101 @@ export class RecentResourcesApi {
   }
 }
 
+/** RegionalCustomerKeys operations. */
+export class RegionalCustomerKeysApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Import. `[POST /api/customer-keys/{region}]` */
+  import_(region: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/customer-keys/${this.c.segment(region)}`, body, undefined);
+  }
+
+  /** List. `[GET /api/customer-keys/{region}]` */
+  list(region: string): Promise<any> {
+    return this.c.call('GET', `/api/customer-keys/${this.c.segment(region)}`, undefined, undefined);
+  }
+
+  /** Memory protection. `[GET /api/customer-keys/{region}/memory-protection]` */
+  memoryProtection(region: string): Promise<any> {
+    return this.c.call('GET', `/api/customer-keys/${this.c.segment(region)}/memory-protection`, undefined, undefined);
+  }
+
+  /** Reconcile. `[POST /api/customer-keys/{region}/{id}/reconcile]` */
+  reconcile(region: string, id: string): Promise<any> {
+    return this.c.call('POST', `/api/customer-keys/${this.c.segment(region)}/${this.c.segment(id)}/reconcile`, undefined, undefined);
+  }
+}
+
+/** RegionalHealth operations. */
+export class RegionalHealthApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /healthz]` */
+  get(): Promise<any> {
+    return this.c.call('GET', `/healthz`, undefined, undefined);
+  }
+
+  /** Get get. `[GET /api/healthz]` */
+  getGet(): Promise<any> {
+    return this.c.call('GET', `/api/healthz`, undefined, undefined);
+  }
+}
+
+/** RegionalPlatformKeys operations. */
+export class RegionalPlatformKeysApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Activate. `[POST /api/admin/platform-keys/{region}/activate]` */
+  activate(region: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/activate`, body, undefined);
+  }
+
+  /** Create. `[POST /api/admin/platform-keys/{region}]` */
+  create(region: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}`, body, undefined);
+  }
+
+  /** Inventory. `[GET /api/admin/platform-keys/{region}]` */
+  inventory(region: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/platform-keys/${this.c.segment(region)}`, undefined, undefined);
+  }
+
+  /** Reconcile. `[POST /api/admin/platform-keys/{region}/{id}/reconcile]` */
+  reconcile(region: string, id: string): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/${this.c.segment(id)}/reconcile`, undefined, undefined);
+  }
+
+  /** Renew. `[POST /api/admin/platform-keys/{region}/renew]` */
+  renew(region: string): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/renew`, undefined, undefined);
+  }
+
+  /** Rotate. `[POST /api/admin/platform-keys/{region}/{id}/rotate]` */
+  rotate(region: string, id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/${this.c.segment(id)}/rotate`, body, undefined);
+  }
+
+  /** Setup. `[POST /api/admin/platform-keys/{region}/setup]` */
+  setup(region: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/setup`, body, undefined);
+  }
+
+  /** Unseal. `[POST /api/admin/platform-keys/{region}/unseal]` */
+  unseal(region: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/platform-keys/${this.c.segment(region)}/unseal`, body, undefined);
+  }
+}
+
+/** Regions operations. */
+export class RegionsApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Get. `[GET /api/regions]` */
+  get(): Promise<any> {
+    return this.c.call('GET', `/api/regions`, undefined, undefined);
+  }
+}
+
 /** ResourceGovernance operations. */
 export class ResourceGovernanceApi {
   constructor(private readonly c: HiokTransport) {}
@@ -3043,6 +4898,11 @@ export class ResourceGroupsApi {
   /** List resource groups. `[GET /api/resourcegroups]` */
   listResourceGroups(): Promise<any> {
     return this.c.call('GET', `/api/resourcegroups`, undefined, undefined);
+  }
+
+  /** Move into resource group. `[POST /api/resourcegroups/{id}/resources]` */
+  moveIntoResourceGroup(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/resourcegroups/${this.c.segment(id)}/resources`, body, undefined);
   }
 }
 
@@ -3211,8 +5071,68 @@ export class SearchApi {
   constructor(private readonly c: HiokTransport) {}
 
   /** Search. `[GET /api/search]` */
-  search(query: { "q"?: unknown; "type"?: unknown; "region"?: unknown; "status"?: unknown; "limit"?: unknown } = {}): Promise<any> {
+  search(query: { "q"?: unknown; "type"?: unknown; "region"?: unknown; "status"?: unknown; "limit"?: unknown; "offers"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/search`, undefined, query);
+  }
+}
+
+/** SecondStep operations. */
+export class SecondStepApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Confirm. `[POST /api/account/second-step/apps/{id}/confirm]` */
+  confirm(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/apps/${this.c.segment(id)}/confirm`, body, undefined);
+  }
+
+  /** Distrust. `[DELETE /api/account/second-step/devices]` */
+  distrust(query: { "id"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/account/second-step/devices`, undefined, query);
+  }
+
+  /** Email codes. `[POST /api/account/second-step/email-codes]` */
+  emailCodes(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/email-codes`, body, undefined);
+  }
+
+  /** Mail. `[POST /api/account/second-step/email]` */
+  mail(): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/email`, undefined, undefined);
+  }
+
+  /** Off. `[POST /api/account/second-step/off]` */
+  off(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/off`, body, undefined);
+  }
+
+  /** Offered. `[POST /api/account/second-step/offered]` */
+  offered(): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/offered`, undefined, undefined);
+  }
+
+  /** Recovery. `[POST /api/account/second-step/recovery]` */
+  recovery(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/recovery`, body, undefined);
+  }
+
+  /** Remove. `[POST /api/account/second-step/apps/{id}/remove]` */
+  remove(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/apps/${this.c.segment(id)}/remove`, body, undefined);
+  }
+
+  /** Rename. `[PUT /api/account/second-step/apps/{id}]` */
+  rename(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/account/second-step/apps/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Show. `[GET /api/account/second-step]` */
+  show(): Promise<any> {
+    return this.c.call('GET', `/api/account/second-step`, undefined, undefined);
+  }
+
+  /** Start. `[POST /api/account/second-step/apps]` */
+  start(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/account/second-step/apps`, body, undefined);
   }
 }
 
@@ -3378,61 +5298,6 @@ export class SlackApi {
   /** OAuth. `[GET /api/integrations/slack/oauth]` */
   oAuth(query: { "code"?: unknown; "state"?: unknown; "error"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/integrations/slack/oauth`, undefined, query);
-  }
-}
-
-/** SqlServerDatabase operations. */
-export class SqlServerDatabaseApi {
-  constructor(private readonly c: HiokTransport) {}
-
-  /** Columns. `[GET /api/SqlServerDatabase/{id}/objects/{schema}/{table}/columns]` */
-  columns(id: string, schema: string, table: string, query: { "database"?: unknown } = {}): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase/${this.c.segment(id)}/objects/${this.c.segment(schema)}/${this.c.segment(table)}/columns`, undefined, query);
-  }
-
-  /** Connection. `[GET /api/SqlServerDatabase/{id}/connection]` */
-  connection(id: string): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase/${this.c.segment(id)}/connection`, undefined, undefined);
-  }
-
-  /** Create. `[POST /api/SqlServerDatabase]` */
-  create(body?: unknown): Promise<any> {
-    return this.c.call('POST', `/api/SqlServerDatabase`, body, undefined);
-  }
-
-  /** Databases. `[GET /api/SqlServerDatabase/{id}/databases]` */
-  databases(id: string): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase/${this.c.segment(id)}/databases`, undefined, undefined);
-  }
-
-  /** Delete. `[DELETE /api/SqlServerDatabase/{id}]` */
-  delete_(id: string): Promise<any> {
-    return this.c.call('DELETE', `/api/SqlServerDatabase/${this.c.segment(id)}`, undefined, undefined);
-  }
-
-  /** Get. `[GET /api/SqlServerDatabase/{id}]` */
-  get(id: string): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase/${this.c.segment(id)}`, undefined, undefined);
-  }
-
-  /** List. `[GET /api/SqlServerDatabase]` */
-  list(): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase`, undefined, undefined);
-  }
-
-  /** Objects. `[GET /api/SqlServerDatabase/{id}/objects]` */
-  objects(id: string, query: { "database"?: unknown } = {}): Promise<any> {
-    return this.c.call('GET', `/api/SqlServerDatabase/${this.c.segment(id)}/objects`, undefined, query);
-  }
-
-  /** Query. `[POST /api/SqlServerDatabase/{id}/query]` */
-  query(id: string, body?: unknown): Promise<any> {
-    return this.c.call('POST', `/api/SqlServerDatabase/${this.c.segment(id)}/query`, body, undefined);
-  }
-
-  /** Reset password. `[POST /api/SqlServerDatabase/{id}/reset-password]` */
-  resetPassword(id: string, body?: unknown): Promise<any> {
-    return this.c.call('POST', `/api/SqlServerDatabase/${this.c.segment(id)}/reset-password`, body, undefined);
   }
 }
 
@@ -3705,11 +5570,6 @@ export class StorageAccountApi {
     return this.c.call('GET', `/api/StorageAccount/${this.c.segment(id)}/lifecycle`, undefined, undefined);
   }
 
-  /** Get networking. `[GET /api/StorageAccount/{id}/networking]` */
-  getNetworking(id: string): Promise<any> {
-    return this.c.call('GET', `/api/StorageAccount/${this.c.segment(id)}/networking`, undefined, undefined);
-  }
-
   /** Get operation status. `[GET /api/StorageAccount/operations/{operationId}]` */
   getOperationStatus(operationId: string): Promise<any> {
     return this.c.call('GET', `/api/StorageAccount/operations/${this.c.segment(operationId)}`, undefined, undefined);
@@ -3728,6 +5588,11 @@ export class StorageAccountApi {
   /** Get role definitions. `[GET /api/StorageAccount/role-definitions]` */
   getRoleDefinitions(): Promise<any> {
     return this.c.call('GET', `/api/StorageAccount/role-definitions`, undefined, undefined);
+  }
+
+  /** Get share link. `[GET /api/StorageAccount/items/{itemId}/sharelink]` */
+  getShareLink(itemId: string): Promise<any> {
+    return this.c.call('GET', `/api/StorageAccount/items/${this.c.segment(itemId)}/sharelink`, undefined, undefined);
   }
 
   /** Get storage account. `[GET /api/StorageAccount/{id}]` */
@@ -3780,6 +5645,16 @@ export class StorageAccountApi {
     return this.c.call('PUT', `/api/StorageAccount/items/move`, body, undefined);
   }
 
+  /** Open shared file. `[GET /api/StorageAccount/shared/{token}]` */
+  openSharedFile(token: string): Promise<any> {
+    return this.c.call('GET', `/api/StorageAccount/shared/${this.c.segment(token)}`, undefined, undefined);
+  }
+
+  /** Quota requests. `[GET /api/StorageAccount/{id}/quota-requests]` */
+  quotaRequests(id: string): Promise<any> {
+    return this.c.call('GET', `/api/StorageAccount/${this.c.segment(id)}/quota-requests`, undefined, undefined);
+  }
+
   /** Regenerate access key. `[POST /api/StorageAccount/{id}/keys/{keyNumber}/regenerate]` */
   regenerateAccessKey(id: string, keyNumber: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/StorageAccount/${this.c.segment(id)}/keys/${this.c.segment(keyNumber)}/regenerate`, body, undefined);
@@ -3800,9 +5675,19 @@ export class StorageAccountApi {
     return this.c.call('DELETE', `/api/StorageAccount/shares/${this.c.segment(shareId)}`, undefined, undefined);
   }
 
+  /** Remove share link. `[DELETE /api/StorageAccount/items/{itemId}/sharelink]` */
+  removeShareLink(itemId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/StorageAccount/items/${this.c.segment(itemId)}/sharelink`, undefined, undefined);
+  }
+
   /** Rename item. `[PUT /api/StorageAccount/items/rename]` */
   renameItem(body?: unknown): Promise<any> {
     return this.c.call('PUT', `/api/StorageAccount/items/rename`, body, undefined);
+  }
+
+  /** Request quota increase. `[POST /api/StorageAccount/{id}/quota-requests]` */
+  requestQuotaIncrease(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/StorageAccount/${this.c.segment(id)}/quota-requests`, body, undefined);
   }
 
   /** Restore backup. `[POST /api/StorageAccount/{id}/backups/{backupId}/restore]` */
@@ -3838,11 +5723,6 @@ export class StorageAccountApi {
   /** Share item. `[POST /api/StorageAccount/items/share]` */
   shareItem(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/StorageAccount/items/share`, body, undefined);
-  }
-
-  /** Update networking. `[PUT /api/StorageAccount/{id}/networking]` */
-  updateNetworking(id: string, body?: unknown): Promise<any> {
-    return this.c.call('PUT', `/api/StorageAccount/${this.c.segment(id)}/networking`, body, undefined);
   }
 
   /** Update storage account. `[PUT /api/StorageAccount/{id}]` */
@@ -3918,6 +5798,26 @@ export class StorageDataApi {
   /** Upsert entity. `[PUT /api/storageaccount/{accountId}/tables/{tableName}/entities]` */
   upsertEntity(accountId: string, tableName: string, body?: unknown): Promise<any> {
     return this.c.call('PUT', `/api/storageaccount/${this.c.segment(accountId)}/tables/${this.c.segment(tableName)}/entities`, body, undefined);
+  }
+}
+
+/** StorageImport operations. */
+export class StorageImportApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Cancel. `[DELETE /api/storageaccount/{accountId}/imports/{jobId}]` */
+  cancel(accountId: string, jobId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/storageaccount/${this.c.segment(accountId)}/imports/${this.c.segment(jobId)}`, undefined, undefined);
+  }
+
+  /** List. `[GET /api/storageaccount/{accountId}/imports]` */
+  list(accountId: string): Promise<any> {
+    return this.c.call('GET', `/api/storageaccount/${this.c.segment(accountId)}/imports`, undefined, undefined);
+  }
+
+  /** Start. `[POST /api/storageaccount/{accountId}/imports]` */
+  start(accountId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/storageaccount/${this.c.segment(accountId)}/imports`, body, undefined);
   }
 }
 
@@ -4008,6 +5908,11 @@ export class StorageObjectApi {
   /** Reconcile. `[POST /api/storageaccount/{accountId}/replication-status/reconcile]` */
   reconcile(accountId: string): Promise<any> {
     return this.c.call('POST', `/api/storageaccount/${this.c.segment(accountId)}/replication-status/reconcile`, undefined, undefined);
+  }
+
+  /** Reconcile status. `[GET /api/storageaccount/{accountId}/replication-status/reconcile/{operationId}]` */
+  reconcileStatus(accountId: string, operationId: string): Promise<any> {
+    return this.c.call('GET', `/api/storageaccount/${this.c.segment(accountId)}/replication-status/reconcile/${this.c.segment(operationId)}`, undefined, undefined);
   }
 
   /** Rename path. `[POST /api/storageaccount/{accountId}/containers/{container}/rename]` */
@@ -4300,6 +6205,11 @@ export class SubscriptionApi {
 export class SupportApi {
   constructor(private readonly c: HiokTransport) {}
 
+  /** Add files. `[POST /api/support/tickets/{id}/files]` */
+  addFiles(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/support/tickets/${this.c.segment(id)}/files`, body, undefined);
+  }
+
   /** Close. `[POST /api/support/tickets/{id}/close]` */
   close(id: string, body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/support/tickets/${this.c.segment(id)}/close`, body, undefined);
@@ -4310,15 +6220,40 @@ export class SupportApi {
     return this.c.call('GET', `/api/support/tickets`, undefined, undefined);
   }
 
+  /** Open file. `[GET /api/support/files/{id}]` */
+  openFile(id: string): Promise<any> {
+    return this.c.call('GET', `/api/support/files/${this.c.segment(id)}`, undefined, undefined);
+  }
+
   /** Raise. `[POST /api/support/tickets]` */
   raise(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/support/tickets`, body, undefined);
+  }
+
+  /** Remove file. `[DELETE /api/support/files/{id}]` */
+  removeFile(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/support/files/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Upload. `[POST /api/support/files]` */
+  upload(form: Record<string, string> = {}, files: Record<string, FilePart> = {}): Promise<any> {
+    return this.c.callMultipart('POST', `/api/support/files`, form, files, undefined);
   }
 }
 
 /** SupportQueue operations. */
 export class SupportQueueApi {
   constructor(private readonly c: HiokTransport) {}
+
+  /** Decide quota. `[POST /api/admin/support/{id}/quota-decision]` */
+  decideQuota(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/support/${this.c.segment(id)}/quota-decision`, body, undefined);
+  }
+
+  /** Open file. `[GET /api/admin/support/files/{id}]` */
+  openFile(id: string): Promise<any> {
+    return this.c.call('GET', `/api/admin/support/files/${this.c.segment(id)}`, undefined, undefined);
+  }
 
   /** Queue. `[GET /api/admin/support]` */
   queue(query: { "status"?: unknown } = {}): Promise<any> {
@@ -4328,6 +6263,91 @@ export class SupportQueueApi {
   /** Update. `[PUT /api/admin/support/{id}]` */
   update(id: string, body?: unknown): Promise<any> {
     return this.c.call('PUT', `/api/admin/support/${this.c.segment(id)}`, body, undefined);
+  }
+}
+
+/** Telemetry operations. */
+export class TelemetryApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Events. `[POST /api/telemetry/events]` */
+  events(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/telemetry/events`, body, undefined);
+  }
+
+  /** Forget me. `[DELETE /api/telemetry/mine]` */
+  forgetMe(): Promise<any> {
+    return this.c.call('DELETE', `/api/telemetry/mine`, undefined, undefined);
+  }
+
+  /** Get consent. `[GET /api/telemetry/consent]` */
+  getConsent(): Promise<any> {
+    return this.c.call('GET', `/api/telemetry/consent`, undefined, undefined);
+  }
+
+  /** Mine. `[GET /api/telemetry/mine]` */
+  mine(): Promise<any> {
+    return this.c.call('GET', `/api/telemetry/mine`, undefined, undefined);
+  }
+
+  /** Replay. `[POST /api/telemetry/replay]` */
+  replay(query: { "session"?: unknown; "seq"?: unknown; "path"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/telemetry/replay`, undefined, query);
+  }
+
+  /** Save consent. `[PUT /api/telemetry/consent]` */
+  saveConsent(body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/telemetry/consent`, body, undefined);
+  }
+}
+
+/** TopUp operations. */
+export class TopUpApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Cancel. `[POST /api/billing/topup/{id}/cancel]` */
+  cancel(id: string): Promise<any> {
+    return this.c.call('POST', `/api/billing/topup/${this.c.segment(id)}/cancel`, undefined, undefined);
+  }
+
+  /** Capture. `[POST /api/billing/topup/{id}/capture]` */
+  capture(id: string): Promise<any> {
+    return this.c.call('POST', `/api/billing/topup/${this.c.segment(id)}/capture`, undefined, undefined);
+  }
+
+  /** History. `[GET /api/billing/topup/history]` */
+  history(query: { "subscriptionId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/billing/topup/history`, undefined, query);
+  }
+
+  /** Ledger. `[GET /api/billing/topup/ledger]` */
+  ledger(query: { "subscriptionId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/billing/topup/ledger`, undefined, query);
+  }
+
+  /** Options. `[GET /api/billing/topup/options]` */
+  options(): Promise<any> {
+    return this.c.call('GET', `/api/billing/topup/options`, undefined, undefined);
+  }
+
+  /** Pay pal webhook. `[POST /api/billing/paypal/webhook]` */
+  payPalWebhook(): Promise<any> {
+    return this.c.call('POST', `/api/billing/paypal/webhook`, undefined, undefined);
+  }
+
+  /** Start. `[POST /api/billing/topup/order]` */
+  start(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/billing/topup/order`, body, undefined);
+  }
+
+  /** Status. `[GET /api/billing/topup/{id}]` */
+  status(id: string): Promise<any> {
+    return this.c.call('GET', `/api/billing/topup/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Submit utr. `[POST /api/billing/topup/{id}/utr]` */
+  submitUtr(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/billing/topup/${this.c.segment(id)}/utr`, body, undefined);
   }
 }
 
@@ -4348,6 +6368,191 @@ export class UploadApi {
   /** Upload chunk. `[POST /api/Upload/uploadchunk]` */
   uploadChunk(form: Record<string, string> = {}, files: Record<string, FilePart> = {}, query: { "directoryName"?: unknown; "chunkindex"?: unknown; "uploadDirPath"?: unknown; "folderDirPath"?: unknown } = {}): Promise<any> {
     return this.c.callMultipart('POST', `/api/Upload/uploadchunk`, form, files, query);
+  }
+}
+
+/** UrlAdmin operations. */
+export class UrlAdminApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Do. `[POST /api/admin/url/act]` */
+  do(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/url/act`, body, undefined);
+  }
+
+  /** Link. `[GET /api/admin/url/links/{id}]` */
+  link(id: string, query: { "at"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/admin/url/links/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Overview. `[GET /api/admin/url]` */
+  overview(): Promise<any> {
+    return this.c.call('GET', `/api/admin/url`, undefined, undefined);
+  }
+
+  /** Settled. `[POST /api/admin/url/reports/{id}]` */
+  settled(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/admin/url/reports/${this.c.segment(id)}`, body, undefined);
+  }
+}
+
+/** UrlApp operations. */
+export class UrlAppApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Bulk. `[POST /api/url/links/bulk]` */
+  bulk(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/links/bulk`, body, undefined);
+  }
+
+  /** Change. `[PUT /api/url/links/{id}]` */
+  change(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/url/links/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Check domain. `[POST /api/url/domains/{code}/check]` */
+  checkDomain(code: string): Promise<any> {
+    return this.c.call('POST', `/api/url/domains/${this.c.segment(code)}/check`, undefined, undefined);
+  }
+
+  /** Choose. `[POST /api/url/plan]` */
+  choose(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/plan`, body, undefined);
+  }
+
+  /** Close. `[POST /api/url/close]` */
+  close(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/close`, body, undefined);
+  }
+
+  /** Delete key. `[DELETE /api/url/keys/{id}]` */
+  deleteKey(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/url/keys/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Domain home. `[PUT /api/url/domains/{code}]` */
+  domainHome(code: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/url/domains/${this.c.segment(code)}`, body, undefined);
+  }
+
+  /** Domains. `[GET /api/url/domains]` */
+  domains(): Promise<any> {
+    return this.c.call('GET', `/api/url/domains`, undefined, undefined);
+  }
+
+  /** Export. `[GET /api/url/stats/clicks.csv]` */
+  export_(query: { "link"?: unknown; "from"?: unknown; "to"?: unknown; "zone"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/url/stats/clicks.csv`, undefined, query);
+  }
+
+  /** Identity. `[GET /api/url/identity]` */
+  identity(): Promise<any> {
+    return this.c.call('GET', `/api/url/identity`, undefined, undefined);
+  }
+
+  /** Keys. `[GET /api/url/keys]` */
+  keys(): Promise<any> {
+    return this.c.call('GET', `/api/url/keys`, undefined, undefined);
+  }
+
+  /** Link. `[GET /api/url/links/{id}]` */
+  link(id: string): Promise<any> {
+    return this.c.call('GET', `/api/url/links/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Links. `[GET /api/url/links]` */
+  links(query: { "search"?: unknown; "tag"?: unknown; "archived"?: unknown; "before"?: unknown; "take"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/url/links`, undefined, query);
+  }
+
+  /** Me. `[GET /api/url/me]` */
+  me(): Promise<any> {
+    return this.c.call('GET', `/api/url/me`, undefined, undefined);
+  }
+
+  /** Name. `[GET /api/url/names/{name}]` */
+  name(name: string, query: { "domain"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/url/names/${this.c.segment(name)}`, undefined, query);
+  }
+
+  /** New. `[POST /api/url/links]` */
+  new_(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/links`, body, undefined);
+  }
+
+  /** New domain. `[POST /api/url/domains]` */
+  newDomain(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/domains`, body, undefined);
+  }
+
+  /** New key. `[POST /api/url/keys]` */
+  newKey(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/keys`, body, undefined);
+  }
+
+  /** Offer. `[GET /api/url/plan/offer]` */
+  offer(query: { "plan"?: unknown; "yearly"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/url/plan/offer`, undefined, query);
+  }
+
+  /** Qr. `[POST /api/url/qr]` */
+  qr(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/qr`, body, undefined);
+  }
+
+  /** Qr of. `[GET /api/url/links/{id}/qr.svg]` */
+  qrOf(id: string): Promise<any> {
+    return this.c.call('GET', `/api/url/links/${this.c.segment(id)}/qr.svg`, undefined, undefined);
+  }
+
+  /** Remove. `[DELETE /api/url/links/{id}]` */
+  remove(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/url/links/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Remove domain. `[DELETE /api/url/domains/{code}]` */
+  removeDomain(code: string): Promise<any> {
+    return this.c.call('DELETE', `/api/url/domains/${this.c.segment(code)}`, undefined, undefined);
+  }
+
+  /** Report. `[POST /api/url/report]` */
+  report(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/report`, body, undefined);
+  }
+
+  /** Show identity. `[POST /api/url/identity]` */
+  showIdentity(): Promise<any> {
+    return this.c.call('POST', `/api/url/identity`, undefined, undefined);
+  }
+
+  /** Sign in. `[POST /api/url/sign-in]` */
+  signIn(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/url/sign-in`, body, undefined);
+  }
+
+  /** Sign out here. `[POST /api/url/sign-out]` */
+  signOutHere(): Promise<any> {
+    return this.c.call('POST', `/api/url/sign-out`, undefined, undefined);
+  }
+
+  /** Start. `[GET /api/url/start]` */
+  start(): Promise<any> {
+    return this.c.call('GET', `/api/url/start`, undefined, undefined);
+  }
+
+  /** Stats. `[GET /api/url/stats]` */
+  stats(query: { "link"?: unknown; "from"?: unknown; "to"?: unknown; "zone"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/url/stats`, undefined, query);
+  }
+
+  /** Tags. `[GET /api/url/tags]` */
+  tags(): Promise<any> {
+    return this.c.call('GET', `/api/url/tags`, undefined, undefined);
+  }
+
+  /** Track. `[PUT /api/url/tracking]` */
+  track(body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/url/tracking`, body, undefined);
   }
 }
 
@@ -4430,11 +6635,6 @@ export class VPNGatewayApi {
 export class VXLANApi {
   constructor(private readonly c: HiokTransport) {}
 
-  /** Add vtep. `[POST /api/VXLAN/tunnels/{tunnelId}/vteps]` */
-  addVtep(tunnelId: string, body?: unknown): Promise<any> {
-    return this.c.call('POST', `/api/VXLAN/tunnels/${this.c.segment(tunnelId)}/vteps`, body, undefined);
-  }
-
   /** Create tunnel. `[POST /api/VXLAN/tunnels]` */
   createTunnel(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/VXLAN/tunnels`, body, undefined);
@@ -4451,13 +6651,8 @@ export class VXLANApi {
   }
 
   /** List tunnels. `[GET /api/VXLAN/tunnels]` */
-  listTunnels(): Promise<any> {
-    return this.c.call('GET', `/api/VXLAN/tunnels`, undefined, undefined);
-  }
-
-  /** Remove vtep. `[DELETE /api/VXLAN/tunnels/{tunnelId}/vteps/{vtepIp}]` */
-  removeVtep(tunnelId: string, vtepIp: string): Promise<any> {
-    return this.c.call('DELETE', `/api/VXLAN/tunnels/${this.c.segment(tunnelId)}/vteps/${this.c.segment(vtepIp)}`, undefined, undefined);
+  listTunnels(query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/VXLAN/tunnels`, undefined, query);
   }
 }
 
@@ -4508,6 +6703,11 @@ export class VirtualMachineApi {
   /** Reset password. `[POST /api/VirtualMachine/reset-password]` */
   resetPassword(body?: unknown): Promise<any> {
     return this.c.call('POST', `/api/VirtualMachine/reset-password`, body, undefined);
+  }
+
+  /** Restart vm. `[POST /api/VirtualMachine/restart-vm]` */
+  restartVM(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/VirtualMachine/restart-vm`, body, undefined);
   }
 
   /** Start vm. `[POST /api/VirtualMachine/start-vm]` */
@@ -4603,6 +6803,131 @@ export class VmConsoleApi {
   /** Console ticket. `[GET /api/VirtualMachine/{id}/console-ticket]` */
   consoleTicket(id: string): Promise<any> {
     return this.c.call('GET', `/api/VirtualMachine/${this.c.segment(id)}/console-ticket`, undefined, undefined);
+  }
+}
+
+/** VmDataDisk operations. */
+export class VmDataDiskApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Attach. `[POST /api/vm-disks/{id}/attach]` */
+  attach(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vm-disks/${this.c.segment(id)}/attach`, body, undefined);
+  }
+
+  /** Boot config. `[GET /api/vm-boot/{vm}]` */
+  bootConfig(vm: string): Promise<any> {
+    return this.c.call('GET', `/api/vm-boot/${this.c.segment(vm)}`, undefined, undefined);
+  }
+
+  /** Boot order. `[PUT /api/vm-boot/{vm}/order]` */
+  bootOrder(vm: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/vm-boot/${this.c.segment(vm)}/order`, body, undefined);
+  }
+
+  /** Browse. `[GET /api/vm-disks/{id}/browse]` */
+  browse(id: string, query: { "path"?: unknown; "fs"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/vm-disks/${this.c.segment(id)}/browse`, undefined, query);
+  }
+
+  /** Create. `[POST /api/vm-disks]` */
+  create(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vm-disks`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/vm-disks/{id}]` */
+  delete_(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/vm-disks/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Detach. `[POST /api/vm-disks/{id}/detach]` */
+  detach(id: string): Promise<any> {
+    return this.c.call('POST', `/api/vm-disks/${this.c.segment(id)}/detach`, undefined, undefined);
+  }
+
+  /** Download file. `[GET /api/vm-disks/{id}/file]` */
+  downloadFile(id: string, query: { "path"?: unknown; "fs"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/vm-disks/${this.c.segment(id)}/file`, undefined, query);
+  }
+
+  /** List. `[GET /api/vm-disks]` */
+  list(query: { "vm"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/vm-disks`, undefined, query);
+  }
+
+  /** Media. `[POST /api/vm-boot/{vm}/media]` */
+  media(vm: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vm-boot/${this.c.segment(vm)}/media`, body, undefined);
+  }
+
+  /** Mount share. `[POST /api/vm-disks/mount-share/{vm}]` */
+  mountShare(vm: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vm-disks/mount-share/${this.c.segment(vm)}`, body, undefined);
+  }
+
+  /** Resize. `[PUT /api/vm-disks/{id}/size]` */
+  resize(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/vm-disks/${this.c.segment(id)}/size`, body, undefined);
+  }
+
+  /** Snapshots. `[GET /api/vm-disks/{id}/snapshots]` */
+  snapshots(id: string): Promise<any> {
+    return this.c.call('GET', `/api/vm-disks/${this.c.segment(id)}/snapshots`, undefined, undefined);
+  }
+}
+
+/** VmDnsName operations. */
+export class VmDnsNameApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Availability. `[GET /api/vm-dns/availability]` */
+  availability(query: { "label"?: unknown; "region"?: unknown; "vmId"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/vm-dns/availability`, undefined, query);
+  }
+
+  /** Set. `[PUT /api/vm-dns/{vmId}]` */
+  set(vmId: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/vm-dns/${this.c.segment(vmId)}`, body, undefined);
+  }
+}
+
+/** VmIso operations. */
+export class VmIsoApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Abort upload. `[DELETE /api/VirtualMachine/iso/uploads/{uploadId}]` */
+  abortUpload(uploadId: string, query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/VirtualMachine/iso/uploads/${this.c.segment(uploadId)}`, undefined, query);
+  }
+
+  /** Complete. `[POST /api/VirtualMachine/iso/uploads/{uploadId}/complete]` */
+  complete(uploadId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/VirtualMachine/iso/uploads/${this.c.segment(uploadId)}/complete`, body, undefined);
+  }
+
+  /** Delete. `[DELETE /api/VirtualMachine/iso/{name}]` */
+  delete_(name: string, query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/VirtualMachine/iso/${this.c.segment(name)}`, undefined, query);
+  }
+
+  /** Import. `[POST /api/VirtualMachine/iso/import]` */
+  import_(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/VirtualMachine/iso/import`, body, undefined);
+  }
+
+  /** List. `[GET /api/VirtualMachine/iso]` */
+  list(query: { "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/VirtualMachine/iso`, undefined, query);
+  }
+
+  /** Start upload. `[POST /api/VirtualMachine/iso/uploads]` */
+  startUpload(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/VirtualMachine/iso/uploads`, body, undefined);
+  }
+
+  /** Write slice. `[PUT /api/VirtualMachine/iso/uploads/{uploadId}]` */
+  writeSlice(uploadId: string, query: { "offset"?: unknown; "region"?: unknown } = {}): Promise<any> {
+    return this.c.call('PUT', `/api/VirtualMachine/iso/uploads/${this.c.segment(uploadId)}`, undefined, query);
   }
 }
 
@@ -4711,6 +7036,101 @@ export class VmOperationsApi {
   }
 }
 
+/** Vpn operations. */
+export class VpnApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Overview. `[GET /api/vpn]` */
+  overview(query: { "days"?: unknown } = {}): Promise<any> {
+    return this.c.call('GET', `/api/vpn`, undefined, query);
+  }
+
+  /** Remove. `[DELETE /api/vpn/phones/{id}]` */
+  remove(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/vpn/phones/${this.c.segment(id)}`, undefined, undefined);
+  }
+}
+
+/** VpnApp operations. */
+export class VpnAppApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Address. `[GET /api/vpn/app/address]` */
+  address(): Promise<any> {
+    return this.c.call('GET', `/api/vpn/app/address`, undefined, undefined);
+  }
+
+  /** Close. `[DELETE /api/vpn/app/account]` */
+  close(): Promise<any> {
+    return this.c.call('DELETE', `/api/vpn/app/account`, undefined, undefined);
+  }
+
+  /** History. `[GET /api/vpn/app/history]` */
+  history(): Promise<any> {
+    return this.c.call('GET', `/api/vpn/app/history`, undefined, undefined);
+  }
+
+  /** Me. `[GET /api/vpn/app/me]` */
+  me(): Promise<any> {
+    return this.c.call('GET', `/api/vpn/app/me`, undefined, undefined);
+  }
+
+  /** Purchase. `[POST /api/vpn/app/purchase]` */
+  purchase(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/app/purchase`, body, undefined);
+  }
+
+  /** Regions. `[GET /api/vpn/app/regions]` */
+  regions(): Promise<any> {
+    return this.c.call('GET', `/api/vpn/app/regions`, undefined, undefined);
+  }
+
+  /** Remove. `[DELETE /api/vpn/app/phones/{id}]` */
+  remove(id: string): Promise<any> {
+    return this.c.call('DELETE', `/api/vpn/app/phones/${this.c.segment(id)}`, undefined, undefined);
+  }
+
+  /** Rename. `[PUT /api/vpn/app/phones/{id}]` */
+  rename(id: string, body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/vpn/app/phones/${this.c.segment(id)}`, body, undefined);
+  }
+
+  /** Save details. `[POST /api/vpn/app/details]` */
+  saveDetails(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/app/details`, body, undefined);
+  }
+
+  /** Sign in. `[POST /api/vpn/app/sign-in]` */
+  signIn(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/app/sign-in`, body, undefined);
+  }
+
+  /** Start. `[GET /api/vpn/app/start]` */
+  start(): Promise<any> {
+    return this.c.call('GET', `/api/vpn/app/start`, undefined, undefined);
+  }
+
+  /** Trial. `[POST /api/vpn/app/trial]` */
+  trial(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/app/trial`, body, undefined);
+  }
+}
+
+/** VpnRegion operations. */
+export class VpnRegionApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Phones. `[POST /api/vpn/region/phones]` */
+  phones(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/region/phones`, body, undefined);
+  }
+
+  /** Sessions. `[POST /api/vpn/region/sessions]` */
+  sessions(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/vpn/region/sessions`, body, undefined);
+  }
+}
+
 /** Webmail operations. */
 export class WebmailApi {
   constructor(private readonly c: HiokTransport) {}
@@ -4720,14 +7140,19 @@ export class WebmailApi {
     return this.c.call('POST', `/api/mail/assist`, body, query);
   }
 
+  /** Assist stream. `[POST /api/mail/assist/stream]` */
+  assistStream(body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/assist/stream`, body, query);
+  }
+
   /** Attachment. `[GET /api/mail/messages/{id}/attachments/{attachmentId}]` */
   attachment(id: string, attachmentId: string, query: { "accountId"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/mail/messages/${this.c.segment(id)}/attachments/${this.c.segment(attachmentId)}`, undefined, query);
   }
 
   /** Change password. `[POST /api/mail/password]` */
-  changePassword(body?: unknown): Promise<any> {
-    return this.c.call('POST', `/api/mail/password`, body, undefined);
+  changePassword(body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/password`, body, query);
   }
 
   /** Contacts. `[GET /api/mail/contacts]` */
@@ -4760,6 +7185,16 @@ export class WebmailApi {
     return this.c.call('DELETE', `/api/mail/filters/${this.c.segment(id)}`, undefined, query);
   }
 
+  /** Delete folder. `[DELETE /api/mail/folders/{id}]` */
+  deleteFolder(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/mail/folders/${this.c.segment(id)}`, undefined, query);
+  }
+
+  /** Delete label. `[DELETE /api/mail/labels/{id}]` */
+  deleteLabel(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('DELETE', `/api/mail/labels/${this.c.segment(id)}`, undefined, query);
+  }
+
   /** Drop upload. `[DELETE /api/mail/attachments/{id}]` */
   dropUpload(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
     return this.c.call('DELETE', `/api/mail/attachments/${this.c.segment(id)}`, undefined, query);
@@ -4776,8 +7211,18 @@ export class WebmailApi {
   }
 
   /** Folders. `[GET /api/mail/folders]` */
-  folders(query: { "accountId"?: unknown } = {}): Promise<any> {
+  folders(query: { "accountId"?: unknown; "outbox"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/mail/folders`, undefined, query);
+  }
+
+  /** Hiok id code. `[POST /api/mail/hiokid/code]` */
+  hiokIdCode(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/mail/hiokid/code`, body, undefined);
+  }
+
+  /** Label messages. `[POST /api/mail/messages/labels]` */
+  labelMessages(body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/messages/labels`, body, query);
   }
 
   /** Me. `[GET /api/mail/me]` */
@@ -4791,7 +7236,7 @@ export class WebmailApi {
   }
 
   /** Messages. `[GET /api/mail/messages]` */
-  messages(query: { "accountId"?: unknown; "folderId"?: unknown; "q"?: unknown; "unread"?: unknown; "starred"?: unknown; "page"?: unknown; "pageSize"?: unknown } = {}): Promise<any> {
+  messages(query: { "accountId"?: unknown; "folderId"?: unknown; "q"?: unknown; "unread"?: unknown; "starred"?: unknown; "page"?: unknown; "pageSize"?: unknown; "labelId"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/mail/messages`, undefined, query);
   }
 
@@ -4805,9 +7250,39 @@ export class WebmailApi {
     return this.c.call('POST', `/api/mail/messages/move`, body, query);
   }
 
+  /** Mute. `[POST /api/mail/messages/mute]` */
+  mute(body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/messages/mute`, body, query);
+  }
+
+  /** Push. `[GET /api/mail/push]` */
+  push(): Promise<any> {
+    return this.c.call('GET', `/api/mail/push`, undefined, undefined);
+  }
+
+  /** Push off. `[DELETE /api/mail/push]` */
+  pushOff(): Promise<any> {
+    return this.c.call('DELETE', `/api/mail/push`, undefined, undefined);
+  }
+
+  /** Push on. `[PUT /api/mail/push]` */
+  pushOn(body?: unknown): Promise<any> {
+    return this.c.call('PUT', `/api/mail/push`, body, undefined);
+  }
+
+  /** Push test. `[POST /api/mail/push/test]` */
+  pushTest(): Promise<any> {
+    return this.c.call('POST', `/api/mail/push/test`, undefined, undefined);
+  }
+
   /** Quote. `[GET /api/mail/messages/{id}/quote]` */
   quote(id: string, query: { "accountId"?: unknown; "forward"?: unknown } = {}): Promise<any> {
     return this.c.call('GET', `/api/mail/messages/${this.c.segment(id)}/quote`, undefined, query);
+  }
+
+  /** Recall. `[POST /api/mail/messages/{id}/recall]` */
+  recall(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/messages/${this.c.segment(id)}/recall`, undefined, query);
   }
 
   /** Save draft. `[POST /api/mail/draft]` */
@@ -4825,6 +7300,16 @@ export class WebmailApi {
     return this.c.call('POST', `/api/mail/send`, body, query);
   }
 
+  /** Send again. `[POST /api/mail/outbox/{id}/again]` */
+  sendAgain(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/outbox/${this.c.segment(id)}/again`, undefined, query);
+  }
+
+  /** Session accounts. `[GET /api/mail/accounts]` */
+  sessionAccounts(): Promise<any> {
+    return this.c.call('GET', `/api/mail/accounts`, undefined, undefined);
+  }
+
   /** Settings. `[PATCH /api/mail/settings]` */
   settings(body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
     return this.c.call('PATCH', `/api/mail/settings`, body, query);
@@ -4835,14 +7320,34 @@ export class WebmailApi {
     return this.c.call('POST', `/api/mail/signin`, body, undefined);
   }
 
+  /** Sign in with hiok id. `[POST /api/mail/signin/hiokid]` */
+  signInWithHiokId(body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/mail/signin/hiokid`, body, undefined);
+  }
+
   /** Sign out. `[POST /api/mail/signout]` */
   signOut(): Promise<any> {
     return this.c.call('POST', `/api/mail/signout`, undefined, undefined);
   }
 
+  /** Stop sending. `[POST /api/mail/outbox/{id}/stop]` */
+  stopSending(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('POST', `/api/mail/outbox/${this.c.segment(id)}/stop`, undefined, query);
+  }
+
   /** Unschedule. `[POST /api/mail/schedule/{id}/cancel]` */
   unschedule(id: string, query: { "accountId"?: unknown } = {}): Promise<any> {
     return this.c.call('POST', `/api/mail/schedule/${this.c.segment(id)}/cancel`, undefined, query);
+  }
+
+  /** Update folder. `[PATCH /api/mail/folders/{id}]` */
+  updateFolder(id: string, body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PATCH', `/api/mail/folders/${this.c.segment(id)}`, body, query);
+  }
+
+  /** Update label. `[PATCH /api/mail/labels/{id}]` */
+  updateLabel(id: string, body?: unknown, query: { "accountId"?: unknown } = {}): Promise<any> {
+    return this.c.call('PATCH', `/api/mail/labels/${this.c.segment(id)}`, body, query);
   }
 
   /** Upload. `[POST /api/mail/attachments]` */
@@ -4936,6 +7441,51 @@ export class WidgetApi {
   }
 }
 
+/** Workplace operations. */
+export class WorkplaceApi {
+  constructor(private readonly c: HiokTransport) {}
+
+  /** Accept. `[POST /api/workplace/invitations/{invitationId}/accept]` */
+  accept(invitationId: string): Promise<any> {
+    return this.c.call('POST', `/api/workplace/invitations/${this.c.segment(invitationId)}/accept`, undefined, undefined);
+  }
+
+  /** Create. `[POST /api/workplace/{id}/mailboxes]` */
+  create(id: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(id)}/mailboxes`, body, undefined);
+  }
+
+  /** Invitations. `[GET /api/workplace/invitations]` */
+  invitations(): Promise<any> {
+    return this.c.call('GET', `/api/workplace/invitations`, undefined, undefined);
+  }
+
+  /** Invite member. `[POST /api/workplace/{id}/mailboxes/{accountId}/invitations]` */
+  inviteMember(id: string, accountId: string, body?: unknown): Promise<any> {
+    return this.c.call('POST', `/api/workplace/${this.c.segment(id)}/mailboxes/${this.c.segment(accountId)}/invitations`, body, undefined);
+  }
+
+  /** Mailboxes. `[GET /api/workplace/{id}/mailboxes]` */
+  mailboxes(id: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(id)}/mailboxes`, undefined, undefined);
+  }
+
+  /** Members. `[GET /api/workplace/{id}/mailboxes/{accountId}/members]` */
+  members(id: string, accountId: string): Promise<any> {
+    return this.c.call('GET', `/api/workplace/${this.c.segment(id)}/mailboxes/${this.c.segment(accountId)}/members`, undefined, undefined);
+  }
+
+  /** Plan. `[GET /api/workplace/plan]` */
+  plan(): Promise<any> {
+    return this.c.call('GET', `/api/workplace/plan`, undefined, undefined);
+  }
+
+  /** Revoke. `[DELETE /api/workplace/{id}/mailboxes/{accountId}/members/{memberId}]` */
+  revoke(id: string, accountId: string, memberId: string): Promise<any> {
+    return this.c.call('DELETE', `/api/workplace/${this.c.segment(id)}/mailboxes/${this.c.segment(accountId)}/members/${this.c.segment(memberId)}`, undefined, undefined);
+  }
+}
+
 /** Yugabyte operations. */
 export class YugabyteApi {
   constructor(private readonly c: HiokTransport) {}
@@ -5006,10 +7556,22 @@ export class Api {
   readonly accessControl: AccessControlApi;
   readonly account: AccountApi;
   readonly admin: AdminApi;
+  readonly adminAnalytics: AdminAnalyticsApi;
   readonly adminData: AdminDataApi;
   readonly adminDns: AdminDnsApi;
   readonly adminInfrastructure: AdminInfrastructureApi;
+  readonly adminLicensing: AdminLicensingApi;
+  readonly adminMachines: AdminMachinesApi;
+  readonly adminMail: AdminMailApi;
+  readonly adminPayments: AdminPaymentsApi;
+  readonly adminVerification: AdminVerificationApi;
+  readonly adminVpn: AdminVpnApi;
   readonly advisor: AdvisorApi;
+  readonly aiConsole: AiConsoleApi;
+  readonly aiOpenAi: AiOpenAiApi;
+  readonly aiPublic: AiPublicApi;
+  readonly aiSuites: AiSuitesApi;
+  readonly aiWorkspace: AiWorkspaceApi;
   readonly analytics: AnalyticsApi;
   readonly apiManagement: ApiManagementApi;
   readonly assistant: AssistantApi;
@@ -5031,6 +7593,9 @@ export class Api {
   readonly dockerImages: DockerImagesApi;
   readonly downloads: DownloadsApi;
   readonly dps: DpsApi;
+  readonly enquiries: EnquiriesApi;
+  readonly erp: ErpApi;
+  readonly externalMail: ExternalMailApi;
   readonly fx: FxApi;
   readonly groups: GroupsApi;
   readonly hierarchyView: HierarchyViewApi;
@@ -5040,7 +7605,9 @@ export class Api {
   readonly hiokUsers: HiokUsersApi;
   readonly hybrid: HybridApi;
   readonly identity: IdentityApi;
+  readonly identityVerification: IdentityVerificationApi;
   readonly infrastructure: InfrastructureApi;
+  readonly installation: InstallationApi;
   readonly integrations: IntegrationsApi;
   readonly ioTDeviceGateway: IoTDeviceGatewayApi;
   readonly ioTHub: IoTHubApi;
@@ -5048,37 +7615,53 @@ export class Api {
   readonly ioTHubDiagnostics: IoTHubDiagnosticsApi;
   readonly ioTHubManagement: IoTHubManagementApi;
   readonly ioTHubProtocol: IoTHubProtocolApi;
+  readonly iphoneProfile: IphoneProfileApi;
   readonly k9sConsole: K9sConsoleApi;
   readonly keyVault: KeyVaultApi;
   readonly kubernetes: KubernetesApi;
+  readonly kubernetesManagement: KubernetesManagementApi;
+  readonly machines: MachinesApi;
   readonly mailAdmin: MailAdminApi;
   readonly marketplace: MarketplaceApi;
+  readonly mesh: MeshApi;
   readonly metrics: MetricsApi;
   readonly mongo: MongoApi;
   readonly mySqlDatabase: MySqlDatabaseApi;
   readonly networkAccess: NetworkAccessApi;
+  readonly networkInterface: NetworkInterfaceApi;
+  readonly networkPresence: NetworkPresenceApi;
+  readonly networkSecurityGroup: NetworkSecurityGroupApi;
   readonly notification: NotificationApi;
   readonly oAuth: OAuthApi;
   readonly oVS: OVSApi;
   readonly oidc: OidcApi;
   readonly panel: PanelApi;
+  readonly photosApp: PhotosAppApi;
+  readonly photosShare: PhotosShareApi;
   readonly postgresDatabase: PostgresDatabaseApi;
   readonly pricing: PricingApi;
+  readonly privateDns: PrivateDnsApi;
+  readonly privateRegions: PrivateRegionsApi;
   readonly profile: ProfileApi;
   readonly pulse: PulseApi;
   readonly recentResources: RecentResourcesApi;
+  readonly regionalCustomerKeys: RegionalCustomerKeysApi;
+  readonly regionalHealth: RegionalHealthApi;
+  readonly regionalPlatformKeys: RegionalPlatformKeysApi;
+  readonly regions: RegionsApi;
   readonly resourceGovernance: ResourceGovernanceApi;
   readonly resourceGroups: ResourceGroupsApi;
   readonly resourceMetrics: ResourceMetricsApi;
   readonly resourceOperations: ResourceOperationsApi;
   readonly sandbox: SandboxApi;
   readonly search: SearchApi;
+  readonly secondStep: SecondStepApi;
   readonly serviceBus: ServiceBusApi;
   readonly slack: SlackApi;
-  readonly sqlServerDatabase: SqlServerDatabaseApi;
   readonly storage: StorageApi;
   readonly storageAccount: StorageAccountApi;
   readonly storageData: StorageDataApi;
+  readonly storageImport: StorageImportApi;
   readonly storageObject: StorageObjectApi;
   readonly streamAnalytics: StreamAnalyticsApi;
   readonly streamPipeline: StreamPipelineApi;
@@ -5086,25 +7669,48 @@ export class Api {
   readonly subscription: SubscriptionApi;
   readonly support: SupportApi;
   readonly supportQueue: SupportQueueApi;
+  readonly telemetry: TelemetryApi;
+  readonly topUp: TopUpApi;
   readonly upload: UploadApi;
+  readonly urlAdmin: UrlAdminApi;
+  readonly urlApp: UrlAppApi;
   readonly vPNGateway: VPNGatewayApi;
   readonly vXLAN: VXLANApi;
   readonly virtualMachine: VirtualMachineApi;
   readonly virtualNetwork: VirtualNetworkApi;
   readonly vmConsole: VmConsoleApi;
+  readonly vmDataDisk: VmDataDiskApi;
+  readonly vmDnsName: VmDnsNameApi;
+  readonly vmIso: VmIsoApi;
   readonly vmNetwork: VmNetworkApi;
   readonly vmOperations: VmOperationsApi;
+  readonly vpn: VpnApi;
+  readonly vpnApp: VpnAppApi;
+  readonly vpnRegion: VpnRegionApi;
   readonly webmail: WebmailApi;
   readonly widget: WidgetApi;
+  readonly workplace: WorkplaceApi;
   readonly yugabyte: YugabyteApi;
   constructor(c: HiokTransport) {
     this.accessControl = new AccessControlApi(c);
     this.account = new AccountApi(c);
     this.admin = new AdminApi(c);
+    this.adminAnalytics = new AdminAnalyticsApi(c);
     this.adminData = new AdminDataApi(c);
     this.adminDns = new AdminDnsApi(c);
     this.adminInfrastructure = new AdminInfrastructureApi(c);
+    this.adminLicensing = new AdminLicensingApi(c);
+    this.adminMachines = new AdminMachinesApi(c);
+    this.adminMail = new AdminMailApi(c);
+    this.adminPayments = new AdminPaymentsApi(c);
+    this.adminVerification = new AdminVerificationApi(c);
+    this.adminVpn = new AdminVpnApi(c);
     this.advisor = new AdvisorApi(c);
+    this.aiConsole = new AiConsoleApi(c);
+    this.aiOpenAi = new AiOpenAiApi(c);
+    this.aiPublic = new AiPublicApi(c);
+    this.aiSuites = new AiSuitesApi(c);
+    this.aiWorkspace = new AiWorkspaceApi(c);
     this.analytics = new AnalyticsApi(c);
     this.apiManagement = new ApiManagementApi(c);
     this.assistant = new AssistantApi(c);
@@ -5126,6 +7732,9 @@ export class Api {
     this.dockerImages = new DockerImagesApi(c);
     this.downloads = new DownloadsApi(c);
     this.dps = new DpsApi(c);
+    this.enquiries = new EnquiriesApi(c);
+    this.erp = new ErpApi(c);
+    this.externalMail = new ExternalMailApi(c);
     this.fx = new FxApi(c);
     this.groups = new GroupsApi(c);
     this.hierarchyView = new HierarchyViewApi(c);
@@ -5135,7 +7744,9 @@ export class Api {
     this.hiokUsers = new HiokUsersApi(c);
     this.hybrid = new HybridApi(c);
     this.identity = new IdentityApi(c);
+    this.identityVerification = new IdentityVerificationApi(c);
     this.infrastructure = new InfrastructureApi(c);
+    this.installation = new InstallationApi(c);
     this.integrations = new IntegrationsApi(c);
     this.ioTDeviceGateway = new IoTDeviceGatewayApi(c);
     this.ioTHub = new IoTHubApi(c);
@@ -5143,37 +7754,53 @@ export class Api {
     this.ioTHubDiagnostics = new IoTHubDiagnosticsApi(c);
     this.ioTHubManagement = new IoTHubManagementApi(c);
     this.ioTHubProtocol = new IoTHubProtocolApi(c);
+    this.iphoneProfile = new IphoneProfileApi(c);
     this.k9sConsole = new K9sConsoleApi(c);
     this.keyVault = new KeyVaultApi(c);
     this.kubernetes = new KubernetesApi(c);
+    this.kubernetesManagement = new KubernetesManagementApi(c);
+    this.machines = new MachinesApi(c);
     this.mailAdmin = new MailAdminApi(c);
     this.marketplace = new MarketplaceApi(c);
+    this.mesh = new MeshApi(c);
     this.metrics = new MetricsApi(c);
     this.mongo = new MongoApi(c);
     this.mySqlDatabase = new MySqlDatabaseApi(c);
     this.networkAccess = new NetworkAccessApi(c);
+    this.networkInterface = new NetworkInterfaceApi(c);
+    this.networkPresence = new NetworkPresenceApi(c);
+    this.networkSecurityGroup = new NetworkSecurityGroupApi(c);
     this.notification = new NotificationApi(c);
     this.oAuth = new OAuthApi(c);
     this.oVS = new OVSApi(c);
     this.oidc = new OidcApi(c);
     this.panel = new PanelApi(c);
+    this.photosApp = new PhotosAppApi(c);
+    this.photosShare = new PhotosShareApi(c);
     this.postgresDatabase = new PostgresDatabaseApi(c);
     this.pricing = new PricingApi(c);
+    this.privateDns = new PrivateDnsApi(c);
+    this.privateRegions = new PrivateRegionsApi(c);
     this.profile = new ProfileApi(c);
     this.pulse = new PulseApi(c);
     this.recentResources = new RecentResourcesApi(c);
+    this.regionalCustomerKeys = new RegionalCustomerKeysApi(c);
+    this.regionalHealth = new RegionalHealthApi(c);
+    this.regionalPlatformKeys = new RegionalPlatformKeysApi(c);
+    this.regions = new RegionsApi(c);
     this.resourceGovernance = new ResourceGovernanceApi(c);
     this.resourceGroups = new ResourceGroupsApi(c);
     this.resourceMetrics = new ResourceMetricsApi(c);
     this.resourceOperations = new ResourceOperationsApi(c);
     this.sandbox = new SandboxApi(c);
     this.search = new SearchApi(c);
+    this.secondStep = new SecondStepApi(c);
     this.serviceBus = new ServiceBusApi(c);
     this.slack = new SlackApi(c);
-    this.sqlServerDatabase = new SqlServerDatabaseApi(c);
     this.storage = new StorageApi(c);
     this.storageAccount = new StorageAccountApi(c);
     this.storageData = new StorageDataApi(c);
+    this.storageImport = new StorageImportApi(c);
     this.storageObject = new StorageObjectApi(c);
     this.streamAnalytics = new StreamAnalyticsApi(c);
     this.streamPipeline = new StreamPipelineApi(c);
@@ -5181,16 +7808,27 @@ export class Api {
     this.subscription = new SubscriptionApi(c);
     this.support = new SupportApi(c);
     this.supportQueue = new SupportQueueApi(c);
+    this.telemetry = new TelemetryApi(c);
+    this.topUp = new TopUpApi(c);
     this.upload = new UploadApi(c);
+    this.urlAdmin = new UrlAdminApi(c);
+    this.urlApp = new UrlAppApi(c);
     this.vPNGateway = new VPNGatewayApi(c);
     this.vXLAN = new VXLANApi(c);
     this.virtualMachine = new VirtualMachineApi(c);
     this.virtualNetwork = new VirtualNetworkApi(c);
     this.vmConsole = new VmConsoleApi(c);
+    this.vmDataDisk = new VmDataDiskApi(c);
+    this.vmDnsName = new VmDnsNameApi(c);
+    this.vmIso = new VmIsoApi(c);
     this.vmNetwork = new VmNetworkApi(c);
     this.vmOperations = new VmOperationsApi(c);
+    this.vpn = new VpnApi(c);
+    this.vpnApp = new VpnAppApi(c);
+    this.vpnRegion = new VpnRegionApi(c);
     this.webmail = new WebmailApi(c);
     this.widget = new WidgetApi(c);
+    this.workplace = new WorkplaceApi(c);
     this.yugabyte = new YugabyteApi(c);
   }
 }

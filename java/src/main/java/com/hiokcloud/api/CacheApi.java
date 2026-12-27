@@ -78,6 +78,11 @@ public final class CacheApi {
         return c.send("POST", "/api/Cache/" + HiokClient.segment(id) + "/keys/rotate", null, null);
     }
 
+    /** Start. [POST /api/Cache/{id}/start] */
+    public JsonNode start(String id) {
+        return c.send("POST", "/api/Cache/" + HiokClient.segment(id) + "/start", null, null);
+    }
+
     /** Stats. [GET /api/Cache/{id}/stats] */
     public JsonNode stats(String id, Object region) {
         Map<String, Object> query_ = new LinkedHashMap<>();
@@ -86,5 +91,10 @@ public final class CacheApi {
     }
     public JsonNode stats(String id) {
         return stats(id, null);
+    }
+
+    /** Stop. [POST /api/Cache/{id}/stop] */
+    public JsonNode stop(String id) {
+        return c.send("POST", "/api/Cache/" + HiokClient.segment(id) + "/stop", null, null);
     }
 }

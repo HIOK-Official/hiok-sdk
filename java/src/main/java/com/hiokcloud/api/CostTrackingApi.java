@@ -105,17 +105,19 @@ public final class CostTrackingApi {
     }
 
     /** Overview. [GET /api/CostTracking/overview] */
-    public JsonNode overview(Object region, Object subscriptionId, Object from, Object to, Object resourceName) {
+    public JsonNode overview(Object region, Object subscriptionId, Object from, Object to, Object resourceName, Object resourceType, Object resourceId) {
         Map<String, Object> query_ = new LinkedHashMap<>();
         query_.put("region", region);
         query_.put("subscriptionId", subscriptionId);
         query_.put("from", from);
         query_.put("to", to);
         query_.put("resourceName", resourceName);
+        query_.put("resourceType", resourceType);
+        query_.put("resourceId", resourceId);
         return c.send("GET", "/api/CostTracking/overview", null, query_);
     }
     public JsonNode overview() {
-        return overview(null, null, null, null, null);
+        return overview(null, null, null, null, null, null, null);
     }
 
     /** Record cost event. [POST /api/CostTracking/events] */

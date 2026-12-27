@@ -14,10 +14,22 @@ public sealed partial class HiokApi
     public AccessControlApi AccessControl { get; }
     public AccountApi Account { get; }
     public AdminApi Admin { get; }
+    public AdminAnalyticsApi AdminAnalytics { get; }
     public AdminDataApi AdminData { get; }
     public AdminDnsApi AdminDns { get; }
     public AdminInfrastructureApi AdminInfrastructure { get; }
+    public AdminLicensingApi AdminLicensing { get; }
+    public AdminMachinesApi AdminMachines { get; }
+    public AdminMailApi AdminMail { get; }
+    public AdminPaymentsApi AdminPayments { get; }
+    public AdminVerificationApi AdminVerification { get; }
+    public AdminVpnApi AdminVpn { get; }
     public AdvisorApi Advisor { get; }
+    public AiConsoleApi AiConsole { get; }
+    public AiOpenAiApi AiOpenAi { get; }
+    public AiPublicApi AiPublic { get; }
+    public AiSuitesApi AiSuites { get; }
+    public AiWorkspaceApi AiWorkspace { get; }
     public AnalyticsApi Analytics { get; }
     public ApiManagementApi ApiManagement { get; }
     public AssistantApi Assistant { get; }
@@ -39,6 +51,9 @@ public sealed partial class HiokApi
     public DockerImagesApi DockerImages { get; }
     public DownloadsApi Downloads { get; }
     public DpsApi Dps { get; }
+    public EnquiriesApi Enquiries { get; }
+    public ErpApi Erp { get; }
+    public ExternalMailApi ExternalMail { get; }
     public FxApi Fx { get; }
     public GroupsApi Groups { get; }
     public HierarchyViewApi HierarchyView { get; }
@@ -48,7 +63,9 @@ public sealed partial class HiokApi
     public HiokUsersApi HiokUsers { get; }
     public HybridApi Hybrid { get; }
     public IdentityApi Identity { get; }
+    public IdentityVerificationApi IdentityVerification { get; }
     public InfrastructureApi Infrastructure { get; }
+    public InstallationApi Installation { get; }
     public IntegrationsApi Integrations { get; }
     public IoTDeviceGatewayApi IoTDeviceGateway { get; }
     public IoTHubApi IoTHub { get; }
@@ -56,37 +73,53 @@ public sealed partial class HiokApi
     public IoTHubDiagnosticsApi IoTHubDiagnostics { get; }
     public IoTHubManagementApi IoTHubManagement { get; }
     public IoTHubProtocolApi IoTHubProtocol { get; }
+    public IphoneProfileApi IphoneProfile { get; }
     public K9sConsoleApi K9sConsole { get; }
     public KeyVaultApi KeyVault { get; }
     public KubernetesApi Kubernetes { get; }
+    public KubernetesManagementApi KubernetesManagement { get; }
+    public MachinesApi Machines { get; }
     public MailAdminApi MailAdmin { get; }
     public MarketplaceApi Marketplace { get; }
+    public MeshApi Mesh { get; }
     public MetricsApi Metrics { get; }
     public MongoApi Mongo { get; }
     public MySqlDatabaseApi MySqlDatabase { get; }
     public NetworkAccessApi NetworkAccess { get; }
+    public NetworkInterfaceApi NetworkInterface { get; }
+    public NetworkPresenceApi NetworkPresence { get; }
+    public NetworkSecurityGroupApi NetworkSecurityGroup { get; }
     public NotificationApi Notification { get; }
     public OAuthApi OAuth { get; }
     public OVSApi OVS { get; }
     public OidcApi Oidc { get; }
     public PanelApi Panel { get; }
+    public PhotosAppApi PhotosApp { get; }
+    public PhotosShareApi PhotosShare { get; }
     public PostgresDatabaseApi PostgresDatabase { get; }
     public PricingApi Pricing { get; }
+    public PrivateDnsApi PrivateDns { get; }
+    public PrivateRegionsApi PrivateRegions { get; }
     public ProfileApi Profile { get; }
     public PulseApi Pulse { get; }
     public RecentResourcesApi RecentResources { get; }
+    public RegionalCustomerKeysApi RegionalCustomerKeys { get; }
+    public RegionalHealthApi RegionalHealth { get; }
+    public RegionalPlatformKeysApi RegionalPlatformKeys { get; }
+    public RegionsApi Regions { get; }
     public ResourceGovernanceApi ResourceGovernance { get; }
     public ResourceGroupsApi ResourceGroups { get; }
     public ResourceMetricsApi ResourceMetrics { get; }
     public ResourceOperationsApi ResourceOperations { get; }
     public SandboxApi Sandbox { get; }
     public SearchApi Search { get; }
+    public SecondStepApi SecondStep { get; }
     public ServiceBusApi ServiceBus { get; }
     public SlackApi Slack { get; }
-    public SqlServerDatabaseApi SqlServerDatabase { get; }
     public StorageApi Storage { get; }
     public StorageAccountApi StorageAccount { get; }
     public StorageDataApi StorageData { get; }
+    public StorageImportApi StorageImport { get; }
     public StorageObjectApi StorageObject { get; }
     public StreamAnalyticsApi StreamAnalytics { get; }
     public StreamPipelineApi StreamPipeline { get; }
@@ -94,16 +127,27 @@ public sealed partial class HiokApi
     public SubscriptionApi Subscription { get; }
     public SupportApi Support { get; }
     public SupportQueueApi SupportQueue { get; }
+    public TelemetryApi Telemetry { get; }
+    public TopUpApi TopUp { get; }
     public UploadApi Upload { get; }
+    public UrlAdminApi UrlAdmin { get; }
+    public UrlAppApi UrlApp { get; }
     public VPNGatewayApi VPNGateway { get; }
     public VXLANApi VXLAN { get; }
     public VirtualMachineApi VirtualMachine { get; }
     public VirtualNetworkApi VirtualNetwork { get; }
     public VmConsoleApi VmConsole { get; }
+    public VmDataDiskApi VmDataDisk { get; }
+    public VmDnsNameApi VmDnsName { get; }
+    public VmIsoApi VmIso { get; }
     public VmNetworkApi VmNetwork { get; }
     public VmOperationsApi VmOperations { get; }
+    public VpnApi Vpn { get; }
+    public VpnAppApi VpnApp { get; }
+    public VpnRegionApi VpnRegion { get; }
     public WebmailApi Webmail { get; }
     public WidgetApi Widget { get; }
+    public WorkplaceApi Workplace { get; }
     public YugabyteApi Yugabyte { get; }
 
     internal HiokApi(HiokClient client)
@@ -111,10 +155,22 @@ public sealed partial class HiokApi
         AccessControl = new AccessControlApi(client);
         Account = new AccountApi(client);
         Admin = new AdminApi(client);
+        AdminAnalytics = new AdminAnalyticsApi(client);
         AdminData = new AdminDataApi(client);
         AdminDns = new AdminDnsApi(client);
         AdminInfrastructure = new AdminInfrastructureApi(client);
+        AdminLicensing = new AdminLicensingApi(client);
+        AdminMachines = new AdminMachinesApi(client);
+        AdminMail = new AdminMailApi(client);
+        AdminPayments = new AdminPaymentsApi(client);
+        AdminVerification = new AdminVerificationApi(client);
+        AdminVpn = new AdminVpnApi(client);
         Advisor = new AdvisorApi(client);
+        AiConsole = new AiConsoleApi(client);
+        AiOpenAi = new AiOpenAiApi(client);
+        AiPublic = new AiPublicApi(client);
+        AiSuites = new AiSuitesApi(client);
+        AiWorkspace = new AiWorkspaceApi(client);
         Analytics = new AnalyticsApi(client);
         ApiManagement = new ApiManagementApi(client);
         Assistant = new AssistantApi(client);
@@ -136,6 +192,9 @@ public sealed partial class HiokApi
         DockerImages = new DockerImagesApi(client);
         Downloads = new DownloadsApi(client);
         Dps = new DpsApi(client);
+        Enquiries = new EnquiriesApi(client);
+        Erp = new ErpApi(client);
+        ExternalMail = new ExternalMailApi(client);
         Fx = new FxApi(client);
         Groups = new GroupsApi(client);
         HierarchyView = new HierarchyViewApi(client);
@@ -145,7 +204,9 @@ public sealed partial class HiokApi
         HiokUsers = new HiokUsersApi(client);
         Hybrid = new HybridApi(client);
         Identity = new IdentityApi(client);
+        IdentityVerification = new IdentityVerificationApi(client);
         Infrastructure = new InfrastructureApi(client);
+        Installation = new InstallationApi(client);
         Integrations = new IntegrationsApi(client);
         IoTDeviceGateway = new IoTDeviceGatewayApi(client);
         IoTHub = new IoTHubApi(client);
@@ -153,37 +214,53 @@ public sealed partial class HiokApi
         IoTHubDiagnostics = new IoTHubDiagnosticsApi(client);
         IoTHubManagement = new IoTHubManagementApi(client);
         IoTHubProtocol = new IoTHubProtocolApi(client);
+        IphoneProfile = new IphoneProfileApi(client);
         K9sConsole = new K9sConsoleApi(client);
         KeyVault = new KeyVaultApi(client);
         Kubernetes = new KubernetesApi(client);
+        KubernetesManagement = new KubernetesManagementApi(client);
+        Machines = new MachinesApi(client);
         MailAdmin = new MailAdminApi(client);
         Marketplace = new MarketplaceApi(client);
+        Mesh = new MeshApi(client);
         Metrics = new MetricsApi(client);
         Mongo = new MongoApi(client);
         MySqlDatabase = new MySqlDatabaseApi(client);
         NetworkAccess = new NetworkAccessApi(client);
+        NetworkInterface = new NetworkInterfaceApi(client);
+        NetworkPresence = new NetworkPresenceApi(client);
+        NetworkSecurityGroup = new NetworkSecurityGroupApi(client);
         Notification = new NotificationApi(client);
         OAuth = new OAuthApi(client);
         OVS = new OVSApi(client);
         Oidc = new OidcApi(client);
         Panel = new PanelApi(client);
+        PhotosApp = new PhotosAppApi(client);
+        PhotosShare = new PhotosShareApi(client);
         PostgresDatabase = new PostgresDatabaseApi(client);
         Pricing = new PricingApi(client);
+        PrivateDns = new PrivateDnsApi(client);
+        PrivateRegions = new PrivateRegionsApi(client);
         Profile = new ProfileApi(client);
         Pulse = new PulseApi(client);
         RecentResources = new RecentResourcesApi(client);
+        RegionalCustomerKeys = new RegionalCustomerKeysApi(client);
+        RegionalHealth = new RegionalHealthApi(client);
+        RegionalPlatformKeys = new RegionalPlatformKeysApi(client);
+        Regions = new RegionsApi(client);
         ResourceGovernance = new ResourceGovernanceApi(client);
         ResourceGroups = new ResourceGroupsApi(client);
         ResourceMetrics = new ResourceMetricsApi(client);
         ResourceOperations = new ResourceOperationsApi(client);
         Sandbox = new SandboxApi(client);
         Search = new SearchApi(client);
+        SecondStep = new SecondStepApi(client);
         ServiceBus = new ServiceBusApi(client);
         Slack = new SlackApi(client);
-        SqlServerDatabase = new SqlServerDatabaseApi(client);
         Storage = new StorageApi(client);
         StorageAccount = new StorageAccountApi(client);
         StorageData = new StorageDataApi(client);
+        StorageImport = new StorageImportApi(client);
         StorageObject = new StorageObjectApi(client);
         StreamAnalytics = new StreamAnalyticsApi(client);
         StreamPipeline = new StreamPipelineApi(client);
@@ -191,16 +268,27 @@ public sealed partial class HiokApi
         Subscription = new SubscriptionApi(client);
         Support = new SupportApi(client);
         SupportQueue = new SupportQueueApi(client);
+        Telemetry = new TelemetryApi(client);
+        TopUp = new TopUpApi(client);
         Upload = new UploadApi(client);
+        UrlAdmin = new UrlAdminApi(client);
+        UrlApp = new UrlAppApi(client);
         VPNGateway = new VPNGatewayApi(client);
         VXLAN = new VXLANApi(client);
         VirtualMachine = new VirtualMachineApi(client);
         VirtualNetwork = new VirtualNetworkApi(client);
         VmConsole = new VmConsoleApi(client);
+        VmDataDisk = new VmDataDiskApi(client);
+        VmDnsName = new VmDnsNameApi(client);
+        VmIso = new VmIsoApi(client);
         VmNetwork = new VmNetworkApi(client);
         VmOperations = new VmOperationsApi(client);
+        Vpn = new VpnApi(client);
+        VpnApp = new VpnAppApi(client);
+        VpnRegion = new VpnRegionApi(client);
         Webmail = new WebmailApi(client);
         Widget = new WidgetApi(client);
+        Workplace = new WorkplaceApi(client);
         Yugabyte = new YugabyteApi(client);
     }
 }
@@ -317,6 +405,10 @@ public sealed partial class AdminApi
     private readonly HiokClient _c;
     internal AdminApi(HiokClient client) => _c = client;
 
+    /// <summary>End sign in wait. <c>[POST /api/Admin/sign-in-wait/end]</c></summary>
+    public Task<JsonNode?> EndSignInWaitAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Admin/sign-in-wait/end", body, null, ct);
+
     /// <summary>Grant. <c>[POST /api/Admin/access]</c></summary>
     public Task<JsonNode?> GrantAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Admin/access", body, null, ct);
@@ -332,6 +424,53 @@ public sealed partial class AdminApi
     /// <summary>Revoke. <c>[DELETE /api/Admin/access/{id}]</c></summary>
     public Task<JsonNode?> RevokeAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Admin/access/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Second step off. <c>[POST /api/Admin/second-step/off]</c></summary>
+    public Task<JsonNode?> SecondStepOffAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Admin/second-step/off", body, null, ct);
+
+    /// <summary>Sign in wait. <c>[GET /api/Admin/sign-in-wait]</c></summary>
+    public Task<JsonNode?> SignInWaitAsync(object? email = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Admin/sign-in-wait", null, new Dictionary<string, object?> { ["email"] = email }, ct);
+}
+
+/// <summary>AdminAnalytics operations.</summary>
+public sealed partial class AdminAnalyticsApi
+{
+    private readonly HiokClient _c;
+    internal AdminAnalyticsApi(HiokClient client) => _c = client;
+
+    /// <summary>Audience. <c>[GET /api/admin/analytics/audience]</c></summary>
+    public Task<JsonNode?> AudienceAsync(object? days = null, object? region = null, object? country = null, object? product = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/audience", null, new Dictionary<string, object?> { ["days"] = days, ["region"] = region, ["country"] = country, ["product"] = product }, ct);
+
+    /// <summary>Consent. <c>[GET /api/admin/analytics/consent]</c></summary>
+    public Task<JsonNode?> ConsentAsync(object? days = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/consent", null, new Dictionary<string, object?> { ["days"] = days }, ct);
+
+    /// <summary>Heatmap. <c>[GET /api/admin/analytics/heatmap]</c></summary>
+    public Task<JsonNode?> HeatmapAsync(object? path = null, object? days = null, object? device = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/heatmap", null, new Dictionary<string, object?> { ["path"] = path, ["days"] = days, ["device"] = device }, ct);
+
+    /// <summary>Overview. <c>[GET /api/admin/analytics/overview]</c></summary>
+    public Task<JsonNode?> OverviewAsync(object? days = null, object? region = null, object? country = null, object? product = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/overview", null, new Dictionary<string, object?> { ["days"] = days, ["region"] = region, ["country"] = country, ["product"] = product }, ct);
+
+    /// <summary>People. <c>[GET /api/admin/analytics/people]</c></summary>
+    public Task<JsonNode?> PeopleAsync(object? days = null, object? q = null, object? region = null, object? country = null, object? product = null, object? anonymous = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/people", null, new Dictionary<string, object?> { ["days"] = days, ["q"] = q, ["region"] = region, ["country"] = country, ["product"] = product, ["anonymous"] = anonymous }, ct);
+
+    /// <summary>Replay. <c>[GET /api/admin/analytics/sessions/{sessionId}/replay]</c></summary>
+    public Task<JsonNode?> ReplayAsync(string sessionId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/sessions/" + HiokClient.Segment(sessionId) + "/replay", null, null, ct);
+
+    /// <summary>Searches. <c>[GET /api/admin/analytics/searches]</c></summary>
+    public Task<JsonNode?> SearchesAsync(object? days = null, object? region = null, object? country = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/searches", null, new Dictionary<string, object?> { ["days"] = days, ["region"] = region, ["country"] = country }, ct);
+
+    /// <summary>Timeline. <c>[GET /api/admin/analytics/timeline]</c></summary>
+    public Task<JsonNode?> TimelineAsync(object? email = null, object? visitor = null, object? days = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/analytics/timeline", null, new Dictionary<string, object?> { ["email"] = email, ["visitor"] = visitor, ["days"] = days }, ct);
 }
 
 /// <summary>AdminData operations.</summary>
@@ -385,6 +524,10 @@ public sealed partial class AdminInfrastructureApi
 {
     private readonly HiokClient _c;
     internal AdminInfrastructureApi(HiokClient client) => _c = client;
+
+    /// <summary>Backups. <c>[GET /api/admin/infrastructure/backups]</c></summary>
+    public Task<JsonNode?> BackupsAsync(object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/infrastructure/backups", null, new Dictionary<string, object?> { ["region"] = region }, ct);
 
     /// <summary>Bridges. <c>[GET /api/admin/infrastructure/bridges]</c></summary>
     public Task<JsonNode?> BridgesAsync(object? region = null, CancellationToken ct = default)
@@ -442,6 +585,14 @@ public sealed partial class AdminInfrastructureApi
     public Task<JsonNode?> NetworksAsync(object? region = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/infrastructure/networks", null, new Dictionary<string, object?> { ["region"] = region }, ct);
 
+    /// <summary>Start backup. <c>[POST /api/admin/infrastructure/backups]</c></summary>
+    public Task<JsonNode?> StartBackupAsync(object? body = null, object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/infrastructure/backups", body, new Dictionary<string, object?> { ["region"] = region }, ct);
+
+    /// <summary>Storage. <c>[GET /api/admin/infrastructure/storage]</c></summary>
+    public Task<JsonNode?> StorageAsync(object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/infrastructure/storage", null, new Dictionary<string, object?> { ["region"] = region }, ct);
+
     /// <summary>Virtual machines. <c>[GET /api/admin/infrastructure/vms]</c></summary>
     public Task<JsonNode?> VirtualMachinesAsync(object? region = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/infrastructure/vms", null, new Dictionary<string, object?> { ["region"] = region }, ct);
@@ -449,6 +600,160 @@ public sealed partial class AdminInfrastructureApi
     /// <summary>Volumes. <c>[GET /api/admin/infrastructure/volumes]</c></summary>
     public Task<JsonNode?> VolumesAsync(object? region = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/infrastructure/volumes", null, new Dictionary<string, object?> { ["region"] = region }, ct);
+}
+
+/// <summary>AdminLicensing operations.</summary>
+public sealed partial class AdminLicensingApi
+{
+    private readonly HiokClient _c;
+    internal AdminLicensingApi(HiokClient client) => _c = client;
+
+    /// <summary>Enquiries. <c>[GET /api/admin/licensing/enquiries]</c></summary>
+    public Task<JsonNode?> EnquiriesAsync(object? status = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/licensing/enquiries", null, new Dictionary<string, object?> { ["status"] = status }, ct);
+
+    /// <summary>Issue. <c>[POST /api/admin/licensing/licences]</c></summary>
+    public Task<JsonNode?> IssueAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/licensing/licences", body, null, ct);
+
+    /// <summary>Key. <c>[GET /api/admin/licensing/licences/{id}/key]</c></summary>
+    public Task<JsonNode?> KeyAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/licensing/licences/" + HiokClient.Segment(id) + "/key", null, null, ct);
+
+    /// <summary>Licences. <c>[GET /api/admin/licensing/licences]</c></summary>
+    public Task<JsonNode?> LicencesAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/licensing/licences", null, null, ct);
+
+    /// <summary>Revoke. <c>[POST /api/admin/licensing/licences/{id}/revoke]</c></summary>
+    public Task<JsonNode?> RevokeAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/licensing/licences/" + HiokClient.Segment(id) + "/revoke", body, null, ct);
+
+    /// <summary>Update enquiry. <c>[PUT /api/admin/licensing/enquiries/{id}]</c></summary>
+    public Task<JsonNode?> UpdateEnquiryAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/admin/licensing/enquiries/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Verify. <c>[POST /api/admin/licensing/verify]</c></summary>
+    public Task<JsonNode?> VerifyAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/licensing/verify", body, null, ct);
+}
+
+/// <summary>AdminMachines operations.</summary>
+public sealed partial class AdminMachinesApi
+{
+    private readonly HiokClient _c;
+    internal AdminMachinesApi(HiokClient client) => _c = client;
+
+    /// <summary>Close month. <c>[POST /api/admin/machines/payouts/close-month]</c></summary>
+    public Task<JsonNode?> CloseMonthAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/machines/payouts/close-month", body, null, ct);
+
+    /// <summary>List. <c>[GET /api/admin/machines]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/machines", null, null, ct);
+
+    /// <summary>Paid. <c>[POST /api/admin/machines/payouts/{id}/paid]</c></summary>
+    public Task<JsonNode?> PaidAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/machines/payouts/" + HiokClient.Segment(id) + "/paid", body, null, ct);
+
+    /// <summary>Review. <c>[POST /api/admin/machines/{id}/review]</c></summary>
+    public Task<JsonNode?> ReviewAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/machines/" + HiokClient.Segment(id) + "/review", body, null, ct);
+
+    /// <summary>Terms. <c>[PUT /api/admin/machines/{id}/terms]</c></summary>
+    public Task<JsonNode?> TermsAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/admin/machines/" + HiokClient.Segment(id) + "/terms", body, null, ct);
+}
+
+/// <summary>AdminMail operations.</summary>
+public sealed partial class AdminMailApi
+{
+    private readonly HiokClient _c;
+    internal AdminMailApi(HiokClient client) => _c = client;
+
+    /// <summary>Accounts. <c>[GET /api/admin/mail/accounts]</c></summary>
+    public Task<JsonNode?> AccountsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/mail/accounts", null, null, ct);
+
+    /// <summary>Attachment. <c>[GET /api/admin/mail/accounts/{accountId}/messages/{id}/attachments/{attachmentId}]</c></summary>
+    public Task<JsonNode?> AttachmentAsync(string accountId, string id, string attachmentId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/mail/accounts/" + HiokClient.Segment(accountId) + "/messages/" + HiokClient.Segment(id) + "/attachments/" + HiokClient.Segment(attachmentId), null, null, ct);
+
+    /// <summary>Message. <c>[GET /api/admin/mail/accounts/{accountId}/messages/{id}]</c></summary>
+    public Task<JsonNode?> MessageAsync(string accountId, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/mail/accounts/" + HiokClient.Segment(accountId) + "/messages/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Messages. <c>[GET /api/admin/mail/accounts/{accountId}/messages]</c></summary>
+    public Task<JsonNode?> MessagesAsync(string accountId, object? folderId = null, object? q = null, object? page = null, object? pageSize = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/mail/accounts/" + HiokClient.Segment(accountId) + "/messages", null, new Dictionary<string, object?> { ["folderId"] = folderId, ["q"] = q, ["page"] = page, ["pageSize"] = pageSize }, ct);
+}
+
+/// <summary>AdminPayments operations.</summary>
+public sealed partial class AdminPaymentsApi
+{
+    private readonly HiokClient _c;
+    internal AdminPaymentsApi(HiokClient client) => _c = client;
+
+    /// <summary>Approve. <c>[POST /api/admin/payments/upi/{id}/approve]</c></summary>
+    public Task<JsonNode?> ApproveAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/payments/upi/" + HiokClient.Segment(id) + "/approve", body, null, ct);
+
+    /// <summary>List. <c>[GET /api/admin/payments/upi]</c></summary>
+    public Task<JsonNode?> ListAsync(object? status = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/payments/upi", null, new Dictionary<string, object?> { ["status"] = status }, ct);
+
+    /// <summary>Reject. <c>[POST /api/admin/payments/upi/{id}/reject]</c></summary>
+    public Task<JsonNode?> RejectAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/payments/upi/" + HiokClient.Segment(id) + "/reject", body, null, ct);
+
+    /// <summary>Unmatched alerts. <c>[GET /api/admin/payments/upi/alerts]</c></summary>
+    public Task<JsonNode?> UnmatchedAlertsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/payments/upi/alerts", null, null, ct);
+}
+
+/// <summary>AdminVerification operations.</summary>
+public sealed partial class AdminVerificationApi
+{
+    private readonly HiokClient _c;
+    internal AdminVerificationApi(HiokClient client) => _c = client;
+
+    /// <summary>Approve. <c>[POST /api/admin/verification/{id}/approve]</c></summary>
+    public Task<JsonNode?> ApproveAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/verification/" + HiokClient.Segment(id) + "/approve", null, null, ct);
+
+    /// <summary>Document. <c>[GET /api/admin/verification/{id}/documents/{documentId}]</c></summary>
+    public Task<JsonNode?> DocumentAsync(string id, string documentId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/verification/" + HiokClient.Segment(id) + "/documents/" + HiokClient.Segment(documentId), null, null, ct);
+
+    /// <summary>List. <c>[GET /api/admin/verification]</c></summary>
+    public Task<JsonNode?> ListAsync(object? status = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/verification", null, new Dictionary<string, object?> { ["status"] = status }, ct);
+
+    /// <summary>Reject. <c>[POST /api/admin/verification/{id}/reject]</c></summary>
+    public Task<JsonNode?> RejectAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/verification/" + HiokClient.Segment(id) + "/reject", body, null, ct);
+}
+
+/// <summary>AdminVpn operations.</summary>
+public sealed partial class AdminVpnApi
+{
+    private readonly HiokClient _c;
+    internal AdminVpnApi(HiokClient client) => _c = client;
+
+    /// <summary>Block. <c>[POST /api/admin/vpn/block]</c></summary>
+    public Task<JsonNode?> BlockAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/vpn/block", body, null, ct);
+
+    /// <summary>Grant. <c>[POST /api/admin/vpn/grant]</c></summary>
+    public Task<JsonNode?> GrantAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/vpn/grant", body, null, ct);
+
+    /// <summary>Look up. <c>[POST /api/admin/vpn/look-up]</c></summary>
+    public Task<JsonNode?> LookUpAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/vpn/look-up", body, null, ct);
+
+    /// <summary>Overview. <c>[GET /api/admin/vpn]</c></summary>
+    public Task<JsonNode?> OverviewAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/vpn", null, null, ct);
 }
 
 /// <summary>Advisor operations.</summary>
@@ -484,6 +789,437 @@ public sealed partial class AdvisorApi
     /// <summary>Update task. <c>[PATCH /api/advisor/tasks/{id}]</c></summary>
     public Task<JsonNode?> UpdateTaskAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/advisor/tasks/" + HiokClient.Segment(id), body, null, ct);
+}
+
+/// <summary>AiConsole operations.</summary>
+public sealed partial class AiConsoleApi
+{
+    private readonly HiokClient _c;
+    internal AiConsoleApi(HiokClient client) => _c = client;
+
+    /// <summary>Add connection. <c>[POST /api/ai/connections]</c></summary>
+    public Task<JsonNode?> AddConnectionAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/connections", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Add guardrail. <c>[POST /api/ai/guardrails]</c></summary>
+    public Task<JsonNode?> AddGuardrailAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/guardrails", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Catalog. <c>[GET /api/ai/catalog]</c></summary>
+    public Task<JsonNode?> CatalogAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/catalog", null, null, ct);
+
+    /// <summary>Connections. <c>[GET /api/ai/connections]</c></summary>
+    public Task<JsonNode?> ConnectionsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/connections", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Create key. <c>[POST /api/ai/keys]</c></summary>
+    public Task<JsonNode?> CreateKeyAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/keys", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete connection. <c>[DELETE /api/ai/connections/{id}]</c></summary>
+    public Task<JsonNode?> DeleteConnectionAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/connections/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete guardrail. <c>[DELETE /api/ai/guardrails/{id}]</c></summary>
+    public Task<JsonNode?> DeleteGuardrailAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/guardrails/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Get settings. <c>[GET /api/ai/settings]</c></summary>
+    public Task<JsonNode?> GetSettingsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/settings", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Guardrails. <c>[GET /api/ai/guardrails]</c></summary>
+    public Task<JsonNode?> GuardrailsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/guardrails", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Hf files. <c>[GET /api/ai/hf/files]</c></summary>
+    public Task<JsonNode?> HfFilesAsync(object? repo = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/hf/files", null, new Dictionary<string, object?> { ["repo"] = repo, ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Hf search. <c>[GET /api/ai/hf/search]</c></summary>
+    public Task<JsonNode?> HfSearchAsync(object? q = null, object? kind = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/hf/search", null, new Dictionary<string, object?> { ["q"] = q, ["kind"] = kind, ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Keys. <c>[GET /api/ai/keys]</c></summary>
+    public Task<JsonNode?> KeysAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/keys", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Models. <c>[GET /api/ai/models]</c></summary>
+    public Task<JsonNode?> ModelsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/models", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Overview. <c>[GET /api/ai/overview]</c></summary>
+    public Task<JsonNode?> OverviewAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/overview", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Playground. <c>[POST /api/ai/playground/chat]</c></summary>
+    public Task<JsonNode?> PlaygroundAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/playground/chat", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Playground embeddings. <c>[POST /api/ai/playground/embeddings]</c></summary>
+    public Task<JsonNode?> PlaygroundEmbeddingsAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/playground/embeddings", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Providers. <c>[GET /api/ai/providers]</c></summary>
+    public Task<JsonNode?> ProvidersAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/providers", null, null, ct);
+
+    /// <summary>Put settings. <c>[PUT /api/ai/settings]</c></summary>
+    public Task<JsonNode?> PutSettingsAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/settings", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Requests. <c>[GET /api/ai/requests]</c></summary>
+    public Task<JsonNode?> RequestsAsync(object? suiteId = null, object? page = null, object? status = null, object? model = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/requests", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["page"] = page, ["status"] = status, ["model"] = model }, ct);
+
+    /// <summary>Revoke key. <c>[DELETE /api/ai/keys/{id}]</c></summary>
+    public Task<JsonNode?> RevokeKeyAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/keys/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Score. <c>[POST /api/ai/traces/{id}/scores]</c></summary>
+    public Task<JsonNode?> ScoreAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/traces/" + HiokClient.Segment(id) + "/scores", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Subscriptions. <c>[GET /api/ai/subscriptions]</c></summary>
+    public Task<JsonNode?> SubscriptionsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/subscriptions", null, null, ct);
+
+    /// <summary>Test connection. <c>[POST /api/ai/connections/{id}/test]</c></summary>
+    public Task<JsonNode?> TestConnectionAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/connections/" + HiokClient.Segment(id) + "/test", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Test guardrail. <c>[POST /api/ai/guardrails/test]</c></summary>
+    public Task<JsonNode?> TestGuardrailAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/guardrails/test", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Trace. <c>[GET /api/ai/traces/{id}]</c></summary>
+    public Task<JsonNode?> TraceAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/traces/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Traces. <c>[GET /api/ai/traces]</c></summary>
+    public Task<JsonNode?> TracesAsync(object? suiteId = null, object? q = null, object? source = null, object? status = null, object? session = null, object? page = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/traces", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["q"] = q, ["source"] = source, ["status"] = status, ["session"] = session, ["page"] = page }, ct);
+
+    /// <summary>Update connection. <c>[PUT /api/ai/connections/{id}]</c></summary>
+    public Task<JsonNode?> UpdateConnectionAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/connections/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Update guardrail. <c>[PUT /api/ai/guardrails/{id}]</c></summary>
+    public Task<JsonNode?> UpdateGuardrailAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/guardrails/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Update key. <c>[PUT /api/ai/keys/{id}]</c></summary>
+    public Task<JsonNode?> UpdateKeyAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/keys/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Usage. <c>[GET /api/ai/usage]</c></summary>
+    public Task<JsonNode?> UsageAsync(object? suiteId = null, object? days = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/usage", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["days"] = days }, ct);
+}
+
+/// <summary>AiOpenAi operations.</summary>
+public sealed partial class AiOpenAiApi
+{
+    private readonly HiokClient _c;
+    internal AiOpenAiApi(HiokClient client) => _c = client;
+
+    /// <summary>Agent run. <c>[GET /api/ai/v1/agents/runs/{id}]</c></summary>
+    public Task<JsonNode?> AgentRunAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/v1/agents/runs/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Chat. <c>[POST /api/ai/v1/chat/completions]</c></summary>
+    public Task<JsonNode?> ChatAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/v1/chat/completions", null, null, ct);
+
+    /// <summary>Embeddings. <c>[POST /api/ai/v1/embeddings]</c></summary>
+    public Task<JsonNode?> EmbeddingsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/v1/embeddings", null, null, ct);
+
+    /// <summary>Models. <c>[GET /api/ai/v1/models]</c></summary>
+    public Task<JsonNode?> ModelsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/v1/models", null, null, ct);
+
+    /// <summary>Run agent. <c>[POST /api/ai/v1/agents/{name}/runs]</c></summary>
+    public Task<JsonNode?> RunAgentAsync(string name, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/v1/agents/" + HiokClient.Segment(name) + "/runs", null, null, ct);
+
+    /// <summary>Run workflow. <c>[POST /api/ai/v1/workflows/{name}/runs]</c></summary>
+    public Task<JsonNode?> RunWorkflowAsync(string name, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/v1/workflows/" + HiokClient.Segment(name) + "/runs", null, null, ct);
+}
+
+/// <summary>AiPublic operations.</summary>
+public sealed partial class AiPublicApi
+{
+    private readonly HiokClient _c;
+    internal AiPublicApi(HiokClient client) => _c = client;
+
+    /// <summary>App auth. <c>[GET /api/ai/apps/auth]</c></summary>
+    public Task<JsonNode?> AppAuthAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/apps/auth", null, null, ct);
+
+    /// <summary>App launch. <c>[GET /api/ai/apps/launch]</c></summary>
+    public Task<JsonNode?> AppLaunchAsync(object? t = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/apps/launch", null, new Dictionary<string, object?> { ["t"] = t }, ct);
+
+    /// <summary>Job report. <c>[POST /api/ai/jobs/{id}/report]</c></summary>
+    public Task<JsonNode?> JobReportAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/jobs/" + HiokClient.Segment(id) + "/report", body, null, ct);
+
+    /// <summary>Langfuse health. <c>[GET /api/ai/langfuse/api/public/health]</c></summary>
+    public Task<JsonNode?> LangfuseHealthAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/langfuse/api/public/health", null, null, ct);
+
+    /// <summary>Langfuse ingest. <c>[POST /api/ai/langfuse/api/public/ingestion]</c></summary>
+    public Task<JsonNode?> LangfuseIngestAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/langfuse/api/public/ingestion", body, null, ct);
+
+    /// <summary>Langfuse projects. <c>[GET /api/ai/langfuse/api/public/projects]</c></summary>
+    public Task<JsonNode?> LangfuseProjectsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/langfuse/api/public/projects", null, null, ct);
+
+    /// <summary>Mcp. <c>[POST /api/ai/mcp]</c></summary>
+    public Task<JsonNode?> McpAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/mcp", null, null, ct);
+
+    /// <summary>Mcp get. <c>[GET /api/ai/mcp]</c></summary>
+    public Task<JsonNode?> McpGetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/mcp", null, null, ct);
+
+    /// <summary>Otlp. <c>[POST /api/ai/otel/v1/traces]</c></summary>
+    public Task<JsonNode?> OtlpAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/otel/v1/traces", null, null, ct);
+
+    /// <summary>Otlp post. <c>[POST /api/ai/langfuse/api/public/otel/v1/traces]</c></summary>
+    public Task<JsonNode?> OtlpPostAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/langfuse/api/public/otel/v1/traces", null, null, ct);
+}
+
+/// <summary>AiSuites operations.</summary>
+public sealed partial class AiSuitesApi
+{
+    private readonly HiokClient _c;
+    internal AiSuitesApi(HiokClient client) => _c = client;
+
+    /// <summary>By app. <c>[GET /api/ai/suites/by-app]</c></summary>
+    public Task<JsonNode?> ByAppAsync(object? host = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/suites/by-app", null, new Dictionary<string, object?> { ["host"] = host }, ct);
+
+    /// <summary>Create. <c>[POST /api/ai/suites]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/suites", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/ai/suites/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/suites/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Get. <c>[GET /api/ai/suites/{id}]</c></summary>
+    public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/suites/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>List. <c>[GET /api/ai/suites]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/suites", null, null, ct);
+
+    /// <summary>Update. <c>[PUT /api/ai/suites/{id}]</c></summary>
+    public Task<JsonNode?> UpdateAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/suites/" + HiokClient.Segment(id), body, null, ct);
+}
+
+/// <summary>AiWorkspace operations.</summary>
+public sealed partial class AiWorkspaceApi
+{
+    private readonly HiokClient _c;
+    internal AiWorkspaceApi(HiokClient client) => _c = client;
+
+    /// <summary>Add mcp. <c>[POST /api/ai/mcp-servers]</c></summary>
+    public Task<JsonNode?> AddMcpAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/mcp-servers", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Agent run. <c>[GET /api/ai/agent-runs/{id}]</c></summary>
+    public Task<JsonNode?> AgentRunAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/agent-runs/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Agent runs. <c>[GET /api/ai/agents/{id}/runs]</c></summary>
+    public Task<JsonNode?> AgentRunsAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/agents/" + HiokClient.Segment(id) + "/runs", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Agents. <c>[GET /api/ai/agents]</c></summary>
+    public Task<JsonNode?> AgentsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/agents", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>App logs. <c>[GET /api/ai/apps/{id}/logs]</c></summary>
+    public Task<JsonNode?> AppLogsAsync(string id, object? suiteId = null, object? tail = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/apps/" + HiokClient.Segment(id) + "/logs", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["tail"] = tail }, ct);
+
+    /// <summary>Apps. <c>[GET /api/ai/apps]</c></summary>
+    public Task<JsonNode?> AppsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/apps", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Cancel agent run. <c>[POST /api/ai/agent-runs/{id}/cancel]</c></summary>
+    public Task<JsonNode?> CancelAgentRunAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/agent-runs/" + HiokClient.Segment(id) + "/cancel", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Cancel job. <c>[POST /api/ai/jobs/{id}/cancel]</c></summary>
+    public Task<JsonNode?> CancelJobAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/jobs/" + HiokClient.Segment(id) + "/cancel", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Create agent. <c>[POST /api/ai/agents]</c></summary>
+    public Task<JsonNode?> CreateAgentAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/agents", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Create deployment. <c>[POST /api/ai/deployments]</c></summary>
+    public Task<JsonNode?> CreateDeploymentAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/deployments", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Create workflow. <c>[POST /api/ai/workflows]</c></summary>
+    public Task<JsonNode?> CreateWorkflowAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/workflows", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Dataset. <c>[GET /api/ai/datasets/{id}]</c></summary>
+    public Task<JsonNode?> DatasetAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/datasets/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Datasets. <c>[GET /api/ai/datasets]</c></summary>
+    public Task<JsonNode?> DatasetsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/datasets", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete agent. <c>[DELETE /api/ai/agents/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAgentAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/agents/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete app. <c>[DELETE /api/ai/apps/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAppAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/apps/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete dataset. <c>[DELETE /api/ai/datasets/{id}]</c></summary>
+    public Task<JsonNode?> DeleteDatasetAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/datasets/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete deployment. <c>[DELETE /api/ai/deployments/{id}]</c></summary>
+    public Task<JsonNode?> DeleteDeploymentAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/deployments/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete eval. <c>[DELETE /api/ai/evals/{id}]</c></summary>
+    public Task<JsonNode?> DeleteEvalAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/evals/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete mcp. <c>[DELETE /api/ai/mcp-servers/{id}]</c></summary>
+    public Task<JsonNode?> DeleteMcpAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/mcp-servers/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Delete workflow. <c>[DELETE /api/ai/workflows/{id}]</c></summary>
+    public Task<JsonNode?> DeleteWorkflowAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/ai/workflows/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Deployment logs. <c>[GET /api/ai/deployments/{id}/logs]</c></summary>
+    public Task<JsonNode?> DeploymentLogsAsync(string id, object? suiteId = null, object? replica = null, object? tail = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/deployments/" + HiokClient.Segment(id) + "/logs", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["replica"] = replica, ["tail"] = tail }, ct);
+
+    /// <summary>Deployments. <c>[GET /api/ai/deployments]</c></summary>
+    public Task<JsonNode?> DeploymentsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/deployments", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Eval. <c>[GET /api/ai/evals/{id}]</c></summary>
+    public Task<JsonNode?> EvalAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/evals/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Evals. <c>[GET /api/ai/evals]</c></summary>
+    public Task<JsonNode?> EvalsAsync(object? suiteId = null, object? kind = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/evals", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["kind"] = kind }, ct);
+
+    /// <summary>Import hf. <c>[POST /api/ai/datasets/import-hf]</c></summary>
+    public Task<JsonNode?> ImportHfAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/datasets/import-hf", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Job. <c>[GET /api/ai/jobs/{id}]</c></summary>
+    public Task<JsonNode?> JobAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/jobs/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Job file. <c>[GET /api/ai/jobs/{id}/files]</c></summary>
+    public Task<JsonNode?> JobFileAsync(string id, object? path = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/jobs/" + HiokClient.Segment(id) + "/files", null, new Dictionary<string, object?> { ["path"] = path, ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Jobs. <c>[GET /api/ai/jobs]</c></summary>
+    public Task<JsonNode?> JobsAsync(object? suiteId = null, object? kind = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/jobs", null, new Dictionary<string, object?> { ["suiteId"] = suiteId, ["kind"] = kind }, ct);
+
+    /// <summary>Launch app. <c>[POST /api/ai/apps]</c></summary>
+    public Task<JsonNode?> LaunchAppAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/apps", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Mcp servers. <c>[GET /api/ai/mcp-servers]</c></summary>
+    public Task<JsonNode?> McpServersAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/mcp-servers", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Open app. <c>[POST /api/ai/apps/{id}/open]</c></summary>
+    public Task<JsonNode?> OpenAppAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/apps/" + HiokClient.Segment(id) + "/open", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Refresh mcp. <c>[POST /api/ai/mcp-servers/{id}/refresh]</c></summary>
+    public Task<JsonNode?> RefreshMcpAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/mcp-servers/" + HiokClient.Segment(id) + "/refresh", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Run agent. <c>[POST /api/ai/agents/{id}/runs]</c></summary>
+    public Task<JsonNode?> RunAgentAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/agents/" + HiokClient.Segment(id) + "/runs", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Run workflow. <c>[POST /api/ai/workflows/{id}/runs]</c></summary>
+    public Task<JsonNode?> RunWorkflowAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/workflows/" + HiokClient.Segment(id) + "/runs", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Start app. <c>[POST /api/ai/apps/{id}/start]</c></summary>
+    public Task<JsonNode?> StartAppAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/apps/" + HiokClient.Segment(id) + "/start", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Start deployment. <c>[POST /api/ai/deployments/{id}/start]</c></summary>
+    public Task<JsonNode?> StartDeploymentAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/deployments/" + HiokClient.Segment(id) + "/start", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Start eval. <c>[POST /api/ai/evals]</c></summary>
+    public Task<JsonNode?> StartEvalAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/evals", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Start job. <c>[POST /api/ai/jobs]</c></summary>
+    public Task<JsonNode?> StartJobAsync(object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/jobs", body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Stop app. <c>[POST /api/ai/apps/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopAppAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/apps/" + HiokClient.Segment(id) + "/stop", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Stop deployment. <c>[POST /api/ai/deployments/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopDeploymentAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/ai/deployments/" + HiokClient.Segment(id) + "/stop", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Update agent. <c>[PUT /api/ai/agents/{id}]</c></summary>
+    public Task<JsonNode?> UpdateAgentAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/agents/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Update deployment. <c>[PUT /api/ai/deployments/{id}]</c></summary>
+    public Task<JsonNode?> UpdateDeploymentAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/deployments/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Update workflow. <c>[PUT /api/ai/workflows/{id}]</c></summary>
+    public Task<JsonNode?> UpdateWorkflowAsync(string id, object? body = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/ai/workflows/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Upload dataset. <c>[POST /api/ai/datasets]</c></summary>
+    public Task<JsonNode?> UploadDatasetAsync(IDictionary<string, string>? form = null, IDictionary<string, (string FileName, byte[] Content)>? files = null, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeMultipartAsync(HttpMethod.Post, "/api/ai/datasets", form, files, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Workflow run. <c>[GET /api/ai/workflow-runs/{id}]</c></summary>
+    public Task<JsonNode?> WorkflowRunAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/workflow-runs/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Workflow runs. <c>[GET /api/ai/workflows/{id}/runs]</c></summary>
+    public Task<JsonNode?> WorkflowRunsAsync(string id, object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/workflows/" + HiokClient.Segment(id) + "/runs", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
+
+    /// <summary>Workflows. <c>[GET /api/ai/workflows]</c></summary>
+    public Task<JsonNode?> WorkflowsAsync(object? suiteId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ai/workflows", null, new Dictionary<string, object?> { ["suiteId"] = suiteId }, ct);
 }
 
 /// <summary>Analytics operations.</summary>
@@ -650,9 +1386,17 @@ public sealed partial class AssistantApi
     public Task<JsonNode?> AskAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/assistant/ask", body, null, ct);
 
+    /// <summary>Context. <c>[GET /api/assistant/context]</c></summary>
+    public Task<JsonNode?> ContextAsync(object? part = null, object? focus = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/assistant/context", null, new Dictionary<string, object?> { ["part"] = part, ["focus"] = focus }, ct);
+
     /// <summary>Findings. <c>[GET /api/assistant/findings]</c></summary>
     public Task<JsonNode?> FindingsAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/assistant/findings", null, null, ct);
+
+    /// <summary>Form. <c>[POST /api/assistant/form]</c></summary>
+    public Task<JsonNode?> FormAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/assistant/form", body, null, ct);
 
     /// <summary>Stream. <c>[POST /api/assistant/stream]</c></summary>
     public Task<JsonNode?> StreamAsync(CancellationToken ct = default)
@@ -688,6 +1432,10 @@ public sealed partial class BastionApi
     /// <summary>List sessions. <c>[GET /api/Bastion/{id}/sessions]</c></summary>
     public Task<JsonNode?> ListSessionsAsync(string id, object? limit = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Bastion/" + HiokClient.Segment(id) + "/sessions", null, new Dictionary<string, object?> { ["limit"] = limit }, ct);
+
+    /// <summary>List targets. <c>[GET /api/Bastion/{id}/targets]</c></summary>
+    public Task<JsonNode?> ListTargetsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Bastion/" + HiokClient.Segment(id) + "/targets", null, null, ct);
 
     /// <summary>Refresh. <c>[POST /api/Bastion/{id}/refresh]</c></summary>
     public Task<JsonNode?> RefreshAsync(string id, CancellationToken ct = default)
@@ -759,9 +1507,17 @@ public sealed partial class CacheApi
     public Task<JsonNode?> RotateAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Cache/" + HiokClient.Segment(id) + "/keys/rotate", null, null, ct);
 
+    /// <summary>Start. <c>[POST /api/Cache/{id}/start]</c></summary>
+    public Task<JsonNode?> StartAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Cache/" + HiokClient.Segment(id) + "/start", null, null, ct);
+
     /// <summary>Stats. <c>[GET /api/Cache/{id}/stats]</c></summary>
     public Task<JsonNode?> StatsAsync(string id, object? region = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Cache/" + HiokClient.Segment(id) + "/stats", null, new Dictionary<string, object?> { ["region"] = region }, ct);
+
+    /// <summary>Stop. <c>[POST /api/Cache/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Cache/" + HiokClient.Segment(id) + "/stop", null, null, ct);
 }
 
 /// <summary>Cards operations.</summary>
@@ -828,6 +1584,10 @@ public sealed partial class CloudSubscriptionApi
     public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/cloudsubscription/" + HiokClient.Segment(id), null, null, ct);
 
+    /// <summary>Invoices. <c>[GET /api/cloudsubscription/{id}/invoices]</c></summary>
+    public Task<JsonNode?> InvoicesAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/cloudsubscription/" + HiokClient.Segment(id) + "/invoices", null, null, ct);
+
     /// <summary>List. <c>[GET /api/cloudsubscription]</c></summary>
     public Task<JsonNode?> ListAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/cloudsubscription", null, null, ct);
@@ -835,6 +1595,14 @@ public sealed partial class CloudSubscriptionApi
     /// <summary>Payment methods. <c>[GET /api/cloudsubscription/payment-methods]</c></summary>
     public Task<JsonNode?> PaymentMethodsAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/cloudsubscription/payment-methods", null, null, ct);
+
+    /// <summary>Set payment method. <c>[PUT /api/cloudsubscription/{id}/payment-method]</c></summary>
+    public Task<JsonNode?> SetPaymentMethodAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/cloudsubscription/" + HiokClient.Segment(id) + "/payment-method", body, null, ct);
+
+    /// <summary>Set spending limit. <c>[PUT /api/cloudsubscription/{id}/spending-limit]</c></summary>
+    public Task<JsonNode?> SetSpendingLimitAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/cloudsubscription/" + HiokClient.Segment(id) + "/spending-limit", body, null, ct);
 }
 
 /// <summary>CommonServices operations.</summary>
@@ -866,6 +1634,10 @@ public sealed partial class CommunicationApi
     public Task<JsonNode?> CreateConnectorAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services/" + HiokClient.Segment(id) + "/connectors", body, null, ct);
 
+    /// <summary>Create push app. <c>[POST /api/Communication/services/{id}/push-apps]</c></summary>
+    public Task<JsonNode?> CreatePushAppAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps", body, null, ct);
+
     /// <summary>Create service. <c>[POST /api/Communication/services]</c></summary>
     public Task<JsonNode?> CreateServiceAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services", body, null, ct);
@@ -881,6 +1653,14 @@ public sealed partial class CommunicationApi
     /// <summary>Delete message. <c>[DELETE /api/Communication/services/{id}/emails/{messageId}]</c></summary>
     public Task<JsonNode?> DeleteMessageAsync(string id, string messageId, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Communication/services/" + HiokClient.Segment(id) + "/emails/" + HiokClient.Segment(messageId), null, null, ct);
+
+    /// <summary>Delete push app. <c>[DELETE /api/Communication/services/{id}/push-apps/{appId}]</c></summary>
+    public Task<JsonNode?> DeletePushAppAsync(string id, string appId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId), null, null, ct);
+
+    /// <summary>Delete push device. <c>[DELETE /api/Communication/services/{id}/push-apps/{appId}/devices/{deviceId}]</c></summary>
+    public Task<JsonNode?> DeletePushDeviceAsync(string id, string appId, string deviceId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId) + "/devices/" + HiokClient.Segment(deviceId), null, null, ct);
 
     /// <summary>Delete sender. <c>[DELETE /api/Communication/services/{id}/domains/{domainId}/senders/{senderId}]</c></summary>
     public Task<JsonNode?> DeleteSenderAsync(string id, string domainId, string senderId, CancellationToken ct = default)
@@ -910,13 +1690,33 @@ public sealed partial class CommunicationApi
     public Task<JsonNode?> ListMessagesAsync(string id, object? limit = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Communication/services/" + HiokClient.Segment(id) + "/emails", null, new Dictionary<string, object?> { ["limit"] = limit }, ct);
 
+    /// <summary>List push apps. <c>[GET /api/Communication/services/{id}/push-apps]</c></summary>
+    public Task<JsonNode?> ListPushAppsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps", null, null, ct);
+
+    /// <summary>List push devices. <c>[GET /api/Communication/services/{id}/push-apps/{appId}/devices]</c></summary>
+    public Task<JsonNode?> ListPushDevicesAsync(string id, string appId, object? limit = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId) + "/devices", null, new Dictionary<string, object?> { ["limit"] = limit }, ct);
+
+    /// <summary>List push sends. <c>[GET /api/Communication/services/{id}/push-apps/{appId}/sends]</c></summary>
+    public Task<JsonNode?> ListPushSendsAsync(string id, string appId, object? limit = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId) + "/sends", null, new Dictionary<string, object?> { ["limit"] = limit }, ct);
+
     /// <summary>List services. <c>[GET /api/Communication/services]</c></summary>
     public Task<JsonNode?> ListServicesAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Communication/services", null, null, ct);
 
+    /// <summary>Register push device. <c>[POST /api/Communication/services/{id}/push-apps/{appId}/devices]</c></summary>
+    public Task<JsonNode?> RegisterPushDeviceAsync(string id, string appId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId) + "/devices", body, null, ct);
+
     /// <summary>Send email. <c>[POST /api/Communication/services/{id}/emails]</c></summary>
     public Task<JsonNode?> SendEmailAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services/" + HiokClient.Segment(id) + "/emails", body, null, ct);
+
+    /// <summary>Send push. <c>[POST /api/Communication/services/{id}/push-apps/{appId}/send]</c></summary>
+    public Task<JsonNode?> SendPushAsync(string id, string appId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Communication/services/" + HiokClient.Segment(id) + "/push-apps/" + HiokClient.Segment(appId) + "/send", body, null, ct);
 
     /// <summary>Verify domain. <c>[POST /api/Communication/services/{id}/domains/{domainId}/verify]</c></summary>
     public Task<JsonNode?> VerifyDomainAsync(string id, string domainId, CancellationToken ct = default)
@@ -976,6 +1776,10 @@ public sealed partial class ContainerAppApi
     /// <summary>List revisions. <c>[GET /api/ContainerApp/{id}/revisions]</c></summary>
     public Task<JsonNode?> ListRevisionsAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/ContainerApp/" + HiokClient.Segment(id) + "/revisions", null, null, ct);
+
+    /// <summary>Logs. <c>[GET /api/ContainerApp/{id}/logs]</c></summary>
+    public Task<JsonNode?> LogsAsync(string id, object? replica = null, object? tail = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/ContainerApp/" + HiokClient.Segment(id) + "/logs", null, new Dictionary<string, object?> { ["replica"] = replica, ["tail"] = tail }, ct);
 
     /// <summary>Rollback. <c>[POST /api/ContainerApp/{id}/revisions/{revisionName}/rollback]</c></summary>
     public Task<JsonNode?> RollbackAsync(string id, string revisionName, CancellationToken ct = default)
@@ -1254,8 +2058,8 @@ public sealed partial class CostTrackingApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/CostTracking/subscription/" + HiokClient.Segment(subscriptionId), null, new Dictionary<string, object?> { ["period"] = period }, ct);
 
     /// <summary>Overview. <c>[GET /api/CostTracking/overview]</c></summary>
-    public Task<JsonNode?> OverviewAsync(object? region = null, object? subscriptionId = null, object? from = null, object? to = null, object? resourceName = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/CostTracking/overview", null, new Dictionary<string, object?> { ["region"] = region, ["subscriptionId"] = subscriptionId, ["from"] = from, ["to"] = to, ["resourceName"] = resourceName }, ct);
+    public Task<JsonNode?> OverviewAsync(object? region = null, object? subscriptionId = null, object? from = null, object? to = null, object? resourceName = null, object? resourceType = null, object? resourceId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/CostTracking/overview", null, new Dictionary<string, object?> { ["region"] = region, ["subscriptionId"] = subscriptionId, ["from"] = from, ["to"] = to, ["resourceName"] = resourceName, ["resourceType"] = resourceType, ["resourceId"] = resourceId }, ct);
 
     /// <summary>Record cost event. <c>[POST /api/CostTracking/events]</c></summary>
     public Task<JsonNode?> RecordCostEventAsync(object? body = null, CancellationToken ct = default)
@@ -1395,6 +2199,95 @@ public sealed partial class DpsApi
     /// <summary>Registrations. <c>[GET /api/dps/enrollments/{id}/registrations]</c></summary>
     public Task<JsonNode?> RegistrationsAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/dps/enrollments/" + HiokClient.Segment(id) + "/registrations", null, null, ct);
+}
+
+/// <summary>Enquiries operations.</summary>
+public sealed partial class EnquiriesApi
+{
+    private readonly HiokClient _c;
+    internal EnquiriesApi(HiokClient client) => _c = client;
+
+    /// <summary>Pricing. <c>[GET /api/enquiries/onprem-pricing]</c></summary>
+    public Task<JsonNode?> PricingAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/enquiries/onprem-pricing", null, null, ct);
+
+    /// <summary>Public key. <c>[GET /api/licensing/public-key]</c></summary>
+    public Task<JsonNode?> PublicKeyAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/licensing/public-key", null, null, ct);
+
+    /// <summary>Submit. <c>[POST /api/enquiries]</c></summary>
+    public Task<JsonNode?> SubmitAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/enquiries", body, null, ct);
+}
+
+/// <summary>Erp operations.</summary>
+public sealed partial class ErpApi
+{
+    private readonly HiokClient _c;
+    internal ErpApi(HiokClient client) => _c = client;
+
+    /// <summary>List. <c>[GET /api/erp]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/erp", null, null, ct);
+
+    /// <summary>Name available. <c>[GET /api/erp/name-available]</c></summary>
+    public Task<JsonNode?> NameAvailableAsync(object? name = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/erp/name-available", null, new Dictionary<string, object?> { ["name"] = name }, ct);
+}
+
+/// <summary>ExternalMail operations.</summary>
+public sealed partial class ExternalMailApi
+{
+    private readonly HiokClient _c;
+    internal ExternalMailApi(HiokClient client) => _c = client;
+
+    /// <summary>Attempts. <c>[GET /api/workplace/{service}/external-accounts/{connection}/attempts]</c></summary>
+    public Task<JsonNode?> AttemptsAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/attempts", null, null, ct);
+
+    /// <summary>Capabilities. <c>[GET /api/workplace/{service}/external-accounts/capabilities]</c></summary>
+    public Task<JsonNode?> CapabilitiesAsync(string service, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/capabilities", null, null, ct);
+
+    /// <summary>Complete oauth. <c>[POST /api/workplace/external-accounts/oauth/complete]</c></summary>
+    public Task<JsonNode?> CompleteOAuthAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/external-accounts/oauth/complete", body, null, ct);
+
+    /// <summary>Discover. <c>[POST /api/workplace/{service}/external-accounts/{connection}/discover]</c></summary>
+    public Task<JsonNode?> DiscoverAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/discover", null, null, ct);
+
+    /// <summary>Folders. <c>[GET /api/workplace/{service}/external-accounts/{connection}/folders]</c></summary>
+    public Task<JsonNode?> FoldersAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/folders", null, null, ct);
+
+    /// <summary>Link. <c>[POST /api/workplace/{service}/external-accounts]</c></summary>
+    public Task<JsonNode?> LinkAsync(string service, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts", body, null, ct);
+
+    /// <summary>List. <c>[GET /api/workplace/{service}/external-accounts]</c></summary>
+    public Task<JsonNode?> ListAsync(string service, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts", null, null, ct);
+
+    /// <summary>Map. <c>[POST /api/workplace/{service}/external-accounts/{connection}/mappings]</c></summary>
+    public Task<JsonNode?> MapAsync(string service, string connection, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/mappings", body, null, ct);
+
+    /// <summary>Mappings. <c>[GET /api/workplace/{service}/external-accounts/{connection}/mappings]</c></summary>
+    public Task<JsonNode?> MappingsAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/mappings", null, null, ct);
+
+    /// <summary>Revoke. <c>[DELETE /api/workplace/{service}/external-accounts/{connection}]</c></summary>
+    public Task<JsonNode?> RevokeAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection), null, null, ct);
+
+    /// <summary>Start oauth. <c>[POST /api/workplace/{service}/external-accounts/oauth/start]</c></summary>
+    public Task<JsonNode?> StartOAuthAsync(string service, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/oauth/start", body, null, ct);
+
+    /// <summary>Status. <c>[GET /api/workplace/{service}/external-accounts/{connection}/status]</c></summary>
+    public Task<JsonNode?> StatusAsync(string service, string connection, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(service) + "/external-accounts/" + HiokClient.Segment(connection) + "/status", null, null, ct);
 }
 
 /// <summary>Fx operations.</summary>
@@ -1693,6 +2586,14 @@ public sealed partial class HiokUsersApi
     public Task<JsonNode?> ResetPasswordAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/HiokUsers/resetpassword", body, null, ct);
 
+    /// <summary>Sign up document. <c>[GET /api/HiokUsers/signup/{document}]</c></summary>
+    public Task<JsonNode?> SignUpDocumentAsync(string document, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/HiokUsers/signup/" + HiokClient.Segment(document), null, null, ct);
+
+    /// <summary>Sign up form. <c>[GET /api/HiokUsers/signup]</c></summary>
+    public Task<JsonNode?> SignUpFormAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/HiokUsers/signup", null, null, ct);
+
     /// <summary>Update user by id. <c>[PUT /api/HiokUsers/hiokuserupdate/{emailId}]</c></summary>
     public Task<JsonNode?> UpdateUserByIdAsync(string emailId, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/HiokUsers/hiokuserupdate/" + HiokClient.Segment(emailId), body, null, ct);
@@ -1719,6 +2620,10 @@ public sealed partial class HybridApi
     /// <summary>Heartbeat. <c>[POST /api/hybrid/heartbeat]</c></summary>
     public Task<JsonNode?> HeartbeatAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/hybrid/heartbeat", body, null, ct);
+
+    /// <summary>Install. <c>[POST /api/hybrid/resources/{id}/install]</c></summary>
+    public Task<JsonNode?> InstallAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/hybrid/resources/" + HiokClient.Segment(id) + "/install", null, null, ct);
 
     /// <summary>List. <c>[GET /api/hybrid/resources]</c></summary>
     public Task<JsonNode?> ListAsync(CancellationToken ct = default)
@@ -1774,6 +2679,21 @@ public sealed partial class IdentityApi
     /// <summary>Regenerate. <c>[POST /api/identity/{id}/regenerate-secret]</c></summary>
     public Task<JsonNode?> RegenerateAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/identity/" + HiokClient.Segment(id) + "/regenerate-secret", null, null, ct);
+}
+
+/// <summary>IdentityVerification operations.</summary>
+public sealed partial class IdentityVerificationApi
+{
+    private readonly HiokClient _c;
+    internal IdentityVerificationApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /api/billing/identity]</c></summary>
+    public Task<JsonNode?> GetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/billing/identity", null, null, ct);
+
+    /// <summary>Submit. <c>[POST /api/billing/identity]</c></summary>
+    public Task<JsonNode?> SubmitAsync(IDictionary<string, string>? form = null, IDictionary<string, (string FileName, byte[] Content)>? files = null, CancellationToken ct = default)
+        => _c.InvokeMultipartAsync(HttpMethod.Post, "/api/billing/identity", form, files, null, ct);
 }
 
 /// <summary>Infrastructure operations.</summary>
@@ -1837,6 +2757,25 @@ public sealed partial class InfrastructureApi
     /// <summary>Set reverse. <c>[POST /api/Infrastructure/regions/{region}/reverse]</c></summary>
     public Task<JsonNode?> SetReverseAsync(string region, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Infrastructure/regions/" + HiokClient.Segment(region) + "/reverse", body, null, ct);
+}
+
+/// <summary>Installation operations.</summary>
+public sealed partial class InstallationApi
+{
+    private readonly HiokClient _c;
+    internal InstallationApi(HiokClient client) => _c = client;
+
+    /// <summary>Activate. <c>[POST /api/installation/licence]</c></summary>
+    public Task<JsonNode?> ActivateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/installation/licence", body, null, ct);
+
+    /// <summary>Add account. <c>[POST /api/installation/accounts]</c></summary>
+    public Task<JsonNode?> AddAccountAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/installation/accounts", body, null, ct);
+
+    /// <summary>Get. <c>[GET /api/installation]</c></summary>
+    public Task<JsonNode?> GetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/installation", null, null, ct);
 }
 
 /// <summary>Integrations operations.</summary>
@@ -2056,12 +2995,23 @@ public sealed partial class IoTHubProtocolApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/iothub/" + HiokClient.Segment(hubId) + "/pq-sessions", null, null, ct);
 
     /// <summary>Protocols. <c>[GET /api/iothub/protocols]</c></summary>
-    public Task<JsonNode?> ProtocolsAsync(CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/iothub/protocols", null, null, ct);
+    public Task<JsonNode?> ProtocolsAsync(object? hubId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/iothub/protocols", null, new Dictionary<string, object?> { ["hubId"] = hubId }, ct);
 
     /// <summary>Provision. <c>[POST /api/iothub/{hubId}/provision]</c></summary>
     public Task<JsonNode?> ProvisionAsync(string hubId, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/iothub/" + HiokClient.Segment(hubId) + "/provision", body, null, ct);
+}
+
+/// <summary>IphoneProfile operations.</summary>
+public sealed partial class IphoneProfileApi
+{
+    private readonly HiokClient _c;
+    internal IphoneProfileApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /api/mail/iphone]</c></summary>
+    public Task<JsonNode?> GetAsync(object? signed = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/iphone", null, new Dictionary<string, object?> { ["signed"] = signed }, ct);
 }
 
 /// <summary>K9sConsole operations.</summary>
@@ -2073,6 +3023,14 @@ public sealed partial class K9sConsoleApi
     /// <summary>Console. <c>[GET /api/kubernetes/clusters/{id}/console]</c></summary>
     public Task<JsonNode?> ConsoleAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/console", null, null, ct);
+
+    /// <summary>Permission review. <c>[POST /api/kubernetes/clusters/{id}/console-proxy/{path}]</c></summary>
+    public Task<JsonNode?> PermissionReviewAsync(string id, string path, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/console-proxy/" + HiokClient.Segment(path, true), null, null, ct);
+
+    /// <summary>Proxy. <c>[GET /api/kubernetes/clusters/{id}/console-proxy/{path}]</c></summary>
+    public Task<JsonNode?> ProxyAsync(string id, string path, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/console-proxy/" + HiokClient.Segment(path, true), null, null, ct);
 
     /// <summary>Status. <c>[GET /api/kubernetes/clusters/{id}/console/status]</c></summary>
     public Task<JsonNode?> StatusAsync(string id, CancellationToken ct = default)
@@ -2219,6 +3177,88 @@ public sealed partial class KubernetesApi
     /// <summary>Scale. <c>[POST /api/kubernetes/clusters/{id}/workloads/{kind}/{ns}/{name}/scale]</c></summary>
     public Task<JsonNode?> ScaleAsync(string id, string kind, string ns, string name, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/workloads/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(ns) + "/" + HiokClient.Segment(name) + "/scale", body, null, ct);
+
+    /// <summary>Scale pool. <c>[PUT /api/kubernetes/clusters/{id}/node-pools/{poolId}]</c></summary>
+    public Task<JsonNode?> ScalePoolAsync(string id, string poolId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/node-pools/" + HiokClient.Segment(poolId), body, null, ct);
+}
+
+/// <summary>KubernetesManagement operations.</summary>
+public sealed partial class KubernetesManagementApi
+{
+    private readonly HiokClient _c;
+    internal KubernetesManagementApi(HiokClient client) => _c = client;
+
+    /// <summary>Create. <c>[POST /api/kubernetes/clusters/{id}/manage/{kind}]</c></summary>
+    public Task<JsonNode?> CreateAsync(string id, string kind, object? body = null, object? ns = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/manage/" + HiokClient.Segment(kind), body, new Dictionary<string, object?> { ["ns"] = ns }, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/kubernetes/clusters/{id}/manage/{kind}/{name}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, string kind, string name, object? body = null, object? ns = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/manage/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(name), body, new Dictionary<string, object?> { ["ns"] = ns }, ct);
+
+    /// <summary>Get. <c>[GET /api/kubernetes/clusters/{id}/manage/{kind}/{name}]</c></summary>
+    public Task<JsonNode?> GetAsync(string id, string kind, string name, object? ns = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/manage/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(name), null, new Dictionary<string, object?> { ["ns"] = ns }, ct);
+
+    /// <summary>Update. <c>[PUT /api/kubernetes/clusters/{id}/manage/{kind}/{name}]</c></summary>
+    public Task<JsonNode?> UpdateAsync(string id, string kind, string name, object? body = null, object? ns = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/kubernetes/clusters/" + HiokClient.Segment(id) + "/manage/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(name), body, new Dictionary<string, object?> { ["ns"] = ns }, ct);
+}
+
+/// <summary>Machines operations.</summary>
+public sealed partial class MachinesApi
+{
+    private readonly HiokClient _c;
+    internal MachinesApi(HiokClient client) => _c = client;
+
+    /// <summary>Attach. <c>[POST /api/machines]</c></summary>
+    public Task<JsonNode?> AttachAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/machines", body, null, ct);
+
+    /// <summary>Bundle. <c>[GET /api/machines/bundle]</c></summary>
+    public Task<JsonNode?> BundleAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/machines/bundle", null, null, ct);
+
+    /// <summary>Detach. <c>[DELETE /api/machines/{id}]</c></summary>
+    public Task<JsonNode?> DetachAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/machines/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Enroll. <c>[POST /api/machines/enroll]</c></summary>
+    public Task<JsonNode?> EnrollAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/machines/enroll", body, null, ct);
+
+    /// <summary>Heartbeat. <c>[POST /api/machines/agent/heartbeat]</c></summary>
+    public Task<JsonNode?> HeartbeatAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/machines/agent/heartbeat", body, null, ct);
+
+    /// <summary>Installer. <c>[GET /api/machines/installer]</c></summary>
+    public Task<JsonNode?> InstallerAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/machines/installer", null, null, ct);
+
+    /// <summary>Jobs. <c>[GET /api/machines/agent/jobs]</c></summary>
+    public Task<JsonNode?> JobsAsync(object? wait = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/machines/agent/jobs", null, new Dictionary<string, object?> { ["wait"] = wait }, ct);
+
+    /// <summary>Mine. <c>[GET /api/machines]</c></summary>
+    public Task<JsonNode?> MineAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/machines", null, null, ct);
+
+    /// <summary>New install. <c>[POST /api/machines/{id}/install]</c></summary>
+    public Task<JsonNode?> NewInstallAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/machines/" + HiokClient.Segment(id) + "/install", null, null, ct);
+
+    /// <summary>Regions. <c>[GET /api/machines/regions]</c></summary>
+    public Task<JsonNode?> RegionsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/machines/regions", null, null, ct);
+
+    /// <summary>Reply. <c>[POST /api/machines/agent/replies]</c></summary>
+    public Task<JsonNode?> ReplyAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/machines/agent/replies", null, null, ct);
+
+    /// <summary>Set visibility. <c>[PUT /api/machines/{id}/visibility]</c></summary>
+    public Task<JsonNode?> SetVisibilityAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/machines/" + HiokClient.Segment(id) + "/visibility", body, null, ct);
 }
 
 /// <summary>MailAdmin operations.</summary>
@@ -2266,6 +3306,10 @@ public sealed partial class MarketplaceApi
     private readonly HiokClient _c;
     internal MarketplaceApi(HiokClient client) => _c = client;
 
+    /// <summary>Add plan. <c>[POST /api/Marketplace/admin/offers/{id}/plans]</c></summary>
+    public Task<JsonNode?> AddPlanAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/Marketplace/admin/offers/" + HiokClient.Segment(id) + "/plans", body, null, ct);
+
     /// <summary>Categories. <c>[GET /api/Marketplace/categories]</c></summary>
     public Task<JsonNode?> CategoriesAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/categories", null, null, ct);
@@ -2278,6 +3322,10 @@ public sealed partial class MarketplaceApi
     public Task<JsonNode?> DeleteDeploymentAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Marketplace/deployments/" + HiokClient.Segment(id), null, null, ct);
 
+    /// <summary>Delete plan. <c>[DELETE /api/Marketplace/admin/offers/{id}/plans/{planId}]</c></summary>
+    public Task<JsonNode?> DeletePlanAsync(string id, string planId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Marketplace/admin/offers/" + HiokClient.Segment(id) + "/plans/" + HiokClient.Segment(planId), null, null, ct);
+
     /// <summary>Deploy. <c>[POST /api/Marketplace/deploy]</c></summary>
     public Task<JsonNode?> DeployAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Marketplace/deploy", body, null, ct);
@@ -2286,13 +3334,29 @@ public sealed partial class MarketplaceApi
     public Task<JsonNode?> DeploymentsAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/deployments", null, null, ct);
 
+    /// <summary>Edit offer. <c>[PUT /api/Marketplace/admin/offers/{id}]</c></summary>
+    public Task<JsonNode?> EditOfferAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/Marketplace/admin/offers/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Edit plan. <c>[PUT /api/Marketplace/admin/offers/{id}/plans/{planId}]</c></summary>
+    public Task<JsonNode?> EditPlanAsync(string id, string planId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/Marketplace/admin/offers/" + HiokClient.Segment(id) + "/plans/" + HiokClient.Segment(planId), body, null, ct);
+
+    /// <summary>Edit view. <c>[GET /api/Marketplace/admin/offers/{id}]</c></summary>
+    public Task<JsonNode?> EditViewAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/admin/offers/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Me. <c>[GET /api/Marketplace/me]</c></summary>
+    public Task<JsonNode?> MeAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/me", null, null, ct);
+
     /// <summary>Offer. <c>[GET /api/Marketplace/offers/{slug}]</c></summary>
     public Task<JsonNode?> OfferAsync(string slug, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/offers/" + HiokClient.Segment(slug), null, null, ct);
 
     /// <summary>Offers. <c>[GET /api/Marketplace/offers]</c></summary>
-    public Task<JsonNode?> OffersAsync(object? search = null, object? category = null, object? source = null, object? delivery = null, object? featured = null, object? take = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/offers", null, new Dictionary<string, object?> { ["search"] = search, ["category"] = category, ["source"] = source, ["delivery"] = delivery, ["featured"] = featured, ["take"] = take }, ct);
+    public Task<JsonNode?> OffersAsync(object? search = null, object? category = null, object? source = null, object? delivery = null, object? featured = null, object? take = null, object? all = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/Marketplace/offers", null, new Dictionary<string, object?> { ["search"] = search, ["category"] = category, ["source"] = source, ["delivery"] = delivery, ["featured"] = featured, ["take"] = take, ["all"] = all }, ct);
 
     /// <summary>Publish. <c>[POST /api/Marketplace/offers]</c></summary>
     public Task<JsonNode?> PublishAsync(object? body = null, CancellationToken ct = default)
@@ -2302,6 +3366,10 @@ public sealed partial class MarketplaceApi
     public Task<JsonNode?> SaveConnectionAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Marketplace/connections", body, null, ct);
 
+    /// <summary>Set listing. <c>[PATCH /api/Marketplace/offers/{id}/listing]</c></summary>
+    public Task<JsonNode?> SetListingAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/Marketplace/offers/" + HiokClient.Segment(id) + "/listing", body, null, ct);
+
     /// <summary>Sync. <c>[POST /api/Marketplace/connections/{id}/sync]</c></summary>
     public Task<JsonNode?> SyncAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Marketplace/connections/" + HiokClient.Segment(id) + "/sync", null, null, ct);
@@ -2309,6 +3377,81 @@ public sealed partial class MarketplaceApi
     /// <summary>Unpublish. <c>[DELETE /api/Marketplace/offers/{id}]</c></summary>
     public Task<JsonNode?> UnpublishAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/Marketplace/offers/" + HiokClient.Segment(id), null, null, ct);
+}
+
+/// <summary>Mesh operations.</summary>
+public sealed partial class MeshApi
+{
+    private readonly HiokClient _c;
+    internal MeshApi(HiokClient client) => _c = client;
+
+    /// <summary>Add key. <c>[POST /api/mesh/{id}/keys]</c></summary>
+    public Task<JsonNode?> AddKeyAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mesh/" + HiokClient.Segment(id) + "/keys", body, null, ct);
+
+    /// <summary>Create. <c>[POST /api/mesh]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mesh", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/mesh/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mesh/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Devices. <c>[GET /api/mesh/{id}/devices]</c></summary>
+    public Task<JsonNode?> DevicesAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/" + HiokClient.Segment(id) + "/devices", null, null, ct);
+
+    /// <summary>Get. <c>[GET /api/mesh/{id}]</c></summary>
+    public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Keys. <c>[GET /api/mesh/{id}/keys]</c></summary>
+    public Task<JsonNode?> KeysAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/" + HiokClient.Segment(id) + "/keys", null, null, ct);
+
+    /// <summary>List. <c>[GET /api/mesh]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh", null, null, ct);
+
+    /// <summary>Name available. <c>[GET /api/mesh/name-available]</c></summary>
+    public Task<JsonNode?> NameAvailableAsync(object? name = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/name-available", null, new Dictionary<string, object?> { ["name"] = name }, ct);
+
+    /// <summary>Networks. <c>[PUT /api/mesh/{id}/devices/{device}/networks]</c></summary>
+    public Task<JsonNode?> NetworksAsync(string id, string device, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/mesh/" + HiokClient.Segment(id) + "/devices/" + HiokClient.Segment(device) + "/networks", body, null, ct);
+
+    /// <summary>Regions. <c>[GET /api/mesh/regions]</c></summary>
+    public Task<JsonNode?> RegionsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/regions", null, null, ct);
+
+    /// <summary>Remove device. <c>[DELETE /api/mesh/{id}/devices/{device}]</c></summary>
+    public Task<JsonNode?> RemoveDeviceAsync(string id, string device, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mesh/" + HiokClient.Segment(id) + "/devices/" + HiokClient.Segment(device), null, null, ct);
+
+    /// <summary>Remove key. <c>[DELETE /api/mesh/{id}/keys/{key}]</c></summary>
+    public Task<JsonNode?> RemoveKeyAsync(string id, string key, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mesh/" + HiokClient.Segment(id) + "/keys/" + HiokClient.Segment(key, true), null, null, ct);
+
+    /// <summary>Rename. <c>[PUT /api/mesh/{id}/devices/{device}]</c></summary>
+    public Task<JsonNode?> RenameAsync(string id, string device, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/mesh/" + HiokClient.Segment(id) + "/devices/" + HiokClient.Segment(device), body, null, ct);
+
+    /// <summary>Save. <c>[PUT /api/mesh/{id}/settings]</c></summary>
+    public Task<JsonNode?> SaveAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/mesh/" + HiokClient.Segment(id) + "/settings", body, null, ct);
+
+    /// <summary>Settings. <c>[GET /api/mesh/{id}/settings]</c></summary>
+    public Task<JsonNode?> SettingsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mesh/" + HiokClient.Segment(id) + "/settings", null, null, ct);
+
+    /// <summary>Start. <c>[POST /api/mesh/{id}/start]</c></summary>
+    public Task<JsonNode?> StartAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mesh/" + HiokClient.Segment(id) + "/start", null, null, ct);
+
+    /// <summary>Stop. <c>[POST /api/mesh/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mesh/" + HiokClient.Segment(id) + "/stop", null, null, ct);
 }
 
 /// <summary>Metrics operations.</summary>
@@ -2403,6 +3546,14 @@ public sealed partial class MySqlDatabaseApi
     private readonly HiokClient _c;
     internal MySqlDatabaseApi(HiokClient client) => _c = client;
 
+    /// <summary>Back up now. <c>[POST /api/MySqlDatabase/{id}/backups]</c></summary>
+    public Task<JsonNode?> BackUpNowAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/backups", body, null, ct);
+
+    /// <summary>Backups. <c>[GET /api/MySqlDatabase/{id}/backups]</c></summary>
+    public Task<JsonNode?> BackupsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/backups", null, null, ct);
+
     /// <summary>Columns. <c>[GET /api/MySqlDatabase/{id}/objects/{schema}/{table}/columns]</c></summary>
     public Task<JsonNode?> ColumnsAsync(string id, string schema, string table, object? database = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/objects/" + HiokClient.Segment(schema) + "/" + HiokClient.Segment(table) + "/columns", null, new Dictionary<string, object?> { ["database"] = database }, ct);
@@ -2423,6 +3574,18 @@ public sealed partial class MySqlDatabaseApi
     public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/MySqlDatabase/" + HiokClient.Segment(id), null, null, ct);
 
+    /// <summary>Delete backup. <c>[DELETE /api/MySqlDatabase/{id}/backups/{backupId}]</c></summary>
+    public Task<JsonNode?> DeleteBackupAsync(string id, string backupId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/backups/" + HiokClient.Segment(backupId), null, null, ct);
+
+    /// <summary>Deleted servers. <c>[GET /api/MySqlDatabase/deleted]</c></summary>
+    public Task<JsonNode?> DeletedServersAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/MySqlDatabase/deleted", null, null, ct);
+
+    /// <summary>Forget deleted server. <c>[DELETE /api/MySqlDatabase/deleted/{id}]</c></summary>
+    public Task<JsonNode?> ForgetDeletedServerAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/MySqlDatabase/deleted/" + HiokClient.Segment(id), null, null, ct);
+
     /// <summary>Get. <c>[GET /api/MySqlDatabase/{id}]</c></summary>
     public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/MySqlDatabase/" + HiokClient.Segment(id), null, null, ct);
@@ -2442,6 +3605,18 @@ public sealed partial class MySqlDatabaseApi
     /// <summary>Reset password. <c>[POST /api/MySqlDatabase/{id}/reset-password]</c></summary>
     public Task<JsonNode?> ResetPasswordAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/reset-password", body, null, ct);
+
+    /// <summary>Set backup policy. <c>[PUT /api/MySqlDatabase/{id}/backups/policy]</c></summary>
+    public Task<JsonNode?> SetBackupPolicyAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/backups/policy", body, null, ct);
+
+    /// <summary>Start. <c>[POST /api/MySqlDatabase/{id}/start]</c></summary>
+    public Task<JsonNode?> StartAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/start", null, null, ct);
+
+    /// <summary>Stop. <c>[POST /api/MySqlDatabase/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/MySqlDatabase/" + HiokClient.Segment(id) + "/stop", null, null, ct);
 }
 
 /// <summary>NetworkAccess operations.</summary>
@@ -2475,6 +3650,91 @@ public sealed partial class NetworkAccessApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-access/source-presets", null, new Dictionary<string, object?> { ["resourceType"] = resourceType, ["resourceId"] = resourceId }, ct);
 }
 
+/// <summary>NetworkInterface operations.</summary>
+public sealed partial class NetworkInterfaceApi
+{
+    private readonly HiokClient _c;
+    internal NetworkInterfaceApi(HiokClient client) => _c = client;
+
+    /// <summary>Attach. <c>[POST /api/network-interfaces/{id}/attach]</c></summary>
+    public Task<JsonNode?> AttachAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-interfaces/" + HiokClient.Segment(id) + "/attach", body, null, ct);
+
+    /// <summary>Create. <c>[POST /api/network-interfaces]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-interfaces", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/network-interfaces/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/network-interfaces/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Detach. <c>[POST /api/network-interfaces/{id}/detach]</c></summary>
+    public Task<JsonNode?> DetachAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-interfaces/" + HiokClient.Segment(id) + "/detach", null, null, ct);
+
+    /// <summary>Get. <c>[GET /api/network-interfaces/{id}]</c></summary>
+    public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-interfaces/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>List. <c>[GET /api/network-interfaces]</c></summary>
+    public Task<JsonNode?> ListAsync(object? vm = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-interfaces", null, new Dictionary<string, object?> { ["vm"] = vm }, ct);
+
+    /// <summary>Update. <c>[PATCH /api/network-interfaces/{id}]</c></summary>
+    public Task<JsonNode?> UpdateAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/network-interfaces/" + HiokClient.Segment(id), body, null, ct);
+}
+
+/// <summary>NetworkPresence operations.</summary>
+public sealed partial class NetworkPresenceApi
+{
+    private readonly HiokClient _c;
+    internal NetworkPresenceApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /api/network-presence/{resourceType}/{resourceId}]</c></summary>
+    public Task<JsonNode?> GetAsync(string resourceType, string resourceId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-presence/" + HiokClient.Segment(resourceType) + "/" + HiokClient.Segment(resourceId), null, null, ct);
+
+    /// <summary>Pass. <c>[POST /api/network-presence/passes]</c></summary>
+    public Task<JsonNode?> PassAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-presence/passes", body, null, ct);
+
+    /// <summary>Ticket. <c>[POST /api/network-presence/tickets]</c></summary>
+    public Task<JsonNode?> TicketAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-presence/tickets", body, null, ct);
+}
+
+/// <summary>NetworkSecurityGroup operations.</summary>
+public sealed partial class NetworkSecurityGroupApi
+{
+    private readonly HiokClient _c;
+    internal NetworkSecurityGroupApi(HiokClient client) => _c = client;
+
+    /// <summary>Associate. <c>[PUT /api/network-security-groups/associations/{kind}/{id}]</c></summary>
+    public Task<JsonNode?> AssociateAsync(string kind, string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/network-security-groups/associations/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Create. <c>[POST /api/network-security-groups]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/network-security-groups", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/network-security-groups/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/network-security-groups/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Get association. <c>[GET /api/network-security-groups/associations/{kind}/{id}]</c></summary>
+    public Task<JsonNode?> GetAssociationAsync(string kind, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-security-groups/associations/" + HiokClient.Segment(kind) + "/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>List. <c>[GET /api/network-security-groups]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/network-security-groups", null, null, ct);
+
+    /// <summary>Rules. <c>[PUT /api/network-security-groups/{id}/rules]</c></summary>
+    public Task<JsonNode?> RulesAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/network-security-groups/" + HiokClient.Segment(id) + "/rules", body, null, ct);
+}
+
 /// <summary>Notification operations.</summary>
 public sealed partial class NotificationApi
 {
@@ -2492,6 +3752,10 @@ public sealed partial class OAuthApi
     private readonly HiokClient _c;
     internal OAuthApi(HiokClient client) => _c = client;
 
+    /// <summary>Finish sign in. <c>[POST /api/OAuth/token/second]</c></summary>
+    public Task<JsonNode?> FinishSignInAsync(object? body = null, object? handoff = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/OAuth/token/second", body, new Dictionary<string, object?> { ["handoff"] = handoff }, ct);
+
     /// <summary>Get client token. <c>[POST /api/OAuth/token/client]</c></summary>
     public Task<JsonNode?> GetClientTokenAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/OAuth/token/client", body, null, ct);
@@ -2499,6 +3763,14 @@ public sealed partial class OAuthApi
     /// <summary>Get token. <c>[POST /api/OAuth/token]</c></summary>
     public Task<JsonNode?> GetTokenAsync(object? body = null, object? handoff = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/OAuth/token", body, new Dictionary<string, object?> { ["handoff"] = handoff }, ct);
+
+    /// <summary>Issue handoff. <c>[POST /api/OAuth/handoff]</c></summary>
+    public Task<JsonNode?> IssueHandoffAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/OAuth/handoff", body, null, ct);
+
+    /// <summary>Mail second step. <c>[POST /api/OAuth/token/second/email]</c></summary>
+    public Task<JsonNode?> MailSecondStepAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/OAuth/token/second/email", body, null, ct);
 
     /// <summary>Redeem handoff. <c>[POST /api/OAuth/handoff/redeem]</c></summary>
     public Task<JsonNode?> RedeemHandoffAsync(object? body = null, CancellationToken ct = default)
@@ -2514,6 +3786,10 @@ public sealed partial class OVSApi
     /// <summary>Add port. <c>[POST /api/OVS/bridges/{bridgeId}/ports]</c></summary>
     public Task<JsonNode?> AddPortAsync(string bridgeId, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/OVS/bridges/" + HiokClient.Segment(bridgeId) + "/ports", body, null, ct);
+
+    /// <summary>Bridge flows. <c>[GET /api/OVS/bridges/{bridgeName}/flows]</c></summary>
+    public Task<JsonNode?> BridgeFlowsAsync(string bridgeName, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/OVS/bridges/" + HiokClient.Segment(bridgeName) + "/flows", null, null, ct);
 
     /// <summary>Create bridge. <c>[POST /api/OVS/bridges]</c></summary>
     public Task<JsonNode?> CreateBridgeAsync(object? body = null, CancellationToken ct = default)
@@ -2532,8 +3808,8 @@ public sealed partial class OVSApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/OVS/bridges/" + HiokClient.Segment(bridgeId), null, null, ct);
 
     /// <summary>List bridges. <c>[GET /api/OVS/bridges]</c></summary>
-    public Task<JsonNode?> ListBridgesAsync(CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/OVS/bridges", null, null, ct);
+    public Task<JsonNode?> ListBridgesAsync(object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/OVS/bridges", null, new Dictionary<string, object?> { ["region"] = region }, ct);
 }
 
 /// <summary>Oidc operations.</summary>
@@ -2598,11 +3874,201 @@ public sealed partial class PanelApi
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/Panel/updatepanel/" + HiokClient.Segment(id), body, null, ct);
 }
 
+/// <summary>PhotosApp operations.</summary>
+public sealed partial class PhotosAppApi
+{
+    private readonly HiokClient _c;
+    internal PhotosAppApi(HiokClient client) => _c = client;
+
+    /// <summary>Add to album. <c>[POST /api/photos/albums/{id}/add]</c></summary>
+    public Task<JsonNode?> AddToAlbumAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/albums/" + HiokClient.Segment(id) + "/add", body, null, ct);
+
+    /// <summary>Ask zip. <c>[POST /api/photos/zip]</c></summary>
+    public Task<JsonNode?> AskZipAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/zip", body, null, ct);
+
+    /// <summary>Changes. <c>[GET /api/photos/changes]</c></summary>
+    public Task<JsonNode?> ChangesAsync(object? since = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/changes", null, new Dictionary<string, object?> { ["since"] = since }, ct);
+
+    /// <summary>Close. <c>[POST /api/photos/close]</c></summary>
+    public Task<JsonNode?> CloseAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/close", body, null, ct);
+
+    /// <summary>Contacts. <c>[GET /api/photos/contacts]</c></summary>
+    public Task<JsonNode?> ContactsAsync(object? trashed = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/contacts", null, new Dictionary<string, object?> { ["trashed"] = trashed }, ct);
+
+    /// <summary>Create album. <c>[POST /api/photos/albums]</c></summary>
+    public Task<JsonNode?> CreateAlbumAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/albums", body, null, ct);
+
+    /// <summary>Create share. <c>[POST /api/photos/shares]</c></summary>
+    public Task<JsonNode?> CreateShareAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/shares", body, null, ct);
+
+    /// <summary>Delete. <c>[POST /api/photos/items/delete]</c></summary>
+    public Task<JsonNode?> DeleteAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/items/delete", body, null, ct);
+
+    /// <summary>Delete album. <c>[DELETE /api/photos/albums/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAlbumAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/photos/albums/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Edit. <c>[POST /api/photos/items/edit]</c></summary>
+    public Task<JsonNode?> EditAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/items/edit", body, null, ct);
+
+    /// <summary>Empty trash. <c>[POST /api/photos/trash/empty]</c></summary>
+    public Task<JsonNode?> EmptyTrashAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/trash/empty", null, null, ct);
+
+    /// <summary>End share. <c>[DELETE /api/photos/shares/{id}]</c></summary>
+    public Task<JsonNode?> EndShareAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/photos/shares/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Finish. <c>[POST /api/photos/uploads/{id}/finish]</c></summary>
+    public Task<JsonNode?> FinishAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/uploads/" + HiokClient.Segment(id) + "/finish", null, null, ct);
+
+    /// <summary>Get file. <c>[GET /api/photos/items/{id}/file]</c></summary>
+    public Task<JsonNode?> GetFileAsync(string id, object? save = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/items/" + HiokClient.Segment(id) + "/file", null, new Dictionary<string, object?> { ["save"] = save }, ct);
+
+    /// <summary>Get file head. <c>[HEAD /api/photos/items/{id}/file]</c></summary>
+    public Task<JsonNode?> GetFileHeadAsync(string id, object? save = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("HEAD"), "/api/photos/items/" + HiokClient.Segment(id) + "/file", null, new Dictionary<string, object?> { ["save"] = save }, ct);
+
+    /// <summary>Get picture. <c>[GET /api/photos/items/{id}/{part}]</c></summary>
+    public Task<JsonNode?> GetPictureAsync(string id, string part, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/items/" + HiokClient.Segment(id) + "/" + HiokClient.Segment(part), null, null, ct);
+
+    /// <summary>Get zip. <c>[GET /api/photos/zip/{ticket}]</c></summary>
+    public Task<JsonNode?> GetZipAsync(string ticket, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/zip/" + HiokClient.Segment(ticket), null, null, ct);
+
+    /// <summary>Gone. <c>[POST /api/photos/gone]</c></summary>
+    public Task<JsonNode?> GoneAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/gone", body, null, ct);
+
+    /// <summary>Known. <c>[POST /api/photos/known]</c></summary>
+    public Task<JsonNode?> KnownAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/known", body, null, ct);
+
+    /// <summary>Me. <c>[GET /api/photos/me]</c></summary>
+    public Task<JsonNode?> MeAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/me", null, null, ct);
+
+    /// <summary>Move contacts. <c>[POST /api/photos/contacts/{where}]</c></summary>
+    public Task<JsonNode?> MoveContactsAsync(string where, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/contacts/" + HiokClient.Segment(where), body, null, ct);
+
+    /// <summary>Older contacts. <c>[GET /api/photos/contacts/{id}/older]</c></summary>
+    public Task<JsonNode?> OlderContactsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/contacts/" + HiokClient.Segment(id) + "/older", null, null, ct);
+
+    /// <summary>Part. <c>[PUT /api/photos/uploads/{id}/parts/{number}]</c></summary>
+    public Task<JsonNode?> PartAsync(string id, string number, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/photos/uploads/" + HiokClient.Segment(id) + "/parts/" + HiokClient.Segment(number), null, null, ct);
+
+    /// <summary>Remove device. <c>[DELETE /api/photos/devices/{id}]</c></summary>
+    public Task<JsonNode?> RemoveDeviceAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/photos/devices/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Restore. <c>[POST /api/photos/items/restore]</c></summary>
+    public Task<JsonNode?> RestoreAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/items/restore", body, null, ct);
+
+    /// <summary>Save album. <c>[PUT /api/photos/albums/{id}]</c></summary>
+    public Task<JsonNode?> SaveAlbumAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/photos/albums/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Save contacts. <c>[POST /api/photos/contacts]</c></summary>
+    public Task<JsonNode?> SaveContactsAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/contacts", body, null, ct);
+
+    /// <summary>Save device. <c>[PUT /api/photos/devices/{id}]</c></summary>
+    public Task<JsonNode?> SaveDeviceAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/photos/devices/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Send picture. <c>[PUT /api/photos/uploads/{id}/{part}]</c></summary>
+    public Task<JsonNode?> SendPictureAsync(string id, string part, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/photos/uploads/" + HiokClient.Segment(id) + "/" + HiokClient.Segment(part), null, null, ct);
+
+    /// <summary>Send picture put. <c>[PUT /api/photos/items/{id}/{part}]</c></summary>
+    public Task<JsonNode?> SendPicturePutAsync(string id, string part, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/photos/items/" + HiokClient.Segment(id) + "/" + HiokClient.Segment(part), null, null, ct);
+
+    /// <summary>Shares. <c>[GET /api/photos/shares]</c></summary>
+    public Task<JsonNode?> SharesAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/shares", null, null, ct);
+
+    /// <summary>Sign in. <c>[POST /api/photos/sign-in]</c></summary>
+    public Task<JsonNode?> SignInAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/sign-in", body, null, ct);
+
+    /// <summary>Sign out here. <c>[POST /api/photos/sign-out]</c></summary>
+    public Task<JsonNode?> SignOutHereAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/sign-out", null, null, ct);
+
+    /// <summary>Start. <c>[GET /api/photos/start]</c></summary>
+    public Task<JsonNode?> StartAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/start", null, null, ct);
+
+    /// <summary>Start upload. <c>[POST /api/photos/uploads]</c></summary>
+    public Task<JsonNode?> StartUploadAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/uploads", body, null, ct);
+
+    /// <summary>Take from album. <c>[POST /api/photos/albums/{id}/remove]</c></summary>
+    public Task<JsonNode?> TakeFromAlbumAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/albums/" + HiokClient.Segment(id) + "/remove", body, null, ct);
+
+    /// <summary>Trash. <c>[POST /api/photos/items/trash]</c></summary>
+    public Task<JsonNode?> TrashAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/items/trash", body, null, ct);
+}
+
+/// <summary>PhotosShare operations.</summary>
+public sealed partial class PhotosShareApi
+{
+    private readonly HiokClient _c;
+    internal PhotosShareApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /api/photos/shared/{token}]</c></summary>
+    public Task<JsonNode?> GetAsync(string token, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/shared/" + HiokClient.Segment(token), null, null, ct);
+
+    /// <summary>Get file. <c>[GET /api/photos/shared/{token}/items/{id}/file]</c></summary>
+    public Task<JsonNode?> GetFileAsync(string token, string id, object? save = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/shared/" + HiokClient.Segment(token) + "/items/" + HiokClient.Segment(id) + "/file", null, new Dictionary<string, object?> { ["save"] = save }, ct);
+
+    /// <summary>Get file head. <c>[HEAD /api/photos/shared/{token}/items/{id}/file]</c></summary>
+    public Task<JsonNode?> GetFileHeadAsync(string token, string id, object? save = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("HEAD"), "/api/photos/shared/" + HiokClient.Segment(token) + "/items/" + HiokClient.Segment(id) + "/file", null, new Dictionary<string, object?> { ["save"] = save }, ct);
+
+    /// <summary>Get picture. <c>[GET /api/photos/shared/{token}/items/{id}/{part}]</c></summary>
+    public Task<JsonNode?> GetPictureAsync(string token, string id, string part, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/photos/shared/" + HiokClient.Segment(token) + "/items/" + HiokClient.Segment(id) + "/" + HiokClient.Segment(part), null, null, ct);
+
+    /// <summary>Open. <c>[POST /api/photos/shared/{token}/open]</c></summary>
+    public Task<JsonNode?> OpenAsync(string token, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/photos/shared/" + HiokClient.Segment(token) + "/open", body, null, ct);
+}
+
 /// <summary>PostgresDatabase operations.</summary>
 public sealed partial class PostgresDatabaseApi
 {
     private readonly HiokClient _c;
     internal PostgresDatabaseApi(HiokClient client) => _c = client;
+
+    /// <summary>Back up now. <c>[POST /api/PostgresDatabase/{id}/backups]</c></summary>
+    public Task<JsonNode?> BackUpNowAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/backups", body, null, ct);
+
+    /// <summary>Backups. <c>[GET /api/PostgresDatabase/{id}/backups]</c></summary>
+    public Task<JsonNode?> BackupsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/backups", null, null, ct);
 
     /// <summary>Columns. <c>[GET /api/PostgresDatabase/{id}/objects/{schema}/{table}/columns]</c></summary>
     public Task<JsonNode?> ColumnsAsync(string id, string schema, string table, object? database = null, CancellationToken ct = default)
@@ -2624,6 +4090,18 @@ public sealed partial class PostgresDatabaseApi
     public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/PostgresDatabase/" + HiokClient.Segment(id), null, null, ct);
 
+    /// <summary>Delete backup. <c>[DELETE /api/PostgresDatabase/{id}/backups/{backupId}]</c></summary>
+    public Task<JsonNode?> DeleteBackupAsync(string id, string backupId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/backups/" + HiokClient.Segment(backupId), null, null, ct);
+
+    /// <summary>Deleted servers. <c>[GET /api/PostgresDatabase/deleted]</c></summary>
+    public Task<JsonNode?> DeletedServersAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/PostgresDatabase/deleted", null, null, ct);
+
+    /// <summary>Forget deleted server. <c>[DELETE /api/PostgresDatabase/deleted/{id}]</c></summary>
+    public Task<JsonNode?> ForgetDeletedServerAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/PostgresDatabase/deleted/" + HiokClient.Segment(id), null, null, ct);
+
     /// <summary>Get. <c>[GET /api/PostgresDatabase/{id}]</c></summary>
     public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/PostgresDatabase/" + HiokClient.Segment(id), null, null, ct);
@@ -2643,6 +4121,18 @@ public sealed partial class PostgresDatabaseApi
     /// <summary>Reset password. <c>[POST /api/PostgresDatabase/{id}/reset-password]</c></summary>
     public Task<JsonNode?> ResetPasswordAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/reset-password", body, null, ct);
+
+    /// <summary>Set backup policy. <c>[PUT /api/PostgresDatabase/{id}/backups/policy]</c></summary>
+    public Task<JsonNode?> SetBackupPolicyAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/backups/policy", body, null, ct);
+
+    /// <summary>Start. <c>[POST /api/PostgresDatabase/{id}/start]</c></summary>
+    public Task<JsonNode?> StartAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/start", null, null, ct);
+
+    /// <summary>Stop. <c>[POST /api/PostgresDatabase/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/PostgresDatabase/" + HiokClient.Segment(id) + "/stop", null, null, ct);
 }
 
 /// <summary>Pricing operations.</summary>
@@ -2662,6 +4152,96 @@ public sealed partial class PricingApi
     /// <summary>Update. <c>[PUT /api/Pricing]</c></summary>
     public Task<JsonNode?> UpdateAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/Pricing", body, null, ct);
+}
+
+/// <summary>PrivateDns operations.</summary>
+public sealed partial class PrivateDnsApi
+{
+    private readonly HiokClient _c;
+    internal PrivateDnsApi(HiokClient client) => _c = client;
+
+    /// <summary>Add link. <c>[POST /api/privatedns/zones/{zoneId}/links]</c></summary>
+    public Task<JsonNode?> AddLinkAsync(string zoneId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/links", body, null, ct);
+
+    /// <summary>Add record. <c>[POST /api/privatedns/zones/{zoneId}/records]</c></summary>
+    public Task<JsonNode?> AddRecordAsync(string zoneId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/records", body, null, ct);
+
+    /// <summary>Create zone. <c>[POST /api/privatedns/zones]</c></summary>
+    public Task<JsonNode?> CreateZoneAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/privatedns/zones", body, null, ct);
+
+    /// <summary>Delete link. <c>[DELETE /api/privatedns/zones/{zoneId}/links/{id}]</c></summary>
+    public Task<JsonNode?> DeleteLinkAsync(string zoneId, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/links/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Delete record. <c>[DELETE /api/privatedns/zones/{zoneId}/records/{id}]</c></summary>
+    public Task<JsonNode?> DeleteRecordAsync(string zoneId, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/records/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Delete zone. <c>[DELETE /api/privatedns/zones/{id}]</c></summary>
+    public Task<JsonNode?> DeleteZoneAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/privatedns/zones/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Links. <c>[GET /api/privatedns/zones/{zoneId}/links]</c></summary>
+    public Task<JsonNode?> LinksAsync(string zoneId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/links", null, null, ct);
+
+    /// <summary>Records. <c>[GET /api/privatedns/zones/{zoneId}/records]</c></summary>
+    public Task<JsonNode?> RecordsAsync(string zoneId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/privatedns/zones/" + HiokClient.Segment(zoneId) + "/records", null, null, ct);
+
+    /// <summary>Zone. <c>[GET /api/privatedns/zones/{id}]</c></summary>
+    public Task<JsonNode?> ZoneAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/privatedns/zones/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Zones. <c>[GET /api/privatedns/zones]</c></summary>
+    public Task<JsonNode?> ZonesAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/privatedns/zones", null, null, ct);
+}
+
+/// <summary>PrivateRegions operations.</summary>
+public sealed partial class PrivateRegionsApi
+{
+    private readonly HiokClient _c;
+    internal PrivateRegionsApi(HiokClient client) => _c = client;
+
+    /// <summary>Bundle. <c>[GET /api/private-regions/bundle]</c></summary>
+    public Task<JsonNode?> BundleAsync(object? kind = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/private-regions/bundle", null, new Dictionary<string, object?> { ["kind"] = kind }, ct);
+
+    /// <summary>Create. <c>[POST /api/private-regions]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/private-regions", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/private-regions/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/private-regions/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Enroll. <c>[POST /api/private-regions/enroll]</c></summary>
+    public Task<JsonNode?> EnrollAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/private-regions/enroll", body, null, ct);
+
+    /// <summary>Heartbeat. <c>[POST /api/private-regions/heartbeat]</c></summary>
+    public Task<JsonNode?> HeartbeatAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/private-regions/heartbeat", body, null, ct);
+
+    /// <summary>Installer. <c>[GET /api/private-regions/installer]</c></summary>
+    public Task<JsonNode?> InstallerAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/private-regions/installer", null, null, ct);
+
+    /// <summary>List. <c>[GET /api/private-regions]</c></summary>
+    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/private-regions", null, null, ct);
+
+    /// <summary>Rotate token. <c>[POST /api/private-regions/{id}/token]</c></summary>
+    public Task<JsonNode?> RotateTokenAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/private-regions/" + HiokClient.Segment(id) + "/token", null, null, ct);
+
+    /// <summary>Set profile. <c>[PUT /api/private-regions/{id}/profile]</c></summary>
+    public Task<JsonNode?> SetProfileAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/private-regions/" + HiokClient.Segment(id) + "/profile", body, null, ct);
 }
 
 /// <summary>Profile operations.</summary>
@@ -2777,6 +4357,94 @@ public sealed partial class RecentResourcesApi
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/recent-resources/favourite", body, null, ct);
 }
 
+/// <summary>RegionalCustomerKeys operations.</summary>
+public sealed partial class RegionalCustomerKeysApi
+{
+    private readonly HiokClient _c;
+    internal RegionalCustomerKeysApi(HiokClient client) => _c = client;
+
+    /// <summary>Import. <c>[POST /api/customer-keys/{region}]</c></summary>
+    public Task<JsonNode?> ImportAsync(string region, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/customer-keys/" + HiokClient.Segment(region), body, null, ct);
+
+    /// <summary>List. <c>[GET /api/customer-keys/{region}]</c></summary>
+    public Task<JsonNode?> ListAsync(string region, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/customer-keys/" + HiokClient.Segment(region), null, null, ct);
+
+    /// <summary>Memory protection. <c>[GET /api/customer-keys/{region}/memory-protection]</c></summary>
+    public Task<JsonNode?> MemoryProtectionAsync(string region, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/customer-keys/" + HiokClient.Segment(region) + "/memory-protection", null, null, ct);
+
+    /// <summary>Reconcile. <c>[POST /api/customer-keys/{region}/{id}/reconcile]</c></summary>
+    public Task<JsonNode?> ReconcileAsync(string region, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/customer-keys/" + HiokClient.Segment(region) + "/" + HiokClient.Segment(id) + "/reconcile", null, null, ct);
+}
+
+/// <summary>RegionalHealth operations.</summary>
+public sealed partial class RegionalHealthApi
+{
+    private readonly HiokClient _c;
+    internal RegionalHealthApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /healthz]</c></summary>
+    public Task<JsonNode?> GetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/healthz", null, null, ct);
+
+    /// <summary>Get get. <c>[GET /api/healthz]</c></summary>
+    public Task<JsonNode?> GetGetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/healthz", null, null, ct);
+}
+
+/// <summary>RegionalPlatformKeys operations.</summary>
+public sealed partial class RegionalPlatformKeysApi
+{
+    private readonly HiokClient _c;
+    internal RegionalPlatformKeysApi(HiokClient client) => _c = client;
+
+    /// <summary>Activate. <c>[POST /api/admin/platform-keys/{region}/activate]</c></summary>
+    public Task<JsonNode?> ActivateAsync(string region, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/activate", body, null, ct);
+
+    /// <summary>Create. <c>[POST /api/admin/platform-keys/{region}]</c></summary>
+    public Task<JsonNode?> CreateAsync(string region, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region), body, null, ct);
+
+    /// <summary>Inventory. <c>[GET /api/admin/platform-keys/{region}]</c></summary>
+    public Task<JsonNode?> InventoryAsync(string region, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/platform-keys/" + HiokClient.Segment(region), null, null, ct);
+
+    /// <summary>Reconcile. <c>[POST /api/admin/platform-keys/{region}/{id}/reconcile]</c></summary>
+    public Task<JsonNode?> ReconcileAsync(string region, string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/" + HiokClient.Segment(id) + "/reconcile", null, null, ct);
+
+    /// <summary>Renew. <c>[POST /api/admin/platform-keys/{region}/renew]</c></summary>
+    public Task<JsonNode?> RenewAsync(string region, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/renew", null, null, ct);
+
+    /// <summary>Rotate. <c>[POST /api/admin/platform-keys/{region}/{id}/rotate]</c></summary>
+    public Task<JsonNode?> RotateAsync(string region, string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/" + HiokClient.Segment(id) + "/rotate", body, null, ct);
+
+    /// <summary>Setup. <c>[POST /api/admin/platform-keys/{region}/setup]</c></summary>
+    public Task<JsonNode?> SetupAsync(string region, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/setup", body, null, ct);
+
+    /// <summary>Unseal. <c>[POST /api/admin/platform-keys/{region}/unseal]</c></summary>
+    public Task<JsonNode?> UnsealAsync(string region, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/platform-keys/" + HiokClient.Segment(region) + "/unseal", body, null, ct);
+}
+
+/// <summary>Regions operations.</summary>
+public sealed partial class RegionsApi
+{
+    private readonly HiokClient _c;
+    internal RegionsApi(HiokClient client) => _c = client;
+
+    /// <summary>Get. <c>[GET /api/regions]</c></summary>
+    public Task<JsonNode?> GetAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/regions", null, null, ct);
+}
+
 /// <summary>ResourceGovernance operations.</summary>
 public sealed partial class ResourceGovernanceApi
 {
@@ -2837,6 +4505,10 @@ public sealed partial class ResourceGroupsApi
     /// <summary>List resource groups. <c>[GET /api/resourcegroups]</c></summary>
     public Task<JsonNode?> ListResourceGroupsAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/resourcegroups", null, null, ct);
+
+    /// <summary>Move into resource group. <c>[POST /api/resourcegroups/{id}/resources]</c></summary>
+    public Task<JsonNode?> MoveIntoResourceGroupAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/resourcegroups/" + HiokClient.Segment(id) + "/resources", body, null, ct);
 }
 
 /// <summary>ResourceMetrics operations.</summary>
@@ -2983,8 +4655,59 @@ public sealed partial class SearchApi
     internal SearchApi(HiokClient client) => _c = client;
 
     /// <summary>Search. <c>[GET /api/search]</c></summary>
-    public Task<JsonNode?> SearchAsync(object? q = null, object? type = null, object? region = null, object? status = null, object? limit = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/search", null, new Dictionary<string, object?> { ["q"] = q, ["type"] = type, ["region"] = region, ["status"] = status, ["limit"] = limit }, ct);
+    public Task<JsonNode?> SearchAsync(object? q = null, object? type = null, object? region = null, object? status = null, object? limit = null, object? offers = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/search", null, new Dictionary<string, object?> { ["q"] = q, ["type"] = type, ["region"] = region, ["status"] = status, ["limit"] = limit, ["offers"] = offers }, ct);
+}
+
+/// <summary>SecondStep operations.</summary>
+public sealed partial class SecondStepApi
+{
+    private readonly HiokClient _c;
+    internal SecondStepApi(HiokClient client) => _c = client;
+
+    /// <summary>Confirm. <c>[POST /api/account/second-step/apps/{id}/confirm]</c></summary>
+    public Task<JsonNode?> ConfirmAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/apps/" + HiokClient.Segment(id) + "/confirm", body, null, ct);
+
+    /// <summary>Distrust. <c>[DELETE /api/account/second-step/devices]</c></summary>
+    public Task<JsonNode?> DistrustAsync(object? id = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/account/second-step/devices", null, new Dictionary<string, object?> { ["id"] = id }, ct);
+
+    /// <summary>Email codes. <c>[POST /api/account/second-step/email-codes]</c></summary>
+    public Task<JsonNode?> EmailCodesAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/email-codes", body, null, ct);
+
+    /// <summary>Mail. <c>[POST /api/account/second-step/email]</c></summary>
+    public Task<JsonNode?> MailAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/email", null, null, ct);
+
+    /// <summary>Off. <c>[POST /api/account/second-step/off]</c></summary>
+    public Task<JsonNode?> OffAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/off", body, null, ct);
+
+    /// <summary>Offered. <c>[POST /api/account/second-step/offered]</c></summary>
+    public Task<JsonNode?> OfferedAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/offered", null, null, ct);
+
+    /// <summary>Recovery. <c>[POST /api/account/second-step/recovery]</c></summary>
+    public Task<JsonNode?> RecoveryAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/recovery", body, null, ct);
+
+    /// <summary>Remove. <c>[POST /api/account/second-step/apps/{id}/remove]</c></summary>
+    public Task<JsonNode?> RemoveAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/apps/" + HiokClient.Segment(id) + "/remove", body, null, ct);
+
+    /// <summary>Rename. <c>[PUT /api/account/second-step/apps/{id}]</c></summary>
+    public Task<JsonNode?> RenameAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/account/second-step/apps/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Show. <c>[GET /api/account/second-step]</c></summary>
+    public Task<JsonNode?> ShowAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/account/second-step", null, null, ct);
+
+    /// <summary>Start. <c>[POST /api/account/second-step/apps]</c></summary>
+    public Task<JsonNode?> StartAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/account/second-step/apps", body, null, ct);
 }
 
 /// <summary>ServiceBus operations.</summary>
@@ -3123,53 +4846,6 @@ public sealed partial class SlackApi
     /// <summary>OAuth. <c>[GET /api/integrations/slack/oauth]</c></summary>
     public Task<JsonNode?> OAuthAsync(object? code = null, object? state = null, object? error = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/integrations/slack/oauth", null, new Dictionary<string, object?> { ["code"] = code, ["state"] = state, ["error"] = error }, ct);
-}
-
-/// <summary>SqlServerDatabase operations.</summary>
-public sealed partial class SqlServerDatabaseApi
-{
-    private readonly HiokClient _c;
-    internal SqlServerDatabaseApi(HiokClient client) => _c = client;
-
-    /// <summary>Columns. <c>[GET /api/SqlServerDatabase/{id}/objects/{schema}/{table}/columns]</c></summary>
-    public Task<JsonNode?> ColumnsAsync(string id, string schema, string table, object? database = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/objects/" + HiokClient.Segment(schema) + "/" + HiokClient.Segment(table) + "/columns", null, new Dictionary<string, object?> { ["database"] = database }, ct);
-
-    /// <summary>Connection. <c>[GET /api/SqlServerDatabase/{id}/connection]</c></summary>
-    public Task<JsonNode?> ConnectionAsync(string id, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/connection", null, null, ct);
-
-    /// <summary>Create. <c>[POST /api/SqlServerDatabase]</c></summary>
-    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("POST"), "/api/SqlServerDatabase", body, null, ct);
-
-    /// <summary>Databases. <c>[GET /api/SqlServerDatabase/{id}/databases]</c></summary>
-    public Task<JsonNode?> DatabasesAsync(string id, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/databases", null, null, ct);
-
-    /// <summary>Delete. <c>[DELETE /api/SqlServerDatabase/{id}]</c></summary>
-    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/SqlServerDatabase/" + HiokClient.Segment(id), null, null, ct);
-
-    /// <summary>Get. <c>[GET /api/SqlServerDatabase/{id}]</c></summary>
-    public Task<JsonNode?> GetAsync(string id, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase/" + HiokClient.Segment(id), null, null, ct);
-
-    /// <summary>List. <c>[GET /api/SqlServerDatabase]</c></summary>
-    public Task<JsonNode?> ListAsync(CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase", null, null, ct);
-
-    /// <summary>Objects. <c>[GET /api/SqlServerDatabase/{id}/objects]</c></summary>
-    public Task<JsonNode?> ObjectsAsync(string id, object? database = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/objects", null, new Dictionary<string, object?> { ["database"] = database }, ct);
-
-    /// <summary>Query. <c>[POST /api/SqlServerDatabase/{id}/query]</c></summary>
-    public Task<JsonNode?> QueryAsync(string id, object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("POST"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/query", body, null, ct);
-
-    /// <summary>Reset password. <c>[POST /api/SqlServerDatabase/{id}/reset-password]</c></summary>
-    public Task<JsonNode?> ResetPasswordAsync(string id, object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("POST"), "/api/SqlServerDatabase/" + HiokClient.Segment(id) + "/reset-password", body, null, ct);
 }
 
 /// <summary>Storage operations.</summary>
@@ -3393,10 +5069,6 @@ public sealed partial class StorageAccountApi
     public Task<JsonNode?> GetLifecycleRulesAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/lifecycle", null, null, ct);
 
-    /// <summary>Get networking. <c>[GET /api/StorageAccount/{id}/networking]</c></summary>
-    public Task<JsonNode?> GetNetworkingAsync(string id, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/networking", null, null, ct);
-
     /// <summary>Get operation status. <c>[GET /api/StorageAccount/operations/{operationId}]</c></summary>
     public Task<JsonNode?> GetOperationStatusAsync(string operationId, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/operations/" + HiokClient.Segment(operationId), null, null, ct);
@@ -3412,6 +5084,10 @@ public sealed partial class StorageAccountApi
     /// <summary>Get role definitions. <c>[GET /api/StorageAccount/role-definitions]</c></summary>
     public Task<JsonNode?> GetRoleDefinitionsAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/role-definitions", null, null, ct);
+
+    /// <summary>Get share link. <c>[GET /api/StorageAccount/items/{itemId}/sharelink]</c></summary>
+    public Task<JsonNode?> GetShareLinkAsync(string itemId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/items/" + HiokClient.Segment(itemId) + "/sharelink", null, null, ct);
 
     /// <summary>Get storage account. <c>[GET /api/StorageAccount/{id}]</c></summary>
     public Task<JsonNode?> GetStorageAccountAsync(string id, CancellationToken ct = default)
@@ -3453,6 +5129,14 @@ public sealed partial class StorageAccountApi
     public Task<JsonNode?> MoveItemAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/StorageAccount/items/move", body, null, ct);
 
+    /// <summary>Open shared file. <c>[GET /api/StorageAccount/shared/{token}]</c></summary>
+    public Task<JsonNode?> OpenSharedFileAsync(string token, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/shared/" + HiokClient.Segment(token), null, null, ct);
+
+    /// <summary>Quota requests. <c>[GET /api/StorageAccount/{id}/quota-requests]</c></summary>
+    public Task<JsonNode?> QuotaRequestsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/quota-requests", null, null, ct);
+
     /// <summary>Regenerate access key. <c>[POST /api/StorageAccount/{id}/keys/{keyNumber}/regenerate]</c></summary>
     public Task<JsonNode?> RegenerateAccessKeyAsync(string id, string keyNumber, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/keys/" + HiokClient.Segment(keyNumber) + "/regenerate", body, null, ct);
@@ -3469,9 +5153,17 @@ public sealed partial class StorageAccountApi
     public Task<JsonNode?> RemoveShareAsync(string shareId, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/StorageAccount/shares/" + HiokClient.Segment(shareId), null, null, ct);
 
+    /// <summary>Remove share link. <c>[DELETE /api/StorageAccount/items/{itemId}/sharelink]</c></summary>
+    public Task<JsonNode?> RemoveShareLinkAsync(string itemId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/StorageAccount/items/" + HiokClient.Segment(itemId) + "/sharelink", null, null, ct);
+
     /// <summary>Rename item. <c>[PUT /api/StorageAccount/items/rename]</c></summary>
     public Task<JsonNode?> RenameItemAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/StorageAccount/items/rename", body, null, ct);
+
+    /// <summary>Request quota increase. <c>[POST /api/StorageAccount/{id}/quota-requests]</c></summary>
+    public Task<JsonNode?> RequestQuotaIncreaseAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/quota-requests", body, null, ct);
 
     /// <summary>Restore backup. <c>[POST /api/StorageAccount/{id}/backups/{backupId}/restore]</c></summary>
     public Task<JsonNode?> RestoreBackupAsync(string id, string backupId, CancellationToken ct = default)
@@ -3500,10 +5192,6 @@ public sealed partial class StorageAccountApi
     /// <summary>Share item. <c>[POST /api/StorageAccount/items/share]</c></summary>
     public Task<JsonNode?> ShareItemAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/StorageAccount/items/share", body, null, ct);
-
-    /// <summary>Update networking. <c>[PUT /api/StorageAccount/{id}/networking]</c></summary>
-    public Task<JsonNode?> UpdateNetworkingAsync(string id, object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/StorageAccount/" + HiokClient.Segment(id) + "/networking", body, null, ct);
 
     /// <summary>Update storage account. <c>[PUT /api/StorageAccount/{id}]</c></summary>
     public Task<JsonNode?> UpdateStorageAccountAsync(string id, object? body = null, CancellationToken ct = default)
@@ -3567,6 +5255,25 @@ public sealed partial class StorageDataApi
     /// <summary>Upsert entity. <c>[PUT /api/storageaccount/{accountId}/tables/{tableName}/entities]</c></summary>
     public Task<JsonNode?> UpsertEntityAsync(string accountId, string tableName, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/tables/" + HiokClient.Segment(tableName) + "/entities", body, null, ct);
+}
+
+/// <summary>StorageImport operations.</summary>
+public sealed partial class StorageImportApi
+{
+    private readonly HiokClient _c;
+    internal StorageImportApi(HiokClient client) => _c = client;
+
+    /// <summary>Cancel. <c>[DELETE /api/storageaccount/{accountId}/imports/{jobId}]</c></summary>
+    public Task<JsonNode?> CancelAsync(string accountId, string jobId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/imports/" + HiokClient.Segment(jobId), null, null, ct);
+
+    /// <summary>List. <c>[GET /api/storageaccount/{accountId}/imports]</c></summary>
+    public Task<JsonNode?> ListAsync(string accountId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/imports", null, null, ct);
+
+    /// <summary>Start. <c>[POST /api/storageaccount/{accountId}/imports]</c></summary>
+    public Task<JsonNode?> StartAsync(string accountId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/imports", body, null, ct);
 }
 
 /// <summary>StorageObject operations.</summary>
@@ -3642,6 +5349,10 @@ public sealed partial class StorageObjectApi
     /// <summary>Reconcile. <c>[POST /api/storageaccount/{accountId}/replication-status/reconcile]</c></summary>
     public Task<JsonNode?> ReconcileAsync(string accountId, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/replication-status/reconcile", null, null, ct);
+
+    /// <summary>Reconcile status. <c>[GET /api/storageaccount/{accountId}/replication-status/reconcile/{operationId}]</c></summary>
+    public Task<JsonNode?> ReconcileStatusAsync(string accountId, string operationId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/storageaccount/" + HiokClient.Segment(accountId) + "/replication-status/reconcile/" + HiokClient.Segment(operationId), null, null, ct);
 
     /// <summary>Rename path. <c>[POST /api/storageaccount/{accountId}/containers/{container}/rename]</c></summary>
     public Task<JsonNode?> RenamePathAsync(string accountId, string container, object? body = null, CancellationToken ct = default)
@@ -3890,6 +5601,10 @@ public sealed partial class SupportApi
     private readonly HiokClient _c;
     internal SupportApi(HiokClient client) => _c = client;
 
+    /// <summary>Add files. <c>[POST /api/support/tickets/{id}/files]</c></summary>
+    public Task<JsonNode?> AddFilesAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/support/tickets/" + HiokClient.Segment(id) + "/files", body, null, ct);
+
     /// <summary>Close. <c>[POST /api/support/tickets/{id}/close]</c></summary>
     public Task<JsonNode?> CloseAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/support/tickets/" + HiokClient.Segment(id) + "/close", body, null, ct);
@@ -3898,9 +5613,21 @@ public sealed partial class SupportApi
     public Task<JsonNode?> MineAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/support/tickets", null, null, ct);
 
+    /// <summary>Open file. <c>[GET /api/support/files/{id}]</c></summary>
+    public Task<JsonNode?> OpenFileAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/support/files/" + HiokClient.Segment(id), null, null, ct);
+
     /// <summary>Raise. <c>[POST /api/support/tickets]</c></summary>
     public Task<JsonNode?> RaiseAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/support/tickets", body, null, ct);
+
+    /// <summary>Remove file. <c>[DELETE /api/support/files/{id}]</c></summary>
+    public Task<JsonNode?> RemoveFileAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/support/files/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Upload. <c>[POST /api/support/files]</c></summary>
+    public Task<JsonNode?> UploadAsync(IDictionary<string, string>? form = null, IDictionary<string, (string FileName, byte[] Content)>? files = null, CancellationToken ct = default)
+        => _c.InvokeMultipartAsync(HttpMethod.Post, "/api/support/files", form, files, null, ct);
 }
 
 /// <summary>SupportQueue operations.</summary>
@@ -3909,6 +5636,14 @@ public sealed partial class SupportQueueApi
     private readonly HiokClient _c;
     internal SupportQueueApi(HiokClient client) => _c = client;
 
+    /// <summary>Decide quota. <c>[POST /api/admin/support/{id}/quota-decision]</c></summary>
+    public Task<JsonNode?> DecideQuotaAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/support/" + HiokClient.Segment(id) + "/quota-decision", body, null, ct);
+
+    /// <summary>Open file. <c>[GET /api/admin/support/files/{id}]</c></summary>
+    public Task<JsonNode?> OpenFileAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/support/files/" + HiokClient.Segment(id), null, null, ct);
+
     /// <summary>Queue. <c>[GET /api/admin/support]</c></summary>
     public Task<JsonNode?> QueueAsync(object? status = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/support", null, new Dictionary<string, object?> { ["status"] = status }, ct);
@@ -3916,6 +5651,80 @@ public sealed partial class SupportQueueApi
     /// <summary>Update. <c>[PUT /api/admin/support/{id}]</c></summary>
     public Task<JsonNode?> UpdateAsync(string id, object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PUT"), "/api/admin/support/" + HiokClient.Segment(id), body, null, ct);
+}
+
+/// <summary>Telemetry operations.</summary>
+public sealed partial class TelemetryApi
+{
+    private readonly HiokClient _c;
+    internal TelemetryApi(HiokClient client) => _c = client;
+
+    /// <summary>Events. <c>[POST /api/telemetry/events]</c></summary>
+    public Task<JsonNode?> EventsAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/telemetry/events", body, null, ct);
+
+    /// <summary>Forget me. <c>[DELETE /api/telemetry/mine]</c></summary>
+    public Task<JsonNode?> ForgetMeAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/telemetry/mine", null, null, ct);
+
+    /// <summary>Get consent. <c>[GET /api/telemetry/consent]</c></summary>
+    public Task<JsonNode?> GetConsentAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/telemetry/consent", null, null, ct);
+
+    /// <summary>Mine. <c>[GET /api/telemetry/mine]</c></summary>
+    public Task<JsonNode?> MineAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/telemetry/mine", null, null, ct);
+
+    /// <summary>Replay. <c>[POST /api/telemetry/replay]</c></summary>
+    public Task<JsonNode?> ReplayAsync(object? session = null, object? seq = null, object? path = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/telemetry/replay", null, new Dictionary<string, object?> { ["session"] = session, ["seq"] = seq, ["path"] = path }, ct);
+
+    /// <summary>Save consent. <c>[PUT /api/telemetry/consent]</c></summary>
+    public Task<JsonNode?> SaveConsentAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/telemetry/consent", body, null, ct);
+}
+
+/// <summary>TopUp operations.</summary>
+public sealed partial class TopUpApi
+{
+    private readonly HiokClient _c;
+    internal TopUpApi(HiokClient client) => _c = client;
+
+    /// <summary>Cancel. <c>[POST /api/billing/topup/{id}/cancel]</c></summary>
+    public Task<JsonNode?> CancelAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/billing/topup/" + HiokClient.Segment(id) + "/cancel", null, null, ct);
+
+    /// <summary>Capture. <c>[POST /api/billing/topup/{id}/capture]</c></summary>
+    public Task<JsonNode?> CaptureAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/billing/topup/" + HiokClient.Segment(id) + "/capture", null, null, ct);
+
+    /// <summary>History. <c>[GET /api/billing/topup/history]</c></summary>
+    public Task<JsonNode?> HistoryAsync(object? subscriptionId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/billing/topup/history", null, new Dictionary<string, object?> { ["subscriptionId"] = subscriptionId }, ct);
+
+    /// <summary>Ledger. <c>[GET /api/billing/topup/ledger]</c></summary>
+    public Task<JsonNode?> LedgerAsync(object? subscriptionId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/billing/topup/ledger", null, new Dictionary<string, object?> { ["subscriptionId"] = subscriptionId }, ct);
+
+    /// <summary>Options. <c>[GET /api/billing/topup/options]</c></summary>
+    public Task<JsonNode?> OptionsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/billing/topup/options", null, null, ct);
+
+    /// <summary>Pay pal webhook. <c>[POST /api/billing/paypal/webhook]</c></summary>
+    public Task<JsonNode?> PayPalWebhookAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/billing/paypal/webhook", null, null, ct);
+
+    /// <summary>Start. <c>[POST /api/billing/topup/order]</c></summary>
+    public Task<JsonNode?> StartAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/billing/topup/order", body, null, ct);
+
+    /// <summary>Status. <c>[GET /api/billing/topup/{id}]</c></summary>
+    public Task<JsonNode?> StatusAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/billing/topup/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Submit utr. <c>[POST /api/billing/topup/{id}/utr]</c></summary>
+    public Task<JsonNode?> SubmitUtrAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/billing/topup/" + HiokClient.Segment(id) + "/utr", body, null, ct);
 }
 
 /// <summary>Upload operations.</summary>
@@ -3935,6 +5744,160 @@ public sealed partial class UploadApi
     /// <summary>Upload chunk. <c>[POST /api/Upload/uploadchunk]</c></summary>
     public Task<JsonNode?> UploadChunkAsync(IDictionary<string, string>? form = null, IDictionary<string, (string FileName, byte[] Content)>? files = null, object? directoryName = null, object? chunkindex = null, object? uploadDirPath = null, object? folderDirPath = null, CancellationToken ct = default)
         => _c.InvokeMultipartAsync(HttpMethod.Post, "/api/Upload/uploadchunk", form, files, new Dictionary<string, object?> { ["directoryName"] = directoryName, ["chunkindex"] = chunkindex, ["uploadDirPath"] = uploadDirPath, ["folderDirPath"] = folderDirPath }, ct);
+}
+
+/// <summary>UrlAdmin operations.</summary>
+public sealed partial class UrlAdminApi
+{
+    private readonly HiokClient _c;
+    internal UrlAdminApi(HiokClient client) => _c = client;
+
+    /// <summary>Do. <c>[POST /api/admin/url/act]</c></summary>
+    public Task<JsonNode?> DoAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/url/act", body, null, ct);
+
+    /// <summary>Link. <c>[GET /api/admin/url/links/{id}]</c></summary>
+    public Task<JsonNode?> LinkAsync(string id, object? at = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/url/links/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["at"] = at }, ct);
+
+    /// <summary>Overview. <c>[GET /api/admin/url]</c></summary>
+    public Task<JsonNode?> OverviewAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/admin/url", null, null, ct);
+
+    /// <summary>Settled. <c>[POST /api/admin/url/reports/{id}]</c></summary>
+    public Task<JsonNode?> SettledAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/admin/url/reports/" + HiokClient.Segment(id), body, null, ct);
+}
+
+/// <summary>UrlApp operations.</summary>
+public sealed partial class UrlAppApi
+{
+    private readonly HiokClient _c;
+    internal UrlAppApi(HiokClient client) => _c = client;
+
+    /// <summary>Bulk. <c>[POST /api/url/links/bulk]</c></summary>
+    public Task<JsonNode?> BulkAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/links/bulk", body, null, ct);
+
+    /// <summary>Change. <c>[PUT /api/url/links/{id}]</c></summary>
+    public Task<JsonNode?> ChangeAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/url/links/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Check domain. <c>[POST /api/url/domains/{code}/check]</c></summary>
+    public Task<JsonNode?> CheckDomainAsync(string code, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/domains/" + HiokClient.Segment(code) + "/check", null, null, ct);
+
+    /// <summary>Choose. <c>[POST /api/url/plan]</c></summary>
+    public Task<JsonNode?> ChooseAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/plan", body, null, ct);
+
+    /// <summary>Close. <c>[POST /api/url/close]</c></summary>
+    public Task<JsonNode?> CloseAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/close", body, null, ct);
+
+    /// <summary>Delete key. <c>[DELETE /api/url/keys/{id}]</c></summary>
+    public Task<JsonNode?> DeleteKeyAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/url/keys/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Domain home. <c>[PUT /api/url/domains/{code}]</c></summary>
+    public Task<JsonNode?> DomainHomeAsync(string code, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/url/domains/" + HiokClient.Segment(code), body, null, ct);
+
+    /// <summary>Domains. <c>[GET /api/url/domains]</c></summary>
+    public Task<JsonNode?> DomainsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/domains", null, null, ct);
+
+    /// <summary>Export. <c>[GET /api/url/stats/clicks.csv]</c></summary>
+    public Task<JsonNode?> ExportAsync(object? link = null, object? from = null, object? to = null, object? zone = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/stats/clicks.csv", null, new Dictionary<string, object?> { ["link"] = link, ["from"] = from, ["to"] = to, ["zone"] = zone }, ct);
+
+    /// <summary>Identity. <c>[GET /api/url/identity]</c></summary>
+    public Task<JsonNode?> IdentityAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/identity", null, null, ct);
+
+    /// <summary>Keys. <c>[GET /api/url/keys]</c></summary>
+    public Task<JsonNode?> KeysAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/keys", null, null, ct);
+
+    /// <summary>Link. <c>[GET /api/url/links/{id}]</c></summary>
+    public Task<JsonNode?> LinkAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/links/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Links. <c>[GET /api/url/links]</c></summary>
+    public Task<JsonNode?> LinksAsync(object? search = null, object? tag = null, object? archived = null, object? before = null, object? take = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/links", null, new Dictionary<string, object?> { ["search"] = search, ["tag"] = tag, ["archived"] = archived, ["before"] = before, ["take"] = take }, ct);
+
+    /// <summary>Me. <c>[GET /api/url/me]</c></summary>
+    public Task<JsonNode?> MeAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/me", null, null, ct);
+
+    /// <summary>Name. <c>[GET /api/url/names/{name}]</c></summary>
+    public Task<JsonNode?> NameAsync(string name, object? domain = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/names/" + HiokClient.Segment(name), null, new Dictionary<string, object?> { ["domain"] = domain }, ct);
+
+    /// <summary>New. <c>[POST /api/url/links]</c></summary>
+    public Task<JsonNode?> NewAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/links", body, null, ct);
+
+    /// <summary>New domain. <c>[POST /api/url/domains]</c></summary>
+    public Task<JsonNode?> NewDomainAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/domains", body, null, ct);
+
+    /// <summary>New key. <c>[POST /api/url/keys]</c></summary>
+    public Task<JsonNode?> NewKeyAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/keys", body, null, ct);
+
+    /// <summary>Offer. <c>[GET /api/url/plan/offer]</c></summary>
+    public Task<JsonNode?> OfferAsync(object? plan = null, object? yearly = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/plan/offer", null, new Dictionary<string, object?> { ["plan"] = plan, ["yearly"] = yearly }, ct);
+
+    /// <summary>Qr. <c>[POST /api/url/qr]</c></summary>
+    public Task<JsonNode?> QrAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/qr", body, null, ct);
+
+    /// <summary>Qr of. <c>[GET /api/url/links/{id}/qr.svg]</c></summary>
+    public Task<JsonNode?> QrOfAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/links/" + HiokClient.Segment(id) + "/qr.svg", null, null, ct);
+
+    /// <summary>Remove. <c>[DELETE /api/url/links/{id}]</c></summary>
+    public Task<JsonNode?> RemoveAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/url/links/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Remove domain. <c>[DELETE /api/url/domains/{code}]</c></summary>
+    public Task<JsonNode?> RemoveDomainAsync(string code, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/url/domains/" + HiokClient.Segment(code), null, null, ct);
+
+    /// <summary>Report. <c>[POST /api/url/report]</c></summary>
+    public Task<JsonNode?> ReportAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/report", body, null, ct);
+
+    /// <summary>Show identity. <c>[POST /api/url/identity]</c></summary>
+    public Task<JsonNode?> ShowIdentityAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/identity", null, null, ct);
+
+    /// <summary>Sign in. <c>[POST /api/url/sign-in]</c></summary>
+    public Task<JsonNode?> SignInAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/sign-in", body, null, ct);
+
+    /// <summary>Sign out here. <c>[POST /api/url/sign-out]</c></summary>
+    public Task<JsonNode?> SignOutHereAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/url/sign-out", null, null, ct);
+
+    /// <summary>Start. <c>[GET /api/url/start]</c></summary>
+    public Task<JsonNode?> StartAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/start", null, null, ct);
+
+    /// <summary>Stats. <c>[GET /api/url/stats]</c></summary>
+    public Task<JsonNode?> StatsAsync(object? link = null, object? from = null, object? to = null, object? zone = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/stats", null, new Dictionary<string, object?> { ["link"] = link, ["from"] = from, ["to"] = to, ["zone"] = zone }, ct);
+
+    /// <summary>Tags. <c>[GET /api/url/tags]</c></summary>
+    public Task<JsonNode?> TagsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/url/tags", null, null, ct);
+
+    /// <summary>Track. <c>[PUT /api/url/tracking]</c></summary>
+    public Task<JsonNode?> TrackAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/url/tracking", body, null, ct);
 }
 
 /// <summary>VPNGateway operations.</summary>
@@ -4006,10 +5969,6 @@ public sealed partial class VXLANApi
     private readonly HiokClient _c;
     internal VXLANApi(HiokClient client) => _c = client;
 
-    /// <summary>Add vtep. <c>[POST /api/VXLAN/tunnels/{tunnelId}/vteps]</c></summary>
-    public Task<JsonNode?> AddVtepAsync(string tunnelId, object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("POST"), "/api/VXLAN/tunnels/" + HiokClient.Segment(tunnelId) + "/vteps", body, null, ct);
-
     /// <summary>Create tunnel. <c>[POST /api/VXLAN/tunnels]</c></summary>
     public Task<JsonNode?> CreateTunnelAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/VXLAN/tunnels", body, null, ct);
@@ -4023,12 +5982,8 @@ public sealed partial class VXLANApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/VXLAN/tunnels/" + HiokClient.Segment(tunnelId), null, null, ct);
 
     /// <summary>List tunnels. <c>[GET /api/VXLAN/tunnels]</c></summary>
-    public Task<JsonNode?> ListTunnelsAsync(CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/VXLAN/tunnels", null, null, ct);
-
-    /// <summary>Remove vtep. <c>[DELETE /api/VXLAN/tunnels/{tunnelId}/vteps/{vtepIp}]</c></summary>
-    public Task<JsonNode?> RemoveVtepAsync(string tunnelId, string vtepIp, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/VXLAN/tunnels/" + HiokClient.Segment(tunnelId) + "/vteps/" + HiokClient.Segment(vtepIp), null, null, ct);
+    public Task<JsonNode?> ListTunnelsAsync(object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/VXLAN/tunnels", null, new Dictionary<string, object?> { ["region"] = region }, ct);
 }
 
 /// <summary>VirtualMachine operations.</summary>
@@ -4072,6 +6027,10 @@ public sealed partial class VirtualMachineApi
     /// <summary>Reset password. <c>[POST /api/VirtualMachine/reset-password]</c></summary>
     public Task<JsonNode?> ResetPasswordAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/VirtualMachine/reset-password", body, null, ct);
+
+    /// <summary>Restart vm. <c>[POST /api/VirtualMachine/restart-vm]</c></summary>
+    public Task<JsonNode?> RestartVMAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/VirtualMachine/restart-vm", body, null, ct);
 
     /// <summary>Start vm. <c>[POST /api/VirtualMachine/start-vm]</c></summary>
     public Task<JsonNode?> StartVMAsync(object? body = null, CancellationToken ct = default)
@@ -4154,6 +6113,115 @@ public sealed partial class VmConsoleApi
     /// <summary>Console ticket. <c>[GET /api/VirtualMachine/{id}/console-ticket]</c></summary>
     public Task<JsonNode?> ConsoleTicketAsync(string id, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/VirtualMachine/" + HiokClient.Segment(id) + "/console-ticket", null, null, ct);
+}
+
+/// <summary>VmDataDisk operations.</summary>
+public sealed partial class VmDataDiskApi
+{
+    private readonly HiokClient _c;
+    internal VmDataDiskApi(HiokClient client) => _c = client;
+
+    /// <summary>Attach. <c>[POST /api/vm-disks/{id}/attach]</c></summary>
+    public Task<JsonNode?> AttachAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vm-disks/" + HiokClient.Segment(id) + "/attach", body, null, ct);
+
+    /// <summary>Boot config. <c>[GET /api/vm-boot/{vm}]</c></summary>
+    public Task<JsonNode?> BootConfigAsync(string vm, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-boot/" + HiokClient.Segment(vm), null, null, ct);
+
+    /// <summary>Boot order. <c>[PUT /api/vm-boot/{vm}/order]</c></summary>
+    public Task<JsonNode?> BootOrderAsync(string vm, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/vm-boot/" + HiokClient.Segment(vm) + "/order", body, null, ct);
+
+    /// <summary>Browse. <c>[GET /api/vm-disks/{id}/browse]</c></summary>
+    public Task<JsonNode?> BrowseAsync(string id, object? path = null, object? fs = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-disks/" + HiokClient.Segment(id) + "/browse", null, new Dictionary<string, object?> { ["path"] = path, ["fs"] = fs }, ct);
+
+    /// <summary>Create. <c>[POST /api/vm-disks]</c></summary>
+    public Task<JsonNode?> CreateAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vm-disks", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/vm-disks/{id}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/vm-disks/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Detach. <c>[POST /api/vm-disks/{id}/detach]</c></summary>
+    public Task<JsonNode?> DetachAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vm-disks/" + HiokClient.Segment(id) + "/detach", null, null, ct);
+
+    /// <summary>Download file. <c>[GET /api/vm-disks/{id}/file]</c></summary>
+    public Task<JsonNode?> DownloadFileAsync(string id, object? path = null, object? fs = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-disks/" + HiokClient.Segment(id) + "/file", null, new Dictionary<string, object?> { ["path"] = path, ["fs"] = fs }, ct);
+
+    /// <summary>List. <c>[GET /api/vm-disks]</c></summary>
+    public Task<JsonNode?> ListAsync(object? vm = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-disks", null, new Dictionary<string, object?> { ["vm"] = vm }, ct);
+
+    /// <summary>Media. <c>[POST /api/vm-boot/{vm}/media]</c></summary>
+    public Task<JsonNode?> MediaAsync(string vm, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vm-boot/" + HiokClient.Segment(vm) + "/media", body, null, ct);
+
+    /// <summary>Mount share. <c>[POST /api/vm-disks/mount-share/{vm}]</c></summary>
+    public Task<JsonNode?> MountShareAsync(string vm, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vm-disks/mount-share/" + HiokClient.Segment(vm), body, null, ct);
+
+    /// <summary>Resize. <c>[PUT /api/vm-disks/{id}/size]</c></summary>
+    public Task<JsonNode?> ResizeAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/vm-disks/" + HiokClient.Segment(id) + "/size", body, null, ct);
+
+    /// <summary>Snapshots. <c>[GET /api/vm-disks/{id}/snapshots]</c></summary>
+    public Task<JsonNode?> SnapshotsAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-disks/" + HiokClient.Segment(id) + "/snapshots", null, null, ct);
+}
+
+/// <summary>VmDnsName operations.</summary>
+public sealed partial class VmDnsNameApi
+{
+    private readonly HiokClient _c;
+    internal VmDnsNameApi(HiokClient client) => _c = client;
+
+    /// <summary>Availability. <c>[GET /api/vm-dns/availability]</c></summary>
+    public Task<JsonNode?> AvailabilityAsync(object? label = null, object? region = null, object? vmId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vm-dns/availability", null, new Dictionary<string, object?> { ["label"] = label, ["region"] = region, ["vmId"] = vmId }, ct);
+
+    /// <summary>Set. <c>[PUT /api/vm-dns/{vmId}]</c></summary>
+    public Task<JsonNode?> SetAsync(string vmId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/vm-dns/" + HiokClient.Segment(vmId), body, null, ct);
+}
+
+/// <summary>VmIso operations.</summary>
+public sealed partial class VmIsoApi
+{
+    private readonly HiokClient _c;
+    internal VmIsoApi(HiokClient client) => _c = client;
+
+    /// <summary>Abort upload. <c>[DELETE /api/VirtualMachine/iso/uploads/{uploadId}]</c></summary>
+    public Task<JsonNode?> AbortUploadAsync(string uploadId, object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/VirtualMachine/iso/uploads/" + HiokClient.Segment(uploadId), null, new Dictionary<string, object?> { ["region"] = region }, ct);
+
+    /// <summary>Complete. <c>[POST /api/VirtualMachine/iso/uploads/{uploadId}/complete]</c></summary>
+    public Task<JsonNode?> CompleteAsync(string uploadId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/VirtualMachine/iso/uploads/" + HiokClient.Segment(uploadId) + "/complete", body, null, ct);
+
+    /// <summary>Delete. <c>[DELETE /api/VirtualMachine/iso/{name}]</c></summary>
+    public Task<JsonNode?> DeleteAsync(string name, object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/VirtualMachine/iso/" + HiokClient.Segment(name), null, new Dictionary<string, object?> { ["region"] = region }, ct);
+
+    /// <summary>Import. <c>[POST /api/VirtualMachine/iso/import]</c></summary>
+    public Task<JsonNode?> ImportAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/VirtualMachine/iso/import", body, null, ct);
+
+    /// <summary>List. <c>[GET /api/VirtualMachine/iso]</c></summary>
+    public Task<JsonNode?> ListAsync(object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/VirtualMachine/iso", null, new Dictionary<string, object?> { ["region"] = region }, ct);
+
+    /// <summary>Start upload. <c>[POST /api/VirtualMachine/iso/uploads]</c></summary>
+    public Task<JsonNode?> StartUploadAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/VirtualMachine/iso/uploads", body, null, ct);
+
+    /// <summary>Write slice. <c>[PUT /api/VirtualMachine/iso/uploads/{uploadId}]</c></summary>
+    public Task<JsonNode?> WriteSliceAsync(string uploadId, object? offset = null, object? region = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/VirtualMachine/iso/uploads/" + HiokClient.Segment(uploadId), null, new Dictionary<string, object?> { ["offset"] = offset, ["region"] = region }, ct);
 }
 
 /// <summary>VmNetwork operations.</summary>
@@ -4246,6 +6314,91 @@ public sealed partial class VmOperationsApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/VirtualMachine/" + HiokClient.Segment(vmName) + "/ssh-key", null, null, ct);
 }
 
+/// <summary>Vpn operations.</summary>
+public sealed partial class VpnApi
+{
+    private readonly HiokClient _c;
+    internal VpnApi(HiokClient client) => _c = client;
+
+    /// <summary>Overview. <c>[GET /api/vpn]</c></summary>
+    public Task<JsonNode?> OverviewAsync(object? days = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn", null, new Dictionary<string, object?> { ["days"] = days }, ct);
+
+    /// <summary>Remove. <c>[DELETE /api/vpn/phones/{id}]</c></summary>
+    public Task<JsonNode?> RemoveAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/vpn/phones/" + HiokClient.Segment(id), null, null, ct);
+}
+
+/// <summary>VpnApp operations.</summary>
+public sealed partial class VpnAppApi
+{
+    private readonly HiokClient _c;
+    internal VpnAppApi(HiokClient client) => _c = client;
+
+    /// <summary>Address. <c>[GET /api/vpn/app/address]</c></summary>
+    public Task<JsonNode?> AddressAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn/app/address", null, null, ct);
+
+    /// <summary>Close. <c>[DELETE /api/vpn/app/account]</c></summary>
+    public Task<JsonNode?> CloseAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/vpn/app/account", null, null, ct);
+
+    /// <summary>History. <c>[GET /api/vpn/app/history]</c></summary>
+    public Task<JsonNode?> HistoryAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn/app/history", null, null, ct);
+
+    /// <summary>Me. <c>[GET /api/vpn/app/me]</c></summary>
+    public Task<JsonNode?> MeAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn/app/me", null, null, ct);
+
+    /// <summary>Purchase. <c>[POST /api/vpn/app/purchase]</c></summary>
+    public Task<JsonNode?> PurchaseAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/app/purchase", body, null, ct);
+
+    /// <summary>Regions. <c>[GET /api/vpn/app/regions]</c></summary>
+    public Task<JsonNode?> RegionsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn/app/regions", null, null, ct);
+
+    /// <summary>Remove. <c>[DELETE /api/vpn/app/phones/{id}]</c></summary>
+    public Task<JsonNode?> RemoveAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/vpn/app/phones/" + HiokClient.Segment(id), null, null, ct);
+
+    /// <summary>Rename. <c>[PUT /api/vpn/app/phones/{id}]</c></summary>
+    public Task<JsonNode?> RenameAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/vpn/app/phones/" + HiokClient.Segment(id), body, null, ct);
+
+    /// <summary>Save details. <c>[POST /api/vpn/app/details]</c></summary>
+    public Task<JsonNode?> SaveDetailsAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/app/details", body, null, ct);
+
+    /// <summary>Sign in. <c>[POST /api/vpn/app/sign-in]</c></summary>
+    public Task<JsonNode?> SignInAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/app/sign-in", body, null, ct);
+
+    /// <summary>Start. <c>[GET /api/vpn/app/start]</c></summary>
+    public Task<JsonNode?> StartAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/vpn/app/start", null, null, ct);
+
+    /// <summary>Trial. <c>[POST /api/vpn/app/trial]</c></summary>
+    public Task<JsonNode?> TrialAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/app/trial", body, null, ct);
+}
+
+/// <summary>VpnRegion operations.</summary>
+public sealed partial class VpnRegionApi
+{
+    private readonly HiokClient _c;
+    internal VpnRegionApi(HiokClient client) => _c = client;
+
+    /// <summary>Phones. <c>[POST /api/vpn/region/phones]</c></summary>
+    public Task<JsonNode?> PhonesAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/region/phones", body, null, ct);
+
+    /// <summary>Sessions. <c>[POST /api/vpn/region/sessions]</c></summary>
+    public Task<JsonNode?> SessionsAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/vpn/region/sessions", body, null, ct);
+}
+
 /// <summary>Webmail operations.</summary>
 public sealed partial class WebmailApi
 {
@@ -4256,13 +6409,17 @@ public sealed partial class WebmailApi
     public Task<JsonNode?> AssistAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/assist", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
+    /// <summary>Assist stream. <c>[POST /api/mail/assist/stream]</c></summary>
+    public Task<JsonNode?> AssistStreamAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/assist/stream", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
     /// <summary>Attachment. <c>[GET /api/mail/messages/{id}/attachments/{attachmentId}]</c></summary>
     public Task<JsonNode?> AttachmentAsync(string id, string attachmentId, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/messages/" + HiokClient.Segment(id) + "/attachments/" + HiokClient.Segment(attachmentId), null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Change password. <c>[POST /api/mail/password]</c></summary>
-    public Task<JsonNode?> ChangePasswordAsync(object? body = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/password", body, null, ct);
+    public Task<JsonNode?> ChangePasswordAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/password", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Contacts. <c>[GET /api/mail/contacts]</c></summary>
     public Task<JsonNode?> ContactsAsync(object? accountId = null, object? q = null, CancellationToken ct = default)
@@ -4288,6 +6445,14 @@ public sealed partial class WebmailApi
     public Task<JsonNode?> DeleteFilterAsync(string id, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mail/filters/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
+    /// <summary>Delete folder. <c>[DELETE /api/mail/folders/{id}]</c></summary>
+    public Task<JsonNode?> DeleteFolderAsync(string id, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mail/folders/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
+    /// <summary>Delete label. <c>[DELETE /api/mail/labels/{id}]</c></summary>
+    public Task<JsonNode?> DeleteLabelAsync(string id, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mail/labels/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
     /// <summary>Drop upload. <c>[DELETE /api/mail/attachments/{id}]</c></summary>
     public Task<JsonNode?> DropUploadAsync(string id, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mail/attachments/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
@@ -4301,8 +6466,16 @@ public sealed partial class WebmailApi
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/messages/flag", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Folders. <c>[GET /api/mail/folders]</c></summary>
-    public Task<JsonNode?> FoldersAsync(object? accountId = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/folders", null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+    public Task<JsonNode?> FoldersAsync(object? accountId = null, object? outbox = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/folders", null, new Dictionary<string, object?> { ["accountId"] = accountId, ["outbox"] = outbox }, ct);
+
+    /// <summary>Hiok id code. <c>[POST /api/mail/hiokid/code]</c></summary>
+    public Task<JsonNode?> HiokIdCodeAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/hiokid/code", body, null, ct);
+
+    /// <summary>Label messages. <c>[POST /api/mail/messages/labels]</c></summary>
+    public Task<JsonNode?> LabelMessagesAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/messages/labels", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Me. <c>[GET /api/mail/me]</c></summary>
     public Task<JsonNode?> MeAsync(CancellationToken ct = default)
@@ -4313,8 +6486,8 @@ public sealed partial class WebmailApi
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/messages/" + HiokClient.Segment(id), null, new Dictionary<string, object?> { ["accountId"] = accountId, ["markRead"] = markRead }, ct);
 
     /// <summary>Messages. <c>[GET /api/mail/messages]</c></summary>
-    public Task<JsonNode?> MessagesAsync(object? accountId = null, object? folderId = null, object? q = null, object? unread = null, object? starred = null, object? page = null, object? pageSize = null, CancellationToken ct = default)
-        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/messages", null, new Dictionary<string, object?> { ["accountId"] = accountId, ["folderId"] = folderId, ["q"] = q, ["unread"] = unread, ["starred"] = starred, ["page"] = page, ["pageSize"] = pageSize }, ct);
+    public Task<JsonNode?> MessagesAsync(object? accountId = null, object? folderId = null, object? q = null, object? unread = null, object? starred = null, object? page = null, object? pageSize = null, object? labelId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/messages", null, new Dictionary<string, object?> { ["accountId"] = accountId, ["folderId"] = folderId, ["q"] = q, ["unread"] = unread, ["starred"] = starred, ["page"] = page, ["pageSize"] = pageSize, ["labelId"] = labelId }, ct);
 
     /// <summary>Mine. <c>[GET /api/mail/mine]</c></summary>
     public Task<JsonNode?> MineAsync(CancellationToken ct = default)
@@ -4324,9 +6497,33 @@ public sealed partial class WebmailApi
     public Task<JsonNode?> MoveAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/messages/move", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
+    /// <summary>Mute. <c>[POST /api/mail/messages/mute]</c></summary>
+    public Task<JsonNode?> MuteAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/messages/mute", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
+    /// <summary>Push. <c>[GET /api/mail/push]</c></summary>
+    public Task<JsonNode?> PushAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/push", null, null, ct);
+
+    /// <summary>Push off. <c>[DELETE /api/mail/push]</c></summary>
+    public Task<JsonNode?> PushOffAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/mail/push", null, null, ct);
+
+    /// <summary>Push on. <c>[PUT /api/mail/push]</c></summary>
+    public Task<JsonNode?> PushOnAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PUT"), "/api/mail/push", body, null, ct);
+
+    /// <summary>Push test. <c>[POST /api/mail/push/test]</c></summary>
+    public Task<JsonNode?> PushTestAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/push/test", null, null, ct);
+
     /// <summary>Quote. <c>[GET /api/mail/messages/{id}/quote]</c></summary>
     public Task<JsonNode?> QuoteAsync(string id, object? accountId = null, object? forward = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/messages/" + HiokClient.Segment(id) + "/quote", null, new Dictionary<string, object?> { ["accountId"] = accountId, ["forward"] = forward }, ct);
+
+    /// <summary>Recall. <c>[POST /api/mail/messages/{id}/recall]</c></summary>
+    public Task<JsonNode?> RecallAsync(string id, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/messages/" + HiokClient.Segment(id) + "/recall", null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Save draft. <c>[POST /api/mail/draft]</c></summary>
     public Task<JsonNode?> SaveDraftAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
@@ -4340,6 +6537,14 @@ public sealed partial class WebmailApi
     public Task<JsonNode?> SendAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/send", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
+    /// <summary>Send again. <c>[POST /api/mail/outbox/{id}/again]</c></summary>
+    public Task<JsonNode?> SendAgainAsync(string id, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/outbox/" + HiokClient.Segment(id) + "/again", null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
+    /// <summary>Session accounts. <c>[GET /api/mail/accounts]</c></summary>
+    public Task<JsonNode?> SessionAccountsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/mail/accounts", null, null, ct);
+
     /// <summary>Settings. <c>[PATCH /api/mail/settings]</c></summary>
     public Task<JsonNode?> SettingsAsync(object? body = null, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/mail/settings", body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
@@ -4348,13 +6553,29 @@ public sealed partial class WebmailApi
     public Task<JsonNode?> SignInAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/signin", body, null, ct);
 
+    /// <summary>Sign in with hiok id. <c>[POST /api/mail/signin/hiokid]</c></summary>
+    public Task<JsonNode?> SignInWithHiokIdAsync(object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/signin/hiokid", body, null, ct);
+
     /// <summary>Sign out. <c>[POST /api/mail/signout]</c></summary>
     public Task<JsonNode?> SignOutAsync(CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/signout", null, null, ct);
 
+    /// <summary>Stop sending. <c>[POST /api/mail/outbox/{id}/stop]</c></summary>
+    public Task<JsonNode?> StopSendingAsync(string id, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/outbox/" + HiokClient.Segment(id) + "/stop", null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
     /// <summary>Unschedule. <c>[POST /api/mail/schedule/{id}/cancel]</c></summary>
     public Task<JsonNode?> UnscheduleAsync(string id, object? accountId = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/mail/schedule/" + HiokClient.Segment(id) + "/cancel", null, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
+    /// <summary>Update folder. <c>[PATCH /api/mail/folders/{id}]</c></summary>
+    public Task<JsonNode?> UpdateFolderAsync(string id, object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/mail/folders/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
+
+    /// <summary>Update label. <c>[PATCH /api/mail/labels/{id}]</c></summary>
+    public Task<JsonNode?> UpdateLabelAsync(string id, object? body = null, object? accountId = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("PATCH"), "/api/mail/labels/" + HiokClient.Segment(id), body, new Dictionary<string, object?> { ["accountId"] = accountId }, ct);
 
     /// <summary>Upload. <c>[POST /api/mail/attachments]</c></summary>
     public Task<JsonNode?> UploadAsync(IDictionary<string, string>? form = null, IDictionary<string, (string FileName, byte[] Content)>? files = null, object? accountId = null, CancellationToken ct = default)
@@ -4430,6 +6651,45 @@ public sealed partial class WidgetApi
     /// <summary>Widgets. <c>[POST /api/Widget/widgets]</c></summary>
     public Task<JsonNode?> WidgetsAsync(object? body = null, CancellationToken ct = default)
         => _c.InvokeAsync(new HttpMethod("POST"), "/api/Widget/widgets", body, null, ct);
+}
+
+/// <summary>Workplace operations.</summary>
+public sealed partial class WorkplaceApi
+{
+    private readonly HiokClient _c;
+    internal WorkplaceApi(HiokClient client) => _c = client;
+
+    /// <summary>Accept. <c>[POST /api/workplace/invitations/{invitationId}/accept]</c></summary>
+    public Task<JsonNode?> AcceptAsync(string invitationId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/invitations/" + HiokClient.Segment(invitationId) + "/accept", null, null, ct);
+
+    /// <summary>Create. <c>[POST /api/workplace/{id}/mailboxes]</c></summary>
+    public Task<JsonNode?> CreateAsync(string id, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(id) + "/mailboxes", body, null, ct);
+
+    /// <summary>Invitations. <c>[GET /api/workplace/invitations]</c></summary>
+    public Task<JsonNode?> InvitationsAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/invitations", null, null, ct);
+
+    /// <summary>Invite member. <c>[POST /api/workplace/{id}/mailboxes/{accountId}/invitations]</c></summary>
+    public Task<JsonNode?> InviteMemberAsync(string id, string accountId, object? body = null, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("POST"), "/api/workplace/" + HiokClient.Segment(id) + "/mailboxes/" + HiokClient.Segment(accountId) + "/invitations", body, null, ct);
+
+    /// <summary>Mailboxes. <c>[GET /api/workplace/{id}/mailboxes]</c></summary>
+    public Task<JsonNode?> MailboxesAsync(string id, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(id) + "/mailboxes", null, null, ct);
+
+    /// <summary>Members. <c>[GET /api/workplace/{id}/mailboxes/{accountId}/members]</c></summary>
+    public Task<JsonNode?> MembersAsync(string id, string accountId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/" + HiokClient.Segment(id) + "/mailboxes/" + HiokClient.Segment(accountId) + "/members", null, null, ct);
+
+    /// <summary>Plan. <c>[GET /api/workplace/plan]</c></summary>
+    public Task<JsonNode?> PlanAsync(CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("GET"), "/api/workplace/plan", null, null, ct);
+
+    /// <summary>Revoke. <c>[DELETE /api/workplace/{id}/mailboxes/{accountId}/members/{memberId}]</c></summary>
+    public Task<JsonNode?> RevokeAsync(string id, string accountId, string memberId, CancellationToken ct = default)
+        => _c.InvokeAsync(new HttpMethod("DELETE"), "/api/workplace/" + HiokClient.Segment(id) + "/mailboxes/" + HiokClient.Segment(accountId) + "/members/" + HiokClient.Segment(memberId), null, null, ct);
 }
 
 /// <summary>Yugabyte operations.</summary>

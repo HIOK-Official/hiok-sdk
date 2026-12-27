@@ -11,6 +11,16 @@ public final class SupportQueueApi {
     private final HiokClient c;
     public SupportQueueApi(HiokClient client) { this.c = client; }
 
+    /** Decide quota. [POST /api/admin/support/{id}/quota-decision] */
+    public JsonNode decideQuota(String id, Object body) {
+        return c.send("POST", "/api/admin/support/" + HiokClient.segment(id) + "/quota-decision", body, null);
+    }
+
+    /** Open file. [GET /api/admin/support/files/{id}] */
+    public JsonNode openFile(String id) {
+        return c.send("GET", "/api/admin/support/files/" + HiokClient.segment(id), null, null);
+    }
+
     /** Queue. [GET /api/admin/support] */
     public JsonNode queue(Object status) {
         Map<String, Object> query_ = new LinkedHashMap<>();

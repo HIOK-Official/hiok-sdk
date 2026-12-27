@@ -26,6 +26,11 @@ public final class CloudSubscriptionApi {
         return c.send("DELETE", "/api/cloudsubscription/" + HiokClient.segment(id), null, null);
     }
 
+    /** Invoices. [GET /api/cloudsubscription/{id}/invoices] */
+    public JsonNode invoices(String id) {
+        return c.send("GET", "/api/cloudsubscription/" + HiokClient.segment(id) + "/invoices", null, null);
+    }
+
     /** List. [GET /api/cloudsubscription] */
     public JsonNode list() {
         return c.send("GET", "/api/cloudsubscription", null, null);
@@ -34,5 +39,15 @@ public final class CloudSubscriptionApi {
     /** Payment methods. [GET /api/cloudsubscription/payment-methods] */
     public JsonNode paymentMethods() {
         return c.send("GET", "/api/cloudsubscription/payment-methods", null, null);
+    }
+
+    /** Set payment method. [PUT /api/cloudsubscription/{id}/payment-method] */
+    public JsonNode setPaymentMethod(String id, Object body) {
+        return c.send("PUT", "/api/cloudsubscription/" + HiokClient.segment(id) + "/payment-method", body, null);
+    }
+
+    /** Set spending limit. [PUT /api/cloudsubscription/{id}/spending-limit] */
+    public JsonNode setSpendingLimit(String id, Object body) {
+        return c.send("PUT", "/api/cloudsubscription/" + HiokClient.segment(id) + "/spending-limit", body, null);
     }
 }
