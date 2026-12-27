@@ -4,11 +4,13 @@ Official source SDKs for HIOK Cloud.
 
 | Language | Install |
 |---|---|
-| Python 3.10+ | `pip install hiok-cloud` |
-| .NET 8 / 10 | `dotnet add package Hiok.Cloud` |
-| Java 17+ | Maven `com.hiokcloud:hiok-sdk` |
-| TypeScript / Node 20+ | `npm install @hiok/cloud` |
+| Python 3.10+ | `pip install https://hiokcloud.com/api/downloads/sdk/hiok_cloud-0.7.0-py3-none-any.whl` |
+| .NET 8 / 10 / 11 | download [Hiok.Cloud.0.7.0.nupkg](https://hiokcloud.com/api/downloads/sdk/Hiok.Cloud.0.7.0.nupkg) into a folder, then `dotnet add package Hiok.Cloud --source <folder>` |
+| Java 17+ | download the [jar](https://hiokcloud.com/api/downloads/sdk/hiok-sdk-0.7.0.jar) and [pom](https://hiokcloud.com/api/downloads/sdk/hiok-sdk-0.7.0.pom), then `mvn install:install-file -Dfile=hiok-sdk-0.7.0.jar -DpomFile=hiok-sdk-0.7.0.pom` |
+| TypeScript / Node 20+ | `npm install https://hiokcloud.com/api/downloads/sdk/hiok-cloud-0.7.0.tgz` |
 | Go 1.23+ | `go get github.com/HIOK-Official/hiok-sdk/go` |
+
+The packages are not on PyPI, npm, NuGet or Maven Central. A package with our name there is not ours.
 
 All SDKs use the same REST API and support either a bearer token or email/password sign-in. Tokens and passwords must come from environment variables or a secret manager, never source control.
 
@@ -20,7 +22,7 @@ For a private deployment, pass its base URL to the client constructor.
 
 ## Coverage
 
-Every SDK carries **every API operation** — 906 operations in 94 groups — generated
+Every SDK carries **every API operation** — 1,372 operations in 138 groups — generated
 from the API's own OpenAPI document by [`generator/generate.py`](generator/generate.py),
 plus a hand-written core (authentication, retries through deploys, errors) and a
 storage transfer helper for files of any size.

@@ -3,7 +3,7 @@
 Every HIOK Cloud API operation (906 of them) plus a storage helper that moves files of any size.
 
 ```bash
-npm install @hiok/cloud
+npm install https://hiokcloud.com/api/downloads/sdk/hiok-cloud-0.7.0.tgz
 ```
 
 ```ts
