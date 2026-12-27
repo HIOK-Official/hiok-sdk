@@ -1,5 +1,5 @@
 {
-  "name": "@hiok/cloud",
+  "name": "@hiokcloud/cloud",
   "version": "0.7.0",
   "description": "Official TypeScript SDK for HIOK Cloud",
   "license": "MIT",

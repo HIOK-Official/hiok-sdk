@@ -7,10 +7,8 @@ Official source SDKs for HIOK Cloud.
 | Python 3.10+ | `pip install hiok-cloud` |
 | .NET 8 / 10 / 11 | `dotnet add package Hiok.Cloud` |
 | Java 17+ | Maven Central: `com.hiokcloud:hiok-sdk:0.7.0` |
-| TypeScript / Node 20+ | `npm install https://hiokcloud.com/api/downloads/sdk/hiok-cloud-0.7.0.tgz` |
+| TypeScript / Node 20+ | `npm install @hiokcloud/cloud` |
 | Go 1.23+ | `go get github.com/HIOK-Official/hiok-sdk/go` |
-
-The package is not on npm yet. A package with our name there is not ours.
 
 All SDKs use the same REST API and support either a bearer token or email/password sign-in. Tokens and passwords must come from environment variables or a secret manager, never source control.
 
@@ -32,7 +30,7 @@ storage transfer helper for files of any size.
 | Python 3.10+ | `hiok-cloud` | `client.api.<group>.<operation>()` | `client.storage.upload_file()` / `download_file()` / `upload_stream()` / `iter_download()` |
 | .NET 8 / 10 | `Hiok.Cloud` | `client.Api.<Group>.<Operation>Async()` | `client.Storage.UploadFileAsync()` / `DownloadFileAsync()` / `UploadStreamAsync()` |
 | Java 17+ | `com.hiokcloud:hiok-sdk` | `client.api().<group>().<operation>()` | `client.storage().uploadFile()` / `downloadFile()` / `uploadStream()` |
-| TypeScript / Node 20+ | `@hiok/cloud` | `client.api.<group>.<operation>()` | `client.storage.uploadFile()` / `downloadFile()` / `upload()` / `download()` |
+| TypeScript / Node 20+ | `@hiokcloud/cloud` | `client.api.<group>.<operation>()` | `client.storage.uploadFile()` / `downloadFile()` / `upload()` / `download()` |
 | Go 1.23+ | `github.com/HIOK-Official/hiok-sdk/go` | `client.API().<Group>.<Operation>(ctx)` | `client.Storage().UploadFile()` / `DownloadFile()` / `UploadStream()` |
 
 `operations.json` lists every operation with its HTTP route and the call in each
@@ -50,7 +48,7 @@ Members of the Hiok Azure DevOps organization can install every SDK from the
 
 ```bash
 pip install hiok-cloud --index-url https://pkgs.dev.azure.com/Hiok/_packaging/HiokCloud/pypi/simple/
-npm install @hiok/cloud --registry https://pkgs.dev.azure.com/Hiok/_packaging/HiokCloud/npm/registry/
+npm install @hiokcloud/cloud --registry https://pkgs.dev.azure.com/Hiok/_packaging/HiokCloud/npm/registry/
 dotnet add package Hiok.Cloud --source https://pkgs.dev.azure.com/Hiok/_packaging/HiokCloud/nuget/v3/index.json
 # Maven: repository https://pkgs.dev.azure.com/Hiok/_packaging/HiokCloud/maven/v1, com.hiokcloud:hiok-sdk
 ```

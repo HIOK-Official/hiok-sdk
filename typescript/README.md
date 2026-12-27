@@ -1,13 +1,13 @@
-# @hiok/cloud — HIOK Cloud SDK for TypeScript and Node.js
+# @hiokcloud/cloud — HIOK Cloud SDK for TypeScript and Node.js
 
-Every HIOK Cloud API operation (906 of them) plus a storage helper that moves files of any size.
+Every HIOK Cloud API operation (1,372 of them) plus a storage helper that moves files of any size.
 
 ```bash
-npm install https://hiokcloud.com/api/downloads/sdk/hiok-cloud-0.7.0.tgz
+npm install @hiokcloud/cloud
 ```
 
 ```ts
-import { HiokClient } from '@hiok/cloud';
+import { HiokClient } from '@hiokcloud/cloud';
 
 const client = new HiokClient({ endpoint: 'https://hiokcloud.com', token: process.env.HIOK_TOKEN });
 // or: await client.login(email, password), or { storageKey } for one storage account

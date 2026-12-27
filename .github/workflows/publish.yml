@@ -4,7 +4,9 @@
 #   PyPI         trusted publisher (no secret): pypi.org > Publishing > add a pending
 #                publisher: project hiok-cloud, owner HIOK-Official, repo hiok-sdk,
 #                workflow publish.yml, environment pypi.
-#   npm          NPM_TOKEN          granular token with publish rights on @hiok
+#   npm          trusted publisher (no secret): npmjs.com > @hiokcloud/cloud > Settings >
+#                Trusted publisher: HIOK-Official, hiok-sdk, publish.yml. npm asks for a
+#                security key or passkey on the account first. 0.7.0 was uploaded by hand.
 #   NuGet        trusted publisher (no secret): account hiokcloud, policy hiok-sdk.
 #   Maven        MAVEN_CENTRAL_USERNAME / MAVEN_CENTRAL_PASSWORD  (central.sonatype.com
 #                user token; namespace com.hiokcloud verified), plus GPG_PRIVATE_KEY
@@ -51,24 +53,22 @@ jobs:
   npm:
     if: github.event_name == 'push' || inputs.only == 'npm'
     runs-on: ubuntu-latest
+    # Fails without failing the release until the trusted publisher exists on npm.
+    continue-on-error: true
     permissions:
+      contents: read
       id-token: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-        if: env.NODE_AUTH_TOKEN != ''
+      # Trusted publishing needs npm 11.5.1 or newer, which comes with Node 24.
       - uses: actions/setup-node@v4
-        if: env.NODE_AUTH_TOKEN != ''
-        with: {node-version: 22, registry-url: 'https://registry.npmjs.org'}
-      - if: env.NODE_AUTH_TOKEN != ''
-        working-directory: typescript
+        with: {node-version: 24, registry-url: 'https://registry.npmjs.org'}
+      - working-directory: typescript
         run: |
           npm ci
           npm run build
-          npm publish --provenance --access public || npm view "@hiok/cloud@$(node -p 'require(\"./package.json\").version')" version
-      - if: env.NODE_AUTH_TOKEN == ''
-        run: echo "::notice::npm skipped - add the NPM_TOKEN secret to publish @hiok/cloud."
+          VERSION=$(node -p 'require("./package.json").version')
+          npm view "@hiokcloud/cloud@$VERSION" version || npm publish --access public
 
   nuget:
     if: github.event_name == 'push' || inputs.only == 'nuget'
