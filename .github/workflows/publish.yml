@@ -5,7 +5,7 @@
 #                publisher: project hiok-cloud, owner HIOK-Official, repo hiok-sdk,
 #                workflow publish.yml, environment pypi.
 #   npm          NPM_TOKEN          granular token with publish rights on @hiok
-#   NuGet        NUGET_API_KEY      nuget.org API key with "Push" for Hiok.Cloud*
+#   NuGet        trusted publisher (no secret): account hiokcloud, policy hiok-sdk.
 #   Maven        MAVEN_CENTRAL_USERNAME / MAVEN_CENTRAL_PASSWORD  (central.sonatype.com
 #                user token; namespace com.hiokcloud verified), plus GPG_PRIVATE_KEY
 #                and PASSPHRASE for signing.
@@ -15,12 +15,21 @@ name: publish
 on:
   push:
     tags: ['v*']
+  # One registry by hand, for example after it was set up: publishes what is on main.
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Which registry
+        type: choice
+        options: [pypi, npm, nuget, maven]
+        required: true
 
 permissions:
   contents: read
 
 jobs:
   pypi:
+    if: github.event_name == 'push' || inputs.only == 'pypi'
     runs-on: ubuntu-latest
     environment: pypi
     # No secret to test for: until the trusted publisher exists on PyPI this job
@@ -40,6 +49,7 @@ jobs:
           skip-existing: true
 
   npm:
+    if: github.event_name == 'push' || inputs.only == 'npm'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -61,24 +71,27 @@ jobs:
         run: echo "::notice::npm skipped - add the NPM_TOKEN secret to publish @hiok/cloud."
 
   nuget:
+    if: github.event_name == 'push' || inputs.only == 'nuget'
     runs-on: ubuntu-latest
-    env:
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
-        if: env.NUGET_API_KEY != ''
       - uses: actions/setup-dotnet@v4
-        if: env.NUGET_API_KEY != ''
         with: {dotnet-version: '11.0.x'}
-      - if: env.NUGET_API_KEY != ''
+      - run: dotnet pack -c Release -o out
         working-directory: dotnet/Hiok.Cloud
-        run: |
-          dotnet pack -c Release -o out
-          dotnet nuget push "out/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
-      - if: env.NUGET_API_KEY == ''
-        run: echo "::notice::NuGet skipped - add the NUGET_API_KEY secret to publish Hiok.Cloud."
+      - uses: NuGet/login@v1
+        id: login
+        with: {user: hiokcloud}
+      - run: dotnet nuget push "out/*.nupkg" --api-key "$KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        working-directory: dotnet/Hiok.Cloud
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
 
   maven:
+    if: github.event_name == 'push' || inputs.only == 'maven'
     runs-on: ubuntu-latest
     env:
       MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
@@ -104,6 +117,7 @@ jobs:
         run: echo "::notice::Maven Central skipped - add MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD, GPG_PRIVATE_KEY and PASSPHRASE."
 
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
