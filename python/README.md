@@ -3,7 +3,7 @@
 Every HIOK Cloud API operation (906 of them) plus a storage helper that moves files of any size.
 
 ```bash
-pip install https://hiokcloud.com/api/downloads/sdk/hiok_cloud-0.7.0-py3-none-any.whl
+pip install hiok-cloud
 ```
 
 ```python
