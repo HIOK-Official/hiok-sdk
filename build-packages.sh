@@ -5,12 +5,12 @@
 #   Python      hiok_cloud-<v>-py3-none-any.whl
 #   .NET        Hiok.Cloud.<v>.nupkg
 #   Java        hiok-sdk-<v>.jar + hiok-sdk-<v>.pom
-#   TypeScript  hiok-cloud-<v>.tgz
+#   TypeScript  hiokcloud-cloud-<v>.tgz
 #   Go          hiok-sdk-go-<v>.tar.gz
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../HIOK-Common-Backend/Hiok.Api/Cli/sdk"
-V=0.7.0
+V=0.7.1
 rm -rf "$OUT" && mkdir -p "$OUT"
 export PATH="$HOME/.go/bin:$HOME/.node/bin:$HOME/.dotnet:$PATH"
 

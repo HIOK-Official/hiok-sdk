@@ -1,0 +1,28 @@
+# Publishes the TypeScript SDK to npm as @hiokcloud/cloud when a version tag (vX.Y.Z) is
+# pushed. No secret: npm trusts this repository and this file name, "publish.yaml"
+# (npmjs.com > @hiokcloud/cloud > Settings > Trusted publisher). Renaming the file breaks
+# publishing. The other registries are in publish.yml.
+name: publish npm
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Trusted publishing needs npm 11.5.1 or newer, which comes with Node 24.
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, registry-url: 'https://registry.npmjs.org'}
+      - working-directory: typescript
+        run: |
+          npm ci
+          npm run build
+          VERSION=$(node -p 'require("./package.json").version')
+          npm view "@hiokcloud/cloud@$VERSION" version || npm publish --access public

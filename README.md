@@ -1,12 +1,12 @@
-# HIOK Cloud SDKs
+# HiokCloud SDKs
 
-Official source SDKs for HIOK Cloud.
+The official SDKs for HiokCloud.
 
 | Language | Install |
 |---|---|
 | Python 3.10+ | `pip install hiok-cloud` |
 | .NET 8 / 10 / 11 | `dotnet add package Hiok.Cloud` |
-| Java 17+ | Maven Central: `com.hiokcloud:hiok-sdk:0.7.0` |
+| Java 17+ | Maven Central: `com.hiokcloud:hiok-sdk:0.7.1` |
 | TypeScript / Node 20+ | `npm install @hiokcloud/cloud` |
 | Go 1.23+ | `go get github.com/HIOK-Official/hiok-sdk/go` |
 
